@@ -76,17 +76,24 @@ The full story of how the project was first launched is in [docs/LAUNCH.md](docs
 
 ```
 electron/main.cjs     Electron entry point (loads dist/index.html)
-scripts/              Tooling: environment doctor, Electron launcher
-src/App.jsx           Main component (state, persistence, navigation)
-src/components/       UI: drawers, modals, profile, skill cards (mini-games)
+scripts/              Tooling: environment doctor, Electron launcher, coverage gate
+src/App.jsx           Root component: screen/profile/skills state, wires the hooks together
+src/components/       UI: skill cards + mini-games, drawers, modals, profile, ui widgets
+src/hooks/            Glue between components and domain/io/persistence (useProfiles, useBattleSession...)
+src/domain/           Pure game rules, no I/O (battle, challenge, reading, random, clock...)
+src/io/               Browser APIs behind a replaceable provider (speech recognition, microphone)
+src/persistence/      The only modules allowed to touch localStorage (save format, profiles)
 src/constants/        Game data, achievements, asset paths, themes
-src/utils/            Game logic helpers, achievements, sound manager
+src/utils/            Sound manager, achievement checks, other helpers not yet moved to domain/
 public/assets/        Images and sounds, grouped by type and theme
 docs/                 Project documentation
 ```
 
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how these layers fit together, with diagrams.
+
 ## Documentation
 
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the system as delivered — layers, module responsibilities, interfaces, import graph
 - [docs/DEBT.md](docs/DEBT.md): technical debt register (map, metrics, items, risk matrix, plan)
 - [docs/modifications/](docs/modifications/README.md): one short note per change (what, why, proof)
 - [docs/adr/](docs/adr/README.md): architecture decision records (why the design is the way it is)
