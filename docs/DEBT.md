@@ -228,3 +228,58 @@ Impact (rows) × likelihood (columns). Top-right is treated first.
 - Debt found or introduced along the way gets a new line, even when it is ours (see D10).
 - Lowering a threshold or bypassing a gate is debt: it gets a line and a reason.
 - At the end of the project, everything not Done becomes the residual debt handed over to the next team.
+
+## 7. Residual debt — handover snapshot (2026-11-18)
+
+39 of the 66 items above are Done. The 27 below are not: this is the residual debt, handed over
+as-is per the rule in §6. Re-generate this section (`grep -c` on the status column, or re-read §3)
+whenever items move; do not hand-edit the counts.
+
+### In progress — started, not yet closed
+
+| ID | Item | Risk | Effort | Note |
+|---|---|---|---|---|
+| D26 | `App` still has unfinished pieces of the God-component split | 20 | XL | Largest item left; 11 PRs landed (048...075), the rest is incremental |
+| D27 | `SkillCard` still has unfinished pieces of its split | 20 | XL | Same shape as D26, 9 PRs landed (064...077) |
+| D01 | Safety net (tests + CI) | 25 | L | Tests and CI exist and run on every PR; keeping this "In progress" rather than "Done" because a safety net is never finished, only maintained |
+| D28 | Errors still swallowed in a few spots | 9 | S | Two rounds done (043, 078); a few `console.warn`/`.catch()` left, not yet located one by one |
+
+### Pinned — confirmed by a characterization test, fix not shipped
+
+| ID | Item | Risk | Effort | Note |
+|---|---|---|---|---|
+| D30 | UI/mob sounds in nested folders, silently 404ing | 20 | S | Test pins the bug (011); cheapest high-risk item left — should be next |
+| D33 | Themes: missing assets, inconsistent config | 20 | M | Tied to the in-progress Themes feature mission |
+| D32 | 10 missing sound files (memory/patterns/wrong-answer) | 15 | S | Same family as D30 |
+| D37 | Bug report button opens a placeholder | 15 | M | Tied to the Bug Reporting feature mission (not chosen among the 4 shipped features) |
+| D42 | Reading word list has a data error (`CROCODILE`, `I LOVE MOM`) | 10 | S | One-line data fix, no code change — easy win if time remains |
+| D41 | Parental check: one fixed answer unlocks everything | 9 | S | Security-adjacent but low real-world impact (kids app, not a payment gate) |
+| D45 | Leftover "Skip / Manual Success" debug button | 12 | S | Should not ship to players; same priority as D30 for a quick pass |
+
+### Identified — found by reading the code, no test yet
+
+| ID | Item | Risk | Effort | Note |
+|---|---|---|---|---|
+| D38 | 201 MB of uncompressed WAV in the `.exe` | 16 | L | Performance mission; needs audio re-encoding, out of scope unless Performance is chosen |
+| D39 | Speech recognition feels slow | 15 | M | Same mission as D38 |
+| D34 | Sounds not tied to the theme | 15 | M | Depends on D33 (themes) landing first |
+| D35 | Minecraft branding hard-coded | 15 | M | Blocks full re-theming; cosmetic, not a bug |
+| D36 | No translation system | 15 | L | Translation feature mission (board: "À faire") |
+| D07 | No branch protection on GitHub | 12 | S | Repo setting, not a code change — quick to close |
+| D09 | 31 npm vulnerabilities (dev-only) | 9 | M | No production impact; low urgency |
+| D47 | Slow App-mounting tests (4-8s, up to 20s under parallel coverage) | 9 | M | Coverage gate still passes; a developer-experience cost, not a risk to players |
+| D40 | Achievements duplicate the mob/boss lists by hand | 9 | S | Internal duplication, no visible bug |
+| D13 | Dead functions and unreachable branches | 10 | S | Cleanup, no behavior change |
+| D12 | Two dead files never imported (`MenuDrawer_old.jsx`, `constants/assets.js`) | 10 | S | Same as D13, cheapest cleanup left |
+| D66 | ~315 comment lines against the team's "no comments" rule | 5 | M | Style debt, not a functional risk |
+| D65 | 3 `eslint-disable-next-line` not yet converted into a real fix | 6 | S | Known lint-rule workaround, tracked since D43 |
+| D43 | `react-hooks/set-state-in-effect` silenced on 2 files | 6 | S | Same root cause as D65 |
+| D29 | 1217 lines of CSS inside one component (`GlobalStyles.jsx`) | 9 | M | Large file, not a bug; lower priority than the App/SkillCard splits |
+| D11 | Electron entry point outside lint and test coverage | 4 | S | Small blind spot, low risk |
+
+### Reading this table
+
+- **Highest-risk, cheapest to close** (do these first if time remains): D30, D45, D42 — all S effort, risk ≥ 12.
+- **Tied to a feature mission, not a standalone bug**: D33, D34, D36, D37, D38, D39 — closing these means picking that feature mission, not a quick fix.
+- **Pure cleanup, no player-visible effect**: D11, D12, D13, D29, D43, D65, D66 — safe to leave for the next team, no risk to the game as shipped.
+- **Structural, ongoing by nature**: D01, D26, D27, D28 — "In progress" is the correct final state for these, not a sign of neglect; each has 4-11 PRs behind it already.
