@@ -14,6 +14,9 @@ concurrency:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,8 +52,63 @@ jobs:
           node -e '
             const t = require("./coverage/coverage-summary.json").total;
             const rows = ["lines", "statements", "functions", "branches"].map((k) => `| ${k} | ${t[k].pct} % |`);
-            console.log(["### Coverage", "", "| Metric | Covered |", "|---|---|", ...rows].join("\n"));
+            console.log(["### Coverage", "", "| Metric | Covered | Threshold |", "|---|---|---|",
+              `| lines | ${t.lines.pct} % | 90 % |`,
+              `| statements | ${t.statements.pct} % | 90 % |`,
+              `| functions | ${t.functions.pct} % | 85 % |`,
+              `| branches | ${t.branches.pct} % | 82 % |`,
+            ].join("\n"));
           ' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment coverage on the pull request
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- coverage-report -->';
+            let body = `${marker}\n### Coverage report could not be read\n\nSee the "Tests and coverage gates" step for details.`;
+            try {
+              const t = JSON.parse(fs.readFileSync('coverage/coverage-summary.json', 'utf8')).total;
+              const thresholds = { lines: 90, statements: 90, functions: 85, branches: 82 };
+              const gauge = (pct, min) => (pct >= min ? '✅' : '❌');
+              const rows = Object.entries(thresholds)
+                .map(([metric, min]) => `| ${metric} | ${t[metric].pct} % | ${min} % | ${gauge(t[metric].pct, min)} |`)
+                .join('\n');
+              body = [
+                marker,
+                '### Coverage report',
+                '',
+                '| Metric | Covered | Threshold | |',
+                '|---|---|---|---|',
+                rows,
+                '',
+                'Some files carry a stricter per-file threshold, see `vite.config.js`. Full HTML report in the `coverage-report` artifact of this run.',
+              ].join('\n');
+            } catch (error) {
+              body += `\n\n\`${error.message}\``;
+            }
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find((c) => c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
 
       - name: Upload coverage report
         if: always()

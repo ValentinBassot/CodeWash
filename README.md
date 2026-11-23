@@ -56,11 +56,39 @@ Every variable is optional. Values are read once at startup by `src/config.js`, 
 
 `.github/workflows/ci.yml` runs on every pull request and push to `develop` and `main`:
 
-1. **quality** (Linux): `npm ci`, `npm run doctor`, `npm run lint`, `npm run format:check`, `npm run test:coverage` (fails if coverage drops below the thresholds in `vite.config.js`), `npm run build`. The coverage table is shown in the run summary and the full report is uploaded as an artifact.
+1. **quality** (Linux): `npm ci`, `npm run doctor`, `npm run lint`, `npm run format:check`, `npm run test:coverage` (fails if coverage drops below the thresholds below), `npm run coverage:diff` on pull requests (100 % of added lines, 80 % of modified lines, see `scripts/diff-coverage.mjs`), `npm run build`. The coverage table is posted as a comment on the pull request (updated on every push, not duplicated) and shown in the run summary; the full HTML/lcov report is uploaded as the `coverage-report` artifact.
 2. **windows-build**: builds `LevelUpRPG-Portable.exe` and uploads it as an artifact.
 3. **release**: only on a push to `main`, publishes the `.exe` as a GitHub release.
 
 No merge on red: a failing step blocks the pull request.
+
+### Coverage thresholds (the gauge)
+
+Set in `vite.config.js`, enforced by `npm run test:coverage`. A pull request that drops below any
+of these fails CI:
+
+| Metric | Threshold |
+|---|---|
+| Lines | 90 % |
+| Statements | 90 % |
+| Functions | 85 % |
+| Branches | 82 % |
+
+A few files carry a stricter bar because they hold game rules or content tables that should never
+regress silently:
+
+| File | Lines | Statements | Functions | Branches |
+|---|---|---|---|---|
+| `src/utils/achievementUtils.js` | 100 % | 100 % | 100 % | 100 % |
+| `src/constants/achievements.js` | 100 % | — | 100 % | — |
+| `src/constants/gameData.jsx` | 100 % | 100 % | 100 % | 100 % |
+| `src/utils/soundManager.js` | 100 % | 100 % | 80 % | 95 % |
+| `src/utils/mobDisplayUtils.js` | 100 % | 100 % | 100 % | — |
+| `src/utils/gameUtils.js` | 80 % | 80 % | 80 % | 70 % |
+
+On top of the global thresholds, every pull request is gated on its own diff: 100 % of the lines
+it adds and 80 % of the lines it modifies must be covered (`npm run coverage:diff`), so a change
+can't hide behind an already-high repo average.
 
 ## Troubleshooting
 
