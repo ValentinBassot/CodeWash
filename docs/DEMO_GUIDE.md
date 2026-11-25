@@ -1,0 +1,68 @@
+# Demo & usage guide — the added features
+
+How to show the system to someone in a few minutes, and how a player discovers and uses each of
+the 4 chosen feature missions (see `docs/ACCEPTANCE_CRITERIA.md`). Written progressively: the
+section for a feature gets filled in as part of that feature's own pull request, not written the
+night before the defense (the Scout Rule again).
+
+## Status at a glance
+
+| Feature | Status | Section |
+|---|---|---|
+| Themes | In progress — partially usable today | [below](#themes) |
+| Translation | Not started | [below](#translation-not-shipped-yet) |
+| New game (trivia) + New game+ | Not started | [below](#new-game-and-new-game-not-shipped-yet) |
+
+## 2-minute demo script (works today, no feature needed)
+
+1. `npm start` (or `npm run dev`) — pick a profile on the first screen.
+2. Point out the top bar: the gear icon opens **Settings** (profile switch, parental gate), the
+   sparkles icon opens **Themes & Cosmetics** (see [Themes](#themes) below).
+3. Click a skill card (e.g. Math), pick a difficulty, play one round — show a correct answer
+   (damage dealt, XP bar) and a wrong one (a heart lost).
+4. Open the menu (hamburger icon) to show achievements/badges unlocking as levels go up.
+5. That's the baseline loop every added feature plugs into.
+
+## Themes
+
+**How a player finds it:** the sparkles icon in the top-left bar opens the "Themes & Cosmetics"
+drawer. Its "Theme Select" section shows one thumbnail per theme.
+
+**How to use it:** click a theme's thumbnail — it applies immediately, no confirmation step.
+Background, logo, and (for finished themes) the mob art and music change with it.
+
+**What's actually playable today:**
+
+| Theme | Status |
+|---|---|
+| Minecraft (original) | Fully playable — the theme the game shipped with |
+| K-Pop Demon Hunters | Playable — has its own mob roster (`themeRosters.js`) |
+| Pokemon | Playable — has its own mob roster |
+| Spy | **Not finished** — no mob roster/art yet, picking it currently shows no themed mobs |
+
+What's left before this feature is "done" (standardized image sizes, themed sounds, the
+non-technical "how to add a theme" doc, a scrollbar once more themes are added): see the Themes
+checklist in `docs/ACCEPTANCE_CRITERIA.md`.
+
+## Translation (not shipped yet)
+
+Not implemented: no language picker exists in the menu, every string is hard-coded in English.
+Expected, once shipped (see `docs/ACCEPTANCE_CRITERIA.md` → Translation): a button in the main
+menu lists the available languages; picking one changes every screen immediately and the choice
+is remembered on the next launch. This section gets filled in with real screenshots/steps as part
+of that feature's pull request.
+
+## New game and New game+ (not shipped yet)
+
+Not implemented: no Trivia skill card exists yet, `VITE_TRIVIA_API_URL` is reserved in
+`src/config.js` but unused. Expected, once shipped (see `docs/ACCEPTANCE_CRITERIA.md` → New
+game): a 7th skill card next to the existing 6, using the same look and battle flow. New game+
+makes it contribute to levels/achievements exactly like the original 6 — indistinguishable from
+them. This section gets filled in with real screenshots/steps as part of that feature's pull
+request.
+
+## Keeping this guide current
+
+Whoever merges a feature PR updates its section above from "not shipped yet" to the real steps,
+with a screenshot if it helps — in the same PR, not a follow-up. An outdated demo guide is worse
+than none: it tells the next person something works when it doesn't.

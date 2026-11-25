@@ -32,6 +32,27 @@
         -ms-overflow-style: none;
         scrollbar-width: none;
     }
+
+    /* Thin but visible scrollbar: used where content can grow past the visible
+       area (e.g. the theme list) and the player needs an obvious hint to scroll. */
+    .scrollbar-visible {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(250, 204, 21, 0.6) rgba(30, 41, 59, 0.4);
+    }
+
+    .scrollbar-visible::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .scrollbar-visible::-webkit-scrollbar-track {
+        background: rgba(30, 41, 59, 0.4);
+        border-radius: 9999px;
+    }
+
+    .scrollbar-visible::-webkit-scrollbar-thumb {
+        background-color: rgba(250, 204, 21, 0.6);
+        border-radius: 9999px;
+    }
 }
 
 /* Phantom fly-by event animations */
