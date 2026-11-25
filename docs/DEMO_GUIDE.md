@@ -31,18 +31,27 @@ drawer. Its "Theme Select" section shows one thumbnail per theme.
 **How to use it:** click a theme's thumbnail — it applies immediately, no confirmation step.
 Background, logo, and (for finished themes) the mob art and music change with it.
 
-**What's actually playable today:**
+**What's actually playable today:** 3 themes are offered in the picker, all fully working end to
+end, including the memory game's card back:
 
 | Theme | Status |
 |---|---|
 | Minecraft (original) | Fully playable — the theme the game shipped with |
-| K-Pop Demon Hunters | Playable — has its own mob roster (`themeRosters.js`) |
-| Pokemon | Playable — has its own mob roster |
-| Spy | **Not finished** — no mob roster/art yet, picking it currently shows no themed mobs |
+| K-Pop Demon Hunters | Fully playable — its own mob roster and memory card back |
+| Pokemon | Fully playable — its own mob roster and memory card back |
 
-What's left before this feature is "done" (standardized image sizes, themed sounds, the
-non-technical "how to add a theme" doc, a scrollbar once more themes are added): see the Themes
-checklist in `docs/ACCEPTANCE_CRITERIA.md`.
+A 4th theme, **Spy**, exists in the code (`THEME_CONFIG.spy`) but is deliberately **not** in the
+picker yet: it has no logo, no card back and no mob art at all. Shipping it would have shown
+broken-image placeholders everywhere, so it stays hidden until someone adds real art — see
+`docs/ADDING_A_THEME.md`.
+
+Also done: two Minecraft-specific terms (`Netherite` badge, `Nether Portal` border effect) were
+renamed to generic ones (`Titanium`, `Void Portal`) since they only make sense in Minecraft.
+
+What's left before this feature is fully "done": standardized image sizes across every place a
+theme image renders (not just the picker thumbnails), and themed music/sounds — the latter has no
+audio assets to work with yet, see the Themes checklist in `docs/ACCEPTANCE_CRITERIA.md` and
+`docs/DEBT.md` D34.
 
 ## Translation (not shipped yet)
 

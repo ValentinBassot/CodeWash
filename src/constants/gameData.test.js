@@ -33,9 +33,9 @@ describe('game structure', () => {
         expect(SKILL_DATA.map((s) => s.id)).toEqual(['reading', 'math', 'writing', 'cleaning', 'memory', 'patterns']);
     });
 
-    it('has four themes, the same in the picker and in the configuration', () => {
-        expect(THEMES_LIST.map((t) => t.id)).toEqual(['minecraft', 'kpop', 'pokemon', 'spy']);
-        expect(Object.keys(THEME_CONFIG)).toEqual(THEMES_LIST.map((t) => t.id));
+    it('has three selectable themes, plus spy configured but not shown yet (D33: no art)', () => {
+        expect(THEMES_LIST.map((t) => t.id)).toEqual(['minecraft', 'kpop', 'pokemon']);
+        expect(Object.keys(THEME_CONFIG)).toEqual([...THEMES_LIST.map((t) => t.id), 'spy']);
     });
 
     it('counts its creatures', () => {
@@ -71,10 +71,8 @@ describe('asset files', () => {
         expect(assetPaths(BASE_ASSETS.audio)).toHaveLength(10);
     });
 
-    it('KNOWN DEBT D33: four theme images are missing', () => {
+    it('KNOWN DEBT D33: spy has no logo or card back yet, so it stays out of THEMES_LIST', () => {
         expect(missing(THEME_CONFIG).sort()).toEqual([
-            'assets/themes/kpop_memorycard.jpg',
-            'assets/themes/pokemon_memorycard.jpg',
             'assets/themes/spy_logo.png',
             'assets/themes/spy_memorycard.jpg',
         ]);

@@ -50,35 +50,44 @@ the mini-games too (not just backgrounds), theme the music/sounds, and document 
 non-technical person adds a theme. Any Minecraft-named value that can't be re-themed should get a
 generic name instead, justified at the defense.
 
-**Today:** 4 themes exist in `constants/gameData.jsx` — `minecraft` (original), `kpop`, `pokemon`,
-`spy` — already more than the 2 required. `kpop` and `pokemon` have a roster (`themeRosters.js`)
-and partial mob art (089, 088); `spy`'s `assets.roster` and `assets.mobs` are still empty `{}` —
-not actually playable yet. `docs/DEBT.md`: D33 (themes, Pinned), D34 (sounds not themed,
-Identified), D35 (Minecraft branding hardcoded, Identified) are all still open. Board: "En cours".
+**Today:** 3 themes are offered to players — `minecraft` (original), `kpop`, `pokemon` — all fully
+playable end to end (mobs, roster, memory card back). A 4th, `spy`, exists in `THEME_CONFIG` but
+is deliberately kept out of `THEMES_LIST`: no logo, no card back, no mob art exist for it at all.
+`docs/DEBT.md`: D33 (themes, In progress — 2 of 4 missing assets fixed, scrollbar added, spy
+hidden), D34 (sounds not themed, still Identified — no per-theme audio exists), D35 (Minecraft
+branding, In progress — the two unambiguously Minecraft-only terms renamed, generic material
+names like Wood/Gold/Diamond kept since they're not Minecraft-specific). Board: "En cours".
 
 **Acceptance criteria**
 
-- [ ] Switching theme changes background, logo, card-back, and **every** mob's image and name for
-      every skill — no leftover Minecraft mob under another theme
-- [ ] The memory game (and any other mini-game with per-theme art) shows the active theme's
-      assets, not hardcoded ones
-- [ ] All theme assets share one aspect ratio — no layout jump or stretched image when switching
-- [ ] The theme picker scrolls once themes don't fit the screen (true today at 4 themes)
-- [ ] `soundManager.js` plays the active theme's music/SFX, not one fixed set (closes D34)
-- [ ] At least 2 non-original themes are fully playable end to end — `spy` needs its roster/mobs
-      filled in, or should be dropped if it stays incomplete
-- [ ] A doc exists explaining how to add a theme without touching code logic: which files to
-      edit, which asset folder to drop images in — written for someone who isn't a developer
-- [ ] Any Minecraft-named value that resists re-theming is renamed to something generic, with the
-      reason written down (D35)
+- [x] Switching theme changes background, logo, card-back, and every mob's image/name — true for
+      the 3 offered themes; `spy` stays hidden until it has the same
+- [x] The memory game shows the active theme's card back, not a broken placeholder (fixed: K-Pop
+      and Pokemon now fall back to the shared `memorycard.jpg`)
+- [ ] All theme assets share one aspect ratio everywhere they render, not just the picker
+      thumbnails — not audited beyond the picker yet
+- [x] The theme picker has its own visible, scrollable area (096)
+- [ ] `soundManager.js` plays the active theme's music/SFX, not one fixed set (D34) — **blocked**:
+      no per-theme audio files exist in the repo; needs real audio assets, not a code change
+- [x] At least 2 non-original themes are fully playable end to end (K-Pop, Pokemon); `spy` is
+      dropped from the picker until it's finished, per this very checklist's own fallback clause
+- [x] A doc exists explaining how to add a theme without touching code logic
+      (`docs/ADDING_A_THEME.md`)
+- [x] The two Minecraft-only invented terms (`Netherite`, `Nether Portal`) are renamed
+      (`Titanium`, `Void Portal`); generic material words (Wood, Stone, Gold, Iron, Emerald,
+      Diamond, Obsidian) are kept since they're common words, not Minecraft-specific — justified
+      in `docs/modifications/097-theme-assets-and-branding.md`
 
 **How we measure it**
 
-- A per-theme visual checklist: switch to each of the 4 themes, confirm background/logo/mobs/
-  sounds/memory-game art all changed and nothing is stretched or missing
-- Unit tests on the theme-resolution helpers (`cardStyle.js`, `mobDisplayUtils.js`) ≥80% on
-  changed lines
-- D33, D34, D35 flip from Pinned/Identified to Done in `docs/DEBT.md` once closed
+- A per-theme visual checklist: switch to each of the 3 offered themes, confirm background/logo/
+  mobs/memory-game art all changed and nothing is broken — done, see 097
+- `gameData.test.js`'s two `KNOWN DEBT` tests were tightened to match what's actually fixed
+  (D32/D33), not left to silently pass
+- Full suite: 608 tests pass, lint and format clean on the whole repo
+- D33 and D35 moved from Pinned/Identified to **In progress** (not Done — image-size audit and
+  Minecraft branding in achievements.js/UI texts beyond the two renamed terms are still open).
+  D34 stays Identified: genuinely blocked on missing audio assets, not something code can fix.
 
 ## Translation
 

@@ -105,3 +105,4 @@ Every change to the project has its own short note in this folder, written in th
 | 094 | 2026-11-16 | [The game asks for the microphone when it opens](094-microphone-permission.md) |
 | 095 | 2026-11-17 | [The Electron app opens the system microphone settings when the microphone is blocked](095-microphone-system-settings.md) |
 | 096 | 2026-11-24 | [A visible scrollbar on the theme list](096-visible-theme-scrollbar.md) |
+| 097 | 2026-11-24 | [K-Pop and Pokemon get a working card back, Spy is hidden until it has art, two Minecraft-only terms are renamed](097-theme-assets-and-branding.md) |

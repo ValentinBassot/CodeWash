@@ -15,7 +15,7 @@ export const BASE_ASSETS = {
         Iron: 'assets/badges/iron_badge.png',
         Emerald: 'assets/badges/emerald_badge.png',
         Diamond: 'assets/badges/diamond_badge.png',
-        Netherite: 'assets/badges/netherite_badge.png',
+        Titanium: 'assets/badges/netherite_badge.png',
         Obsidian: 'assets/badges/obsidian_badge.png',
         Legendary: 'assets/badges/star_badge.png',
     },
@@ -267,7 +267,7 @@ export const THEME_CONFIG = {
         },
         assets: {
             logo: 'assets/themes/kpop_logo.png',
-            cardBack: 'assets/themes/kpop_memorycard.jpg',
+            cardBack: 'assets/themes/memorycard.jpg',
             roster: THEME_ROSTERS.kpop,
             mobs: {},
         },
@@ -289,7 +289,7 @@ export const THEME_CONFIG = {
         },
         assets: {
             logo: 'assets/themes/pokemon_logo.png',
-            cardBack: 'assets/themes/pokemon_memorycard.jpg',
+            cardBack: 'assets/themes/memorycard.jpg',
             roster: THEME_ROSTERS.pokemon,
             mobs: {},
         },
@@ -305,7 +305,7 @@ export const THEME_CONFIG = {
     spy: {
         name: 'Spy',
         style: {
-            backgroundImage: `url('assets/themes/minecraft.png')`,
+            backgroundImage: `url('assets/themes/spy.png')`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
         },
@@ -329,7 +329,6 @@ export const THEMES_LIST = [
     { id: 'minecraft', name: 'Minecraft', img: 'assets/themes/minecraft.png' },
     { id: 'kpop', name: 'K-Pop Demon Hunters', img: 'assets/themes/kpop.jpg' },
     { id: 'pokemon', name: 'Pokemon', img: 'assets/themes/pokemon.jpg' },
-    { id: 'spy', name: 'Spy', img: 'assets/themes/spy.png' },
 ];
 export const BADGE_TIERS = [
     { level: 20, title: 'Wood' },
@@ -338,7 +337,7 @@ export const BADGE_TIERS = [
     { level: 80, title: 'Iron' },
     { level: 100, title: 'Emerald' },
     { level: 120, title: 'Diamond' },
-    { level: 140, title: 'Netherite' },
+    { level: 140, title: 'Titanium' },
     { level: 160, title: 'Obsidian' },
 ];
 

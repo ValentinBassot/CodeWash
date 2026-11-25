@@ -97,7 +97,7 @@ const App = () => {
     const unlockedBorders = React.useMemo(() => {
         const unlockedBadges = new Set();
         // Tier to badge name mapping
-        const tierToBadge = ['Wood', 'Stone', 'Gold', 'Iron', 'Emerald', 'Diamond', 'Netherite', 'Obsidian'];
+        const tierToBadge = ['Wood', 'Stone', 'Gold', 'Iron', 'Emerald', 'Diamond', 'Titanium', 'Obsidian'];
 
         Object.values(skills).forEach((skill) => {
             if (skill.earnedBadges && Array.isArray(skill.earnedBadges)) {
