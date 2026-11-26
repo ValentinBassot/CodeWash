@@ -35,7 +35,15 @@ const DAMAGE_NUMBER_DURATION_MS = 800;
 const LOOT_BOX_DURATION_MS = 4000;
 const HEARD_TEXT_LINGER_MS = 2000;
 
-export const useBattleSession = ({ skills, setSkills, stats, setStats, checkAchievements, startBGM }) => {
+export const useBattleSession = ({
+    skills,
+    setSkills,
+    stats,
+    setStats,
+    checkAchievements,
+    startBGM,
+    skillTexts = {},
+}) => {
     const [playerHealth, setPlayerHealth] = useState(PLAYER_MAX_HEALTH);
     const [battlingSkillId, setBattlingSkillId] = useState(null);
     const [battleDifficulty, setBattleDifficulty] = useState(null);
@@ -184,7 +192,7 @@ export const useBattleSession = ({ skills, setSkills, stats, setStats, checkAchi
         events.newBadgeLevels.forEach((level) => {
             setLootBox({
                 level,
-                skillName: skillConfig.fantasyName,
+                skillName: skillTexts[skillConfig.id]?.fantasyName ?? skillConfig.fantasyName,
                 item: 'New Rank!',
                 img: BASE_ASSETS.badges.Wood,
             });
@@ -236,7 +244,7 @@ export const useBattleSession = ({ skills, setSkills, stats, setStats, checkAchi
         if (skillConfig) {
             setLootBox({
                 level: skills[skillId].level + 1,
-                skillName: skillConfig.fantasyName,
+                skillName: skillTexts[skillConfig.id]?.fantasyName ?? skillConfig.fantasyName,
                 item: 'Phantom Bonus!',
                 img: HOSTILE_MOBS['Phantom'],
             });

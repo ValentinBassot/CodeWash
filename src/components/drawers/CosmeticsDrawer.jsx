@@ -61,6 +61,7 @@ const CosmeticsDrawer = ({
     setBorderColor,
     unlockedBorders,
     unlockedAchievements = [], // New prop for unlocked achievements
+    achievementTexts,
 }) => {
     const [showColorPicker, setShowColorPicker] = useState(false);
 
@@ -353,10 +354,12 @@ const CosmeticsDrawer = ({
                                                         <h4
                                                             className={`text-sm font-bold ${unlocked ? 'text-yellow-400' : 'text-slate-300'}`}
                                                         >
-                                                            {achievement.name}
+                                                            {achievementTexts?.[effect.achievement]?.name ??
+                                                                achievement.name}
                                                         </h4>
                                                         <p className="text-xs text-slate-400 mt-0.5">
-                                                            {achievement.description}
+                                                            {achievementTexts?.[effect.achievement]?.description ??
+                                                                achievement.description}
                                                         </p>
                                                     </div>
                                                 </>

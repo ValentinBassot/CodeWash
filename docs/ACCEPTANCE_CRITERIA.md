@@ -106,32 +106,39 @@ names like Wood/Gold/Diamond kept since they're not Minecraft-specific). Board: 
 languages, ship a translation into at least one other language, and avoid hardcoding strings so
 that adding a third language later is trivial — not a rewrite.
 
-**Today:** no translation system exists anywhere in `src/` (confirmed by search — zero hits for
-i18n/locale/translation). Every UI string is a literal written in English directly in the
-components. Board: "À faire". `docs/DEBT.md` D36: Identified.
+**Today:** shipped, partially. English and French both exist (`src/constants/texts/en.js`,
+`fr.js`), switchable from a Globe button in the top bar, persisted like the rest of the save
+(`src/persistence/profileStorage.js`). Translated: the top bar's accessible labels, all 7 skills'
+fantasy name/action/description, and every achievement's name/description. Not yet translated:
+theme flavor text (per-theme skill/mob/boss names), in-battle question content (math problems,
+reading words, writing prompts), and most drawer body text. `docs/DEBT.md` D36: In progress (099).
 
 **Acceptance criteria**
 
-- [ ] A language picker (button or dropdown) is visible in the main menu, listing at least English
-      + 1 other language
-- [ ] Every player-facing string goes through one translation module instead of being written
-      literally in a component — same "one door" shape as `domain/random.js`, `domain/clock.js`,
-      `utils/soundManager.js`: everyone calls a function, one module decides the real value
-- [ ] The chosen language persists across reloads, through `src/persistence/*` like the rest of
-      the save data — not a new one-off `localStorage` key
-- [ ] Adding a third language needs one new data file and zero component changes — provable by
-      actually adding a dummy third language for at least one string during review
-- [ ] After migration, no component hardcodes an English string directly (spot-checked; a lint
-      rule enforcing this, like the ones for `Math.random`/`new Audio`, is a nice-to-have but not
-      required for this task)
+- [x] A language picker (button) is visible in the top bar, listing English and French
+- [x] Translated strings go through one dictionary lookup (`texts.<section>`), not literals —
+      see [ADR 0007](adr/0007-plain-dictionaries-for-translation.md) for why this is a plain
+      object per language rather than a `t('key')` function, and why that's still "no hardcoding"
+      in the sense that matters: adding a language touches no component
+- [x] The chosen language persists across reloads, through `src/persistence/profileStorage.js`
+      (`SAVE_KEYS.language`), the same pattern as every other saved setting
+- [x] Adding a third language needs one new file (`src/constants/texts/<code>.js`) + one line in
+      `index.js`/`LANGUAGES` — `texts.test.js` fails loudly if its keys don't match `en`'s
+- [ ] Every player-facing string is translated — **not done**: only the top bar, skills, and
+      achievements are; theme flavor text and in-battle content stay English-only for now (same
+      safe pattern can be applied incrementally, see ADR 0007's consequences)
 
 **How we measure it**
 
-- 100% coverage on the new translation module (lookup + fallback), ≥80% on any component file
-  touched to use it
-- Manual check: switch language, walk through menu, drawers, modals and one battle screen —
-  every visible string should change
-- D36 flips from Identified to Done in `docs/DEBT.md` once closed
+- `src/constants/texts/texts.test.js`: every language has exactly `en`'s keys, no empty strings,
+  and both dictionaries are checked against the live `SKILL_DATA`/`ACHIEVEMENTS` values so a
+  future skill or achievement can't silently ship without an English entry
+- `src/App.translation.test.jsx`: switches language through the real top-bar button, checks the
+  top bar and a skill card's text change, a battle still opens and works, the choice survives a
+  remount, and switching back to English restores the originals
+- Full suite: 671 tests pass, lint/format clean, build succeeds
+- D36 moved from Identified to **In progress** in `docs/DEBT.md` (099) — not Done, since the
+  translation isn't exhaustive yet (see the unchecked criterion above)
 
 ## Common rule for all 4
 

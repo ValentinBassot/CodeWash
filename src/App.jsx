@@ -9,6 +9,7 @@ import { useMicrophoneAccess } from './hooks/useMicrophoneAccess';
 import { summarizeSavedProfile } from './persistence/profiles';
 import { useProfiles } from './hooks/useProfiles';
 import { useAchievementToast } from './hooks/useAchievementToast';
+import { useLanguage } from './hooks/useLanguage';
 import { grantParentPrivileges } from './domain/parent';
 
 // Modules
@@ -29,6 +30,7 @@ import SaveProblemNotice from './components/ui/SaveProblemNotice';
 import MicrophoneNotice from './components/ui/MicrophoneNotice';
 import NotificationStack from './components/ui/NotificationStack';
 import LevelToast from './components/ui/LevelToast';
+import LanguagePicker from './components/ui/LanguagePicker';
 
 // Utils & Constants
 import { getMobForSkill, getExpectedDifficulty } from './utils/gameUtils';
@@ -160,6 +162,7 @@ const App = () => {
         }
     }, []);
 
+    const { language, setLanguage, texts } = useLanguage();
     const {
         playerHealth,
         battlingSkillId,
@@ -180,7 +183,15 @@ const App = () => {
         isTriviaLoading,
         triviaError,
         retryTrivia,
-    } = useBattleSession({ skills, setSkills, stats, setStats, checkAchievements, startBGM });
+    } = useBattleSession({
+        skills,
+        setSkills,
+        stats,
+        setStats,
+        checkAchievements,
+        startBGM,
+        skillTexts: texts.skills,
+    });
     const { isListening, spokenText, isFinalSpeech } = voice;
 
     // Toggle fullscreen mode
@@ -285,7 +296,7 @@ const App = () => {
             {/* Top Left Buttons */}
             {/* Button dimensions: p-3 (12px) + icon(48px) + p-3 (12px) + border-2*2 (4px) = 76px + 8px gap = 84px spacing */}
             <button
-                aria-label="Open settings"
+                aria-label={texts.topBar.openSettings}
                 onClick={() => {
                     setIsMenuOpen(false);
                     setIsCosmeticsOpen(false);
@@ -297,7 +308,7 @@ const App = () => {
                 <Settings size={48} className="text-slate-400 w-8 h-8 md:w-12 md:h-12" />
             </button>
             <button
-                aria-label="Open cosmetics"
+                aria-label={texts.topBar.openCosmetics}
                 onClick={() => {
                     setIsMenuOpen(false);
                     setIsSettingsOpen(false);
@@ -338,6 +349,7 @@ const App = () => {
                 setBorderColor={setBorderColor}
                 unlockedBorders={unlockedBorders}
                 unlockedAchievements={unlockedAchievements}
+                achievementTexts={texts.achievements}
             />
 
             {/* Settings drawer overlay - click to close */}
@@ -374,8 +386,8 @@ const App = () => {
             <button
                 onClick={toggleFullscreen}
                 className="absolute z-40 bg-stone-800/90 text-white p-1.5 md:p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg top-3 right-[68px] md:top-6 md:right-[112px]"
-                aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-                title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+                aria-label={isFullscreen ? texts.topBar.exitFullscreen : texts.topBar.enterFullscreen}
+                title={isFullscreen ? texts.topBar.exitFullscreen : texts.topBar.enterFullscreen}
             >
                 {isFullscreen ? (
                     <Minimize size={48} className="w-8 h-8 md:w-12 md:h-12" />
@@ -383,8 +395,14 @@ const App = () => {
                     <Maximize size={48} className="w-8 h-8 md:w-12 md:h-12" />
                 )}
             </button>
+            <LanguagePicker
+                language={language}
+                setLanguage={setLanguage}
+                label={texts.topBar.openLanguage}
+                onToggle={playClick}
+            />
             <button
-                aria-label="Open achievements"
+                aria-label={texts.topBar.openAchievements}
                 onClick={() => {
                     setIsSettingsOpen(false);
                     setIsCosmeticsOpen(false);
@@ -406,11 +424,11 @@ const App = () => {
                     }}
                 />
             )}
-            <MenuDrawer isOpen={isMenuOpen} skills={skills} stats={stats} />
+            <MenuDrawer isOpen={isMenuOpen} skills={skills} stats={stats} achievementTexts={texts.achievements} />
 
             {/* Bottom Right Bug Report Button */}
             <button
-                aria-label="Report a bug"
+                aria-label={texts.topBar.reportBug}
                 onClick={() => {
                     setIsMenuOpen(false);
                     setIsCosmeticsOpen(false);
@@ -458,7 +476,7 @@ const App = () => {
 
                     {/* Left Chevron - Parenthesis style with gradient fade */}
                     <button
-                        aria-label="Previous skill"
+                        aria-label={texts.topBar.previousSkill}
                         onClick={() => carousel.move(-1)}
                         className="flex absolute left-0 z-30 items-center justify-center h-full"
                         style={{
@@ -486,7 +504,7 @@ const App = () => {
 
                     {/* Right Chevron - Parenthesis style with gradient fade */}
                     <button
-                        aria-label="Next skill"
+                        aria-label={texts.topBar.nextSkill}
                         onClick={() => carousel.move(1)}
                         className="flex absolute right-0 z-30 items-center justify-center h-full"
                         style={{
@@ -593,6 +611,7 @@ const App = () => {
                                         isTriviaLoading={isTriviaLoading}
                                         triviaError={triviaError}
                                         onTriviaRetry={retryTrivia}
+                                        skillTexts={texts.skills[item.id]}
                                     />
                                 </div>
                             );
@@ -611,6 +630,7 @@ const App = () => {
                     <AchievementToast
                         achievementId={achievementToast.achievementId}
                         tierIndex={achievementToast.tierIndex}
+                        achievementTexts={texts.achievements}
                     />
                 )}
             </NotificationStack>

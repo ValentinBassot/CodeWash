@@ -71,7 +71,7 @@ Two old files are still unused dead code, not cleaned up yet: `MenuDrawer_old.js
 | `src/domain/` | The game's rules, with no side effects: who wins a fight, is a spoken word correct, how memory cards are dealt. Includes `random.js` and `clock.js`, explained below. |
 | `src/io/` | Talks to the microphone and speech recognition. The only place allowed to. |
 | `src/persistence/` | Reads and writes the save file (`localStorage`). The only place allowed to. |
-| `src/constants/` | Game data that doesn't change: skills, mobs, themes, achievements. |
+| `src/constants/` | Game data that doesn't change: skills, mobs, themes, achievements, and the `texts/` translation dictionaries (one file per language). |
 | `src/utils/` | Leftover helpers, including `soundManager.js` — the only place allowed to play a sound. |
 | `electron/` | Opens the desktop window. No game logic here. |
 | `scripts/` | Small tools: checks your setup, launches the app, checks test coverage. |

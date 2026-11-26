@@ -10,7 +10,7 @@ night before the defense (the Scout Rule again).
 | Feature | Status | Section |
 |---|---|---|
 | Themes | In progress — partially usable today | [below](#themes) |
-| Translation | Not started | [below](#translation-not-shipped-yet) |
+| Translation | In progress — partially translated | [below](#translation) |
 | New game (trivia) + New game+ | Shipped | [below](#new-game-and-new-game-trivia) |
 
 ## 2-minute demo script (works today, no feature needed)
@@ -53,13 +53,20 @@ theme image renders (not just the picker thumbnails), and themed music/sounds �
 audio assets to work with yet, see the Themes checklist in `docs/ACCEPTANCE_CRITERIA.md` and
 `docs/DEBT.md` D34.
 
-## Translation (not shipped yet)
+## Translation
 
-Not implemented: no language picker exists in the menu, every string is hard-coded in English.
-Expected, once shipped (see `docs/ACCEPTANCE_CRITERIA.md` → Translation): a button in the main
-menu lists the available languages; picking one changes every screen immediately and the choice
-is remembered on the next launch. This section gets filled in with real screenshots/steps as part
-of that feature's pull request.
+**How a player finds it:** a Globe icon sits in the top bar, between the fullscreen button and the
+achievements button. Click it to open a small list: English, Français.
+
+**How to use it:** pick a language — the top bar, every skill card's name/action/description, and
+every achievement's name/description switch immediately, no reload needed. The choice is
+remembered the next time the game opens.
+
+**What's translated today:** top bar labels, all 7 skills, all achievements. **What's not yet**:
+per-theme flavor text (e.g. K-Pop's "Decryption" instead of "Reading"), in-battle question content
+(math problems, reading/writing words), and most drawer body text — these stay in English
+regardless of the chosen language for now. See the Translation checklist in
+`docs/ACCEPTANCE_CRITERIA.md` and `docs/DEBT.md` D36.
 
 ## New game and New game+ (Trivia)
 

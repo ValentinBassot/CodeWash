@@ -1,7 +1,7 @@
 # Level Up RPG (CodeWash)
 
 An educational RPG for kids, built with React 19 + Vite (rolldown-vite) and packaged as a Windows portable `.exe` with Electron.
-The player levels up six skills (Reading, Math, Writing, Cleaning, Memory, Patterns) through mini-games, unlocks achievements and switches between visual themes.
+The player levels up seven skills (Reading, Math, Writing, Cleaning, Memory, Patterns, Trivia) through mini-games, unlocks achievements, switches between visual themes, and can play in English or French.
 
 This repository is the CodeWash project (Epitech B-ING-300): the code was delivered "vibe-coded" in commit `init`. Every later commit stabilises and cleans it.
 

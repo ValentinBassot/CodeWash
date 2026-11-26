@@ -1,3 +1,5 @@
+import { DEFAULT_LANGUAGE, isSupportedLanguage } from '../domain/language';
+
 export const SAVE_KEYS = {
     currentProfile: 'currentProfile_v1',
     profileNames: 'heroProfileNames_v1',
@@ -8,6 +10,7 @@ export const SAVE_KEYS = {
     borderEffect: (profileId) => `borderEffect_p${profileId}`,
     borderColor: (profileId) => `borderColor_p${profileId}`,
     phantomLastSpawn: 'phantomEvent_lastSpawn_v1',
+    language: 'heroLanguage_v1',
 };
 
 export const readProfileSave = (storage, profileId) => {
@@ -86,6 +89,15 @@ export const readPhantomLastSpawn = (storage) => parseInt(storage.getItem(SAVE_K
 
 export const writePhantomLastSpawn = (storage, time) => {
     storage.setItem(SAVE_KEYS.phantomLastSpawn, time.toString());
+};
+
+export const readLanguage = (storage) => {
+    const saved = storage.getItem(SAVE_KEYS.language);
+    return isSupportedLanguage(saved) ? saved : DEFAULT_LANGUAGE;
+};
+
+export const writeLanguage = (storage, language) => {
+    storage.setItem(SAVE_KEYS.language, language);
 };
 
 export const browserStorage = globalThis.localStorage;
