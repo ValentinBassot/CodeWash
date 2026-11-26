@@ -30,9 +30,9 @@ cp .env.example .env
 | Variable | Used for | Format | Default |
 |---|---|---|---|
 | `VITE_BUG_REPORT_EMAIL` | Contact that receives bug reports | e-mail address | none |
-| `VITE_TRIVIA_API_URL` | Question source of the trivia game | `http(s)://` URL | none |
+| `VITE_TRIVIA_API_URL` | Question source of the Trivia skill | `http(s)://` URL | `https://opentdb.com/api.php` |
 
-Every variable is optional. Values are read once at startup by `src/config.js`, which rejects a malformed value with an error naming the variable. Vite copies them into the bundle at build time: rebuild (`npm run build`, `npm start`) after changing `.env`. Only variables starting with `VITE_` reach the game, and they are visible in the built files, so never put a secret there.
+Every variable is optional. Values are read once at startup by `src/config.js`, which rejects a malformed value with an error naming the variable. Vite copies them into the bundle at build time: rebuild (`npm run build`, `npm start`) after changing `.env`. Only variables starting with `VITE_` reach the game, and they are visible in the built files, so never put a secret there. Trivia itself works with no `.env` at all — `VITE_TRIVIA_API_URL` only needs setting to point it at a different question source (see `src/io/triviaApi.js`).
 
 ## Commands
 
@@ -131,3 +131,4 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how these layers fit togeth
 - [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md): how to demo the system and how a player discovers/uses each added feature
 - [docs/ACCEPTANCE_CRITERIA.md](docs/ACCEPTANCE_CRITERIA.md): what "done" means for the 4 chosen feature missions
 - [docs/ADDING_A_THEME.md](docs/ADDING_A_THEME.md): how to add a new theme, written for non-developers
+- [docs/ADDING_A_GAME.md](docs/ADDING_A_GAME.md): how Trivia was added, as a template for the next mini-game

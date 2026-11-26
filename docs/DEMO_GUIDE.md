@@ -11,7 +11,7 @@ night before the defense (the Scout Rule again).
 |---|---|---|
 | Themes | In progress — partially usable today | [below](#themes) |
 | Translation | Not started | [below](#translation-not-shipped-yet) |
-| New game (trivia) + New game+ | Not started | [below](#new-game-and-new-game-not-shipped-yet) |
+| New game (trivia) + New game+ | Shipped | [below](#new-game-and-new-game-trivia) |
 
 ## 2-minute demo script (works today, no feature needed)
 
@@ -61,14 +61,31 @@ menu lists the available languages; picking one changes every screen immediately
 is remembered on the next launch. This section gets filled in with real screenshots/steps as part
 of that feature's pull request.
 
-## New game and New game+ (not shipped yet)
+## New game and New game+ (Trivia)
 
-Not implemented: no Trivia skill card exists yet, `VITE_TRIVIA_API_URL` is reserved in
-`src/config.js` but unused. Expected, once shipped (see `docs/ACCEPTANCE_CRITERIA.md` → New
-game): a 7th skill card next to the existing 6, using the same look and battle flow. New game+
-makes it contribute to levels/achievements exactly like the original 6 — indistinguishable from
-them. This section gets filled in with real screenshots/steps as part of that feature's pull
-request.
+**How a player finds it:** Trivia is the 7th skill card in the carousel, right after Patterns.
+Its button says "Quiz!" instead of "Enchant!"/"Calculate!"/etc., but otherwise looks and behaves
+exactly like any other skill card — same level badge, same HP bar, same difficulty picker once
+unlocked.
+
+**How to use it:** press "Quiz!" to start a battle (a brief "Loading..." state fetches the first
+batch of questions from `opentdb.com`, or the API set in `VITE_TRIVIA_API_URL`). Each round shows
+one question and up to 4 answer buttons — tap the right one to hit the mob, a wrong one costs a
+heart, exactly like every other skill.
+
+**If the questions can't be fetched** (no internet, the API is down): the card shows "Couldn't
+load trivia questions. Check your connection." with a Retry button — the game never crashes, and
+every other skill keeps working normally.
+
+**New game+ — what makes it indistinguishable from the originals:**
+
+- It contributes real levels, XP, difficulty progression and badge drops — through the exact same
+  `src/domain/battle.js` code every other skill uses, unmodified.
+- It has its own achievement, "Trivia Scholar" (reach level 10 in Trivia), alongside the generic
+  cross-skill achievements (Jack of All Trades, Badge Collector...) which already counted it
+  automatically.
+- `docs/ADDING_A_GAME.md` documents why so little special-casing was needed, for whoever adds the
+  next one.
 
 ## Keeping this guide current
 

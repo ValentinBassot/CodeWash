@@ -38,6 +38,9 @@ const SkillCard = ({
     selectedBorder,
     borderColor,
     bossHealing,
+    isTriviaLoading,
+    triviaError,
+    onTriviaRetry,
 }) => {
     const isHit = useHitFlash(damageNumbers.length);
     const { scale, showPanel } = useBattleScale();
@@ -194,16 +197,20 @@ const SkillCard = ({
                         onMicClick={onMicClick}
                         speechFallback={speechFallback}
                         onTypeWord={onTypeWord}
+                        isTriviaLoading={isTriviaLoading}
+                        triviaError={triviaError}
+                        onTriviaRetry={onTriviaRetry}
                     />
                 ) : (
                     <div className="flex-1 flex flex-col items-center justify-center">
                         <p className="text-gray-400 text-center mb-4 px-2">{config.taskDescription}</p>
                         <button
                             onClick={onStartBattle}
+                            disabled={config.id === 'trivia' && isTriviaLoading}
                             style={buttonStyle}
-                            className={`w-full text-white text-3xl font-bold py-6 rounded-lg active:shadow-none active:translate-y-[6px] transition-all border-2 uppercase tracking-wider`}
+                            className={`w-full text-white text-3xl font-bold py-6 rounded-lg active:shadow-none active:translate-y-[6px] transition-all border-2 uppercase tracking-wider disabled:opacity-60`}
                         >
-                            {config.actionName}
+                            {config.id === 'trivia' && isTriviaLoading ? 'Loading...' : config.actionName}
                         </button>
                     </div>
                 )}

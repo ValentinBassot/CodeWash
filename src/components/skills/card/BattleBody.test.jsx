@@ -69,6 +69,24 @@ describe('BattleBody', () => {
         expect(screen.queryByLabelText('Type the word')).toBeNull();
     });
 
+    it('shows the trivia question and options, with no manual success button', () => {
+        const challenge = {
+            type: 'trivia',
+            question: 'Capital of France?',
+            answer: 'Paris',
+            options: ['Paris', 'Lyon'],
+        };
+        setup('trivia', { challenge });
+        expect(screen.getByText('Capital of France?')).toBeTruthy();
+        expect(screen.getByText('Paris')).toBeTruthy();
+        expect(screen.queryByText('Skip / Manual Success')).toBeNull();
+    });
+
+    it('shows a loading message for trivia while questions are being fetched', () => {
+        setup('trivia', { isTriviaLoading: true, challenge: null });
+        expect(screen.getByText(/Loading questions/)).toBeTruthy();
+    });
+
     it('shows the Complete! button for cleaning', () => {
         setup('cleaning');
         expect(screen.getByRole('button', { name: 'Complete!' })).toBeTruthy();

@@ -32,10 +32,11 @@ afterEach(() => {
 describe('skill carousel', () => {
     it('shows five cards around the first skill, the two farther ones being out of reach', () => {
         render(<App />);
-        for (const action of ['Enchant!', 'Calculate!', 'Craft!', 'Solve!', 'Match!']) {
+        for (const action of ['Enchant!', 'Calculate!', 'Craft!', 'Solve!', 'Quiz!']) {
             expect(cardButtons(action)).toHaveLength(1);
         }
         expect(cardButtons('Organize!')).toHaveLength(0);
+        expect(cardButtons('Match!')).toHaveLength(0);
     });
 
     it('the cards that are not shown cannot be reached nor clicked', () => {
@@ -60,7 +61,8 @@ describe('skill carousel', () => {
     it('the left arrow moves to the previous skill', () => {
         render(<App />);
         fireEvent.click(leftArrow());
-        expect(cardButtons('Organize!')).toHaveLength(1);
+        expect(cardButtons('Quiz!')).toHaveLength(1);
+        expect(cardButtons('Organize!')).toHaveLength(0);
         expect(cardButtons('Craft!')).toHaveLength(0);
         expect(cardButtons('Solve!')).toHaveLength(1);
     });

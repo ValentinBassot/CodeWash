@@ -28,6 +28,7 @@ export default defineConfig([
             'src/domain/random.js',
             'src/domain/clock.js',
             'src/io/speechRecognition.js',
+            'src/io/triviaApi.js',
             '**/*.test.*',
             'src/test/**',
         ],
@@ -47,6 +48,7 @@ export default defineConfig([
                 'error',
                 { name: 'webkitSpeechRecognition', message: 'Use src/io/speechRecognition.js.' },
                 { name: 'localStorage', message: 'Use src/persistence/profileStorage.js.' },
+                { name: 'fetch', message: 'Use src/io/triviaApi.js.' },
             ],
             'no-restricted-syntax': [
                 'error',

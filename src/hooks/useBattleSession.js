@@ -14,6 +14,7 @@ import {
 import { generateChallenge } from '../domain/challenge';
 import { isSpeechRecognitionAvailable } from '../io/speechRecognition';
 import { useVoiceListener } from './useVoiceListener';
+import { useTriviaQueue } from './useTriviaQueue';
 import { BASE_ASSETS, HOSTILE_MOBS, SKILL_DATA } from '../constants/gameData';
 import {
     playClick,
@@ -48,10 +49,36 @@ export const useBattleSession = ({ skills, setSkills, stats, setStats, checkAchi
     const liveRef = useRef({ skills, stats, playerHealth });
     const challengeDataRef = useRef(null);
     const damageIdRef = useRef(0);
+    const battleDifficultyRef = useRef(null);
+    const {
+        queue: triviaQueue,
+        isLoading: isTriviaLoading,
+        hasError: triviaError,
+        ensureReady: ensureTriviaReady,
+        consumeNext: consumeTriviaNext,
+        retry: refillTrivia,
+    } = useTriviaQueue();
+
+    const nextChallengeFor = (skillConfig, challengeDiff) =>
+        skillConfig.challengeType === 'trivia'
+            ? consumeTriviaNext(challengeDiff)
+            : generateChallenge(skillConfig.challengeType, challengeDiff);
 
     useEffect(() => {
         challengeDataRef.current = challengeData;
     }, [challengeData]);
+
+    useEffect(() => {
+        battleDifficultyRef.current = battleDifficulty;
+    }, [battleDifficulty]);
+
+    useEffect(() => {
+        const battlingId = battlingSkillIdRef.current;
+        const skill = battlingId && SKILL_DATA.find((s) => s.id === battlingId);
+        if (skill?.challengeType === 'trivia' && !challengeDataRef.current && triviaQueue.length > 0) {
+            setChallengeData(consumeTriviaNext(battleDifficultyRef.current));
+        }
+    }, [triviaQueue, consumeTriviaNext]);
 
     useEffect(() => {
         battlingSkillIdRef.current = battlingSkillId;
@@ -167,7 +194,7 @@ export const useBattleSession = ({ skills, setSkills, stats, setStats, checkAchi
 
         if (skillConfig.hasChallenge && skillConfig.id !== 'memory') {
             const challengeDiff = battleDifficulty || skillDifficulty;
-            setChallengeData(generateChallenge(skillConfig.challengeType, challengeDiff));
+            setChallengeData(nextChallengeFor(skillConfig, challengeDiff));
             if (skillConfig.challengeType === 'reading') voice.markHandled();
         } else if (skillConfig.id === 'memory') {
             setBattlingSkillId(null);
@@ -217,12 +244,13 @@ export const useBattleSession = ({ skills, setSkills, stats, setStats, checkAchi
         }
     };
 
-    const startBattle = (id) => {
+    const startBattle = async (id) => {
         const skill = SKILL_DATA.find((s) => s.id === id);
-        setBattlingSkillId(id);
         const challengeDiff = getChallengeDifficulty(skills[id]);
+        if (skill.challengeType === 'trivia') await ensureTriviaReady(challengeDiff);
+        setBattlingSkillId(id);
         setBattleDifficulty(challengeDiff);
-        setChallengeData(generateChallenge(skill.challengeType, challengeDiff));
+        setChallengeData(nextChallengeFor(skill, challengeDiff));
         playClick();
         startBGM();
         if (skill.challengeType === 'reading' && isSpeechRecognitionAvailable()) voice.start(id);
@@ -253,5 +281,8 @@ export const useBattleSession = ({ skills, setSkills, stats, setStats, checkAchi
         handlePhantomLevelAward,
         startBattle,
         endBattle,
+        isTriviaLoading,
+        triviaError,
+        retryTrivia: () => refillTrivia(battleDifficulty || 1),
     };
 };

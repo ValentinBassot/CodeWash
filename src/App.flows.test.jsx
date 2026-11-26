@@ -143,9 +143,9 @@ describe('profiles', () => {
         openSettings();
         const levelOf = (name) => profileCard(name).parentElement.textContent.match(/LV\.(\d+)/)[1];
 
-        expect(levelOf('Player 1')).toBe('6');
-        expect(levelOf('Player 2')).toBe('6');
-        expect(levelOf('Player 3')).toBe('6');
+        expect(levelOf('Player 1')).toBe('7');
+        expect(levelOf('Player 2')).toBe('7');
+        expect(levelOf('Player 3')).toBe('7');
     });
 
     it('the current profile can be renamed', () => {

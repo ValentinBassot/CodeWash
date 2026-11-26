@@ -29,8 +29,16 @@ const missing = (value) => assetPaths(value).filter((p) => !existsSync(resolve('
 afterEach(() => vi.restoreAllMocks());
 
 describe('game structure', () => {
-    it('has six skills in this order', () => {
-        expect(SKILL_DATA.map((s) => s.id)).toEqual(['reading', 'math', 'writing', 'cleaning', 'memory', 'patterns']);
+    it('has seven skills in this order (trivia is the 7th, added by the New game mission)', () => {
+        expect(SKILL_DATA.map((s) => s.id)).toEqual([
+            'reading',
+            'math',
+            'writing',
+            'cleaning',
+            'memory',
+            'patterns',
+            'trivia',
+        ]);
     });
 
     it('has three selectable themes, plus spy configured but not shown yet (D33: no art)', () => {

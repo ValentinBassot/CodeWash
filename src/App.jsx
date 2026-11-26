@@ -177,6 +177,9 @@ const App = () => {
         handlePhantomLevelAward,
         startBattle,
         endBattle,
+        isTriviaLoading,
+        triviaError,
+        retryTrivia,
     } = useBattleSession({ skills, setSkills, stats, setStats, checkAchievements, startBGM });
     const { isListening, spokenText, isFinalSpeech } = voice;
 
@@ -587,6 +590,9 @@ const App = () => {
                                         selectedBorder={selectedBorder}
                                         borderColor={borderColor}
                                         bossHealing={bossHealing === item.id}
+                                        isTriviaLoading={isTriviaLoading}
+                                        triviaError={triviaError}
+                                        onTriviaRetry={retryTrivia}
                                     />
                                 </div>
                             );

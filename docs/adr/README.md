@@ -9,3 +9,4 @@ One file per architecture decision: the context, the decision, and its consequen
 | 0003 | [Every sound goes through the sound manager](0003-one-sound-manager.md) | Accepted |
 | 0004 | [Browser APIs live behind src/io](0004-browser-apis-behind-src-io.md) | Accepted |
 | 0005 | [Every save read/write goes through one persistence module](0005-persistence-behind-one-module.md) | Accepted |
+| 0006 | [The trivia API goes through one replaceable fetch provider](0006-trivia-api-behind-src-io.md) | Accepted |

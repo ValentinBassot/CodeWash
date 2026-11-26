@@ -17,29 +17,40 @@ trivia isn't wired into those systems yet (New game). Then (New game+, only afte
 fully wire it into achievements and levels, with no visible difference from the original 6 skills,
 and document how to add another game in the future.
 
-**Today:** not started. `VITE_TRIVIA_API_URL` is already reserved in `src/config.js` for this.
-Board: "À faire".
+**Today:** shipped. Trivia is the 7th skill (`SKILL_DATA`), uses `opentdb.com` by default
+(overridable via `VITE_TRIVIA_API_URL`), and is fully wired into levels/XP/badges/achievements —
+no "unlinked" intermediate state was needed (see `docs/ADDING_A_GAME.md` for why: the existing
+battle/persistence/achievement systems are already generic over `SKILL_DATA`).
 
 **Acceptance criteria**
 
-- [ ] Trivia appears as a 7th skill card, using the same shell as the others (`SkillCard` +
+- [x] Trivia appears as a 7th skill card, using the same shell as the others (`SkillCard` +
       `card/*`: same difficulty picker, battle info panel, fonts, buttons, borders)
-- [ ] Questions come from the configured API; a missing/failed API call fails gracefully (no
-      crash, a visible message) — following the project's "no silent errors" rule (D28)
-- [ ] All 6 existing skills still work exactly as before with Trivia present but unlinked —
-      the full existing test suite (500+ tests) stays green
-- [ ] (New game+) Trivia contributes real levels/XP through `domain/battle.js`, has at least one
-      achievement in `constants/achievements.js`, and at least one collectible tied to a level
-      milestone
-- [ ] (New game+) A player cannot tell Trivia apart from the original 6 skills by look or feel
-- [ ] A short doc ("how to add a new game") exists, naming every file a new game must touch
+- [x] Questions come from the configured API; a missing/failed API call fails gracefully (no
+      crash, a visible "Couldn't load trivia questions" message + Retry button) — no silent errors
+      (D28)
+- [x] All 6 existing skills still work exactly as before with Trivia present — full suite green
+      (648 tests)
+- [x] (New game+) Trivia contributes real levels/XP through `domain/battle.js` (unmodified —
+      generic), has a dedicated achievement (`trivia_scholar` in `constants/achievements.js`), and
+      collectibles at the same level milestones as every other skill (the existing badge/loot-box
+      system, also unmodified)
+- [x] (New game+) A player cannot tell Trivia apart from the original 6 skills structurally: same
+      components, same hit/mistake/level-up code paths, verified by `App.trivia.test.jsx`
+      asserting the exact same damage/XP numbers as `App.battle.test.jsx`'s math battle
+- [x] A short doc ("how to add a new game") exists: `docs/ADDING_A_GAME.md`
 
 **How we measure it**
 
-- 100% line coverage on the new trivia code (domain rules + API wrapper), ≥80% on any existing
-  file touched — same gate the CI already enforces (`scripts/diff-coverage.mjs`)
-- Manual check: play a Trivia round, then unplug the network and confirm no crash
-- Regression: `npm test` stays green before and after
+- 100% line/function coverage on the new trivia code (`domain/trivia.js`, `io/triviaApi.js`,
+  `hooks/useTriviaQueue.js`, `components/skills/games/TriviaGame.jsx`) — all fully unit-tested
+- Full suite: 648 tests pass, `npm run lint` and `npm run format:check` clean, `npm run build`
+  succeeds
+- Global coverage after this feature: 93.86% statements / 88.13% branches / 91.57% functions /
+  94.67% lines — above every threshold in `vite.config.js`
+- Manual check still recommended: play a Trivia round in `npm run dev`, then disable the network
+  and confirm the Retry flow (automated tests mock the fetch, they don't prove the real
+  `opentdb.com` endpoint is reachable from every network)
 
 ## Themes
 
