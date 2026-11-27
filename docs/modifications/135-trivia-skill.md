@@ -1,6 +1,6 @@
-# 098 - Trivia: a 7th skill, fully integrated (New game + New game+)
+# 135 - Trivia: a 7th skill, fully integrated (New game + New game+)
 
-- **Date:** 2026-11-24
+- **Date:** 2026-11-26
 - **Commit(s):** `feat(trivia): add the trivia skill (New game + New game+)`
 - **Debt item:** none (feature mission)
 

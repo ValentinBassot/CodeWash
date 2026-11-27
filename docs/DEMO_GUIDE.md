@@ -29,7 +29,8 @@ night before the defense (the Scout Rule again).
 drawer. Its "Theme Select" section shows one thumbnail per theme.
 
 **How to use it:** click a theme's thumbnail — it applies immediately, no confirmation step.
-Background, logo, and (for finished themes) the mob art and music change with it.
+Background, logo, and (for finished themes) the mob art change with it. The music and the sound
+effects do not change with the theme yet (`docs/DEBT.md` D34).
 
 **What's actually playable today:** 3 themes are offered in the picker, all fully working end to
 end, including the memory game's card back:
@@ -68,6 +69,14 @@ per-theme flavor text (e.g. K-Pop's "Decryption" instead of "Reading"), in-battl
 regardless of the chosen language for now. See the Translation checklist in
 `docs/ACCEPTANCE_CRITERIA.md` and `docs/DEBT.md` D36.
 
+**Voice recognition and the questions stay in English, whatever the language.** Switching to French
+does not change what the game asks the player to say or write: the microphone always listens for
+English (`en-US` in `src/hooks/useVoiceListener.js`), and the reading and writing word lists are
+English words. So in the French interface the reading and writing games still ask for English
+words, and the Trivia questions that come from the API (`opentdb.com`) are in English too. This is
+a product decision, not a bug: only the interface text is translated (see ADR 0007). Say it out
+loud during a demo in French so nobody expects French words.
+
 ## New game and New game+ (Trivia)
 
 **How a player finds it:** Trivia is the 7th skill card in the carousel, right after Patterns.
@@ -75,13 +84,14 @@ Its button says "Quiz!" instead of "Enchant!"/"Calculate!"/etc., but otherwise l
 exactly like any other skill card — same level badge, same HP bar, same difficulty picker once
 unlocked.
 
-**How to use it:** press "Quiz!" to start a battle (a brief "Loading..." state fetches the first
+**How to use it:** press "Quiz!" to start a battle (a brief "Loading..." state, "Chargement..." in French, fetches the first
 batch of questions from `opentdb.com`, or the API set in `VITE_TRIVIA_API_URL`). Each round shows
 one question and up to 4 answer buttons — tap the right one to hit the mob, a wrong one costs a
 heart, exactly like every other skill.
 
 **If the questions can't be fetched** (no internet, the API is down): the card shows "Couldn't
-load trivia questions. Check your connection." with a Retry button — the game never crashes, and
+load trivia questions. Check your connection." (or "Too many requests to the trivia service..." when
+the service asks to slow down) with a Retry button, after waiting 10 seconds at most — the game never crashes, and
 every other skill keeps working normally.
 
 **New game+ — what makes it indistinguishable from the originals:**

@@ -1,4 +1,4 @@
-# 099 - A language switch, with English and French (Translation, partial)
+# 136 - A language switch, with English and French (Translation, partial)
 
 - **Date:** 2026-11-26
 - **Commit(s):** `feat(i18n): add a language switch with English and French`

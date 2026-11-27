@@ -30,7 +30,7 @@ battle/persistence/achievement systems are already generic over `SKILL_DATA`).
       crash, a visible "Couldn't load trivia questions" message + Retry button) — no silent errors
       (D28)
 - [x] All 6 existing skills still work exactly as before with Trivia present — full suite green
-      (648 tests)
+      (700 tests)
 - [x] (New game+) Trivia contributes real levels/XP through `domain/battle.js` (unmodified —
       generic), has a dedicated achievement (`trivia_scholar` in `constants/achievements.js`), and
       collectibles at the same level milestones as every other skill (the existing badge/loot-box
@@ -42,12 +42,12 @@ battle/persistence/achievement systems are already generic over `SKILL_DATA`).
 
 **How we measure it**
 
-- 100% line/function coverage on the new trivia code (`domain/trivia.js`, `io/triviaApi.js`,
+- 100% line/function/branch coverage on the new trivia code (`domain/trivia.js`, `io/triviaApi.js`,
   `hooks/useTriviaQueue.js`, `components/skills/games/TriviaGame.jsx`) — all fully unit-tested
-- Full suite: 648 tests pass, `npm run lint` and `npm run format:check` clean, `npm run build`
-  succeeds
-- Global coverage after this feature: 93.86% statements / 88.13% branches / 91.57% functions /
-  94.67% lines — above every threshold in `vite.config.js`
+- Full suite: 700 tests pass (71 test files, measured on 2026-11-27), `npm run lint` and
+  `npm run format:check` clean
+- Global coverage measured on 2026-11-27: 94.04% statements / 87.86% branches / 91.91% functions /
+  94.83% lines — above every threshold in `vite.config.js`
 - Manual check still recommended: play a Trivia round in `npm run dev`, then disable the network
   and confirm the Retry flow (automated tests mock the fetch, they don't prove the real
   `opentdb.com` endpoint is reachable from every network)
@@ -77,7 +77,7 @@ names like Wood/Gold/Diamond kept since they're not Minecraft-specific). Board: 
       and Pokemon now fall back to the shared `memorycard.jpg`)
 - [ ] All theme assets share one aspect ratio everywhere they render, not just the picker
       thumbnails — not audited beyond the picker yet
-- [x] The theme picker has its own visible, scrollable area (096)
+- [x] The theme picker has its own visible, scrollable area (133)
 - [ ] `soundManager.js` plays the active theme's music/SFX, not one fixed set (D34) — **blocked**:
       no per-theme audio files exist in the repo; needs real audio assets, not a code change
 - [x] At least 2 non-original themes are fully playable end to end (K-Pop, Pokemon); `spy` is
@@ -87,15 +87,15 @@ names like Wood/Gold/Diamond kept since they're not Minecraft-specific). Board: 
 - [x] The two Minecraft-only invented terms (`Netherite`, `Nether Portal`) are renamed
       (`Titanium`, `Void Portal`); generic material words (Wood, Stone, Gold, Iron, Emerald,
       Diamond, Obsidian) are kept since they're common words, not Minecraft-specific — justified
-      in `docs/modifications/097-theme-assets-and-branding.md`
+      in `docs/modifications/134-theme-assets-and-branding.md`
 
 **How we measure it**
 
 - A per-theme visual checklist: switch to each of the 3 offered themes, confirm background/logo/
-  mobs/memory-game art all changed and nothing is broken — done, see 097
+  mobs/memory-game art all changed and nothing is broken — done, see 134
 - `gameData.test.js`'s two `KNOWN DEBT` tests were tightened to match what's actually fixed
   (D32/D33), not left to silently pass
-- Full suite: 608 tests pass, lint and format clean on the whole repo
+- Full suite: 700 tests pass (measured on 2026-11-27), lint and format clean on the whole repo
 - D33 and D35 moved from Pinned/Identified to **In progress** (not Done — image-size audit and
   Minecraft branding in achievements.js/UI texts beyond the two renamed terms are still open).
   D34 stays Identified: genuinely blocked on missing audio assets, not something code can fix.
@@ -109,9 +109,12 @@ that adding a third language later is trivial — not a rewrite.
 **Today:** shipped, partially. English and French both exist (`src/constants/texts/en.js`,
 `fr.js`), switchable from a Globe button in the top bar, persisted like the rest of the save
 (`src/persistence/profileStorage.js`). Translated: the top bar's accessible labels, all 7 skills'
-fantasy name/action/description, and every achievement's name/description. Not yet translated:
+fantasy name/action/description, every achievement's name/description, and the Trivia loading and
+error messages. Not yet translated:
 theme flavor text (per-theme skill/mob/boss names), in-battle question content (math problems,
-reading words, writing prompts), and most drawer body text. `docs/DEBT.md` D36: In progress (099).
+reading words, writing prompts), and most drawer body text. The voice recognition stays on English (`en-US`) and the reading and
+writing word lists and the Trivia questions are English whatever the language (ADR 0007).
+`docs/DEBT.md` D36: In progress (136).
 
 **Acceptance criteria**
 
@@ -136,8 +139,8 @@ reading words, writing prompts), and most drawer body text. `docs/DEBT.md` D36: 
 - `src/App.translation.test.jsx`: switches language through the real top-bar button, checks the
   top bar and a skill card's text change, a battle still opens and works, the choice survives a
   remount, and switching back to English restores the originals
-- Full suite: 671 tests pass, lint/format clean, build succeeds
-- D36 moved from Identified to **In progress** in `docs/DEBT.md` (099) — not Done, since the
+- Full suite: 700 tests pass (measured on 2026-11-27), lint/format clean
+- D36 moved from Identified to **In progress** in `docs/DEBT.md` (136) — not Done, since the
   translation isn't exhaustive yet (see the unchecked criterion above)
 
 ## Common rule for all 4

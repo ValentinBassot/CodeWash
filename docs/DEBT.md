@@ -192,10 +192,10 @@ Measured on 2026-11-06 on the code as received. Each line gives the command, so 
 | D30 | UI and mob sounds sit in nested folders: none of them plays | `public/assets/sounds/ui/ui/`, `sounds/mob/mob/`, `soundManager.js` | bug | 4 | 5 | 20 | S | P1 | Pinned (011) |
 | D31 | Microphone never restarts after a session ends, its button does nothing | `App.jsx:999-1090` | I/O in domain | 4 | 4 | 16 | S | P1 | Done (036) |
 | D32 | Memory, patterns and wrong-answer sounds point to 10 missing files (the mismatch sound also plays on every wrong math and writing answer) | `gameData.jsx:4`, `SkillCard.jsx:228,338,374,409,417` | bug | 3 | 5 | 15 | S | P2 | Pinned (012) |
-| D33 | Themes: missing assets, inconsistent configuration | `gameData.jsx:175-214` | hardcoded values | 4 | 5 | 20 | M | P1 | In progress (012, 096, 097) |
+| D33 | Themes: missing assets, inconsistent configuration | `gameData.jsx:175-214` | hardcoded values | 4 | 5 | 20 | M | P1 | In progress (012, 133, 134) |
 | D34 | Music and sounds not tied to the theme | `soundManager.js:7-13` | hardcoded values | 3 | 5 | 15 | M | P2 | Identified |
-| D35 | Minecraft branding hard-coded | `gameData.jsx:411-416`, `achievements.js`, UI texts | hardcoded values | 3 | 5 | 15 | M | P2 | In progress (097) |
-| D36 | No translation system: UI texts hard-coded in English | `src/components/**`, `gameData.jsx`, `achievements.js` | hardcoded values | 3 | 5 | 15 | L | P2 | In progress (099) |
+| D35 | Minecraft branding hard-coded | `gameData.jsx:411-416`, `achievements.js`, UI texts | hardcoded values | 3 | 5 | 15 | M | P2 | In progress (134) |
+| D36 | No translation system: UI texts hard-coded in English | `src/components/**`, `gameData.jsx`, `achievements.js` | hardcoded values | 3 | 5 | 15 | L | P2 | In progress (136) |
 | D37 | Bug report button opens a placeholder | `BugReportModal.jsx` | missing feature | 3 | 5 | 15 | M | P2 | Pinned (022) |
 | D38 | 201 MB of uncompressed WAV shipped in the `.exe` | `public/assets/sounds/` | large assets | 4 | 4 | 16 | L | P1 | Identified |
 | D39 | Speech recognition feels very slow | `App.jsx:999-1090`, `SkillCard.jsx:266-282` | I/O in domain | 3 | 5 | 15 | M | P2 | Identified |
@@ -229,7 +229,7 @@ Impact (rows) × likelihood (columns). Top-right is treated first.
 - Lowering a threshold or bypassing a gate is debt: it gets a line and a reason.
 - At the end of the project, everything not Done becomes the residual debt handed over to the next team.
 
-## 7. Residual debt — handover snapshot (2026-11-18)
+## 7. Residual debt — handover snapshot (2026-11-18, D33, D35 and D36 updated 2026-11-27)
 
 39 of the 66 items above are Done. The 27 below are not: this is the residual debt, handed over
 as-is per the rule in §6. Re-generate this section (`grep -c` on the status column, or re-read §3)
@@ -243,15 +243,17 @@ whenever items move; do not hand-edit the counts.
 | D27 | `SkillCard` still has unfinished pieces of its split | 20 | XL | Same shape as D26, 9 PRs landed (064...077) |
 | D01 | Safety net (tests + CI) | 25 | L | Tests and CI exist and run on every PR; keeping this "In progress" rather than "Done" because a safety net is never finished, only maintained |
 | D28 | Errors still swallowed in a few spots | 9 | S | Two rounds done (043, 078); a few `console.warn`/`.catch()` left, not yet located one by one |
+| D33 | Themes: missing assets, inconsistent config | 20 | M | Themes mission, 012, 133 and 134 landed; image sizes across every place a theme image renders are not audited yet |
+| D35 | Minecraft branding hard-coded | 15 | M | 134 renamed the two Minecraft-only terms; branding in the other texts is still open |
+| D36 | No translation system | 15 | L | Translation mission, 136 landed: English and French for the top bar, the skills, the achievements and the Trivia messages; theme flavor text, battle content and most drawer text stay English |
 
 ### Pinned — confirmed by a characterization test, fix not shipped
 
 | ID | Item | Risk | Effort | Note |
 |---|---|---|---|---|
 | D30 | UI/mob sounds in nested folders, silently 404ing | 20 | S | Test pins the bug (011); cheapest high-risk item left — should be next |
-| D33 | Themes: missing assets, inconsistent config | 20 | M | Tied to the in-progress Themes feature mission |
 | D32 | 10 missing sound files (memory/patterns/wrong-answer) | 15 | S | Same family as D30 |
-| D37 | Bug report button opens a placeholder | 15 | M | Tied to the Bug Reporting feature mission (not chosen among the 4 shipped features) |
+| D37 | Bug report button opens a placeholder | 15 | M | A Bug Reporting pull request exists (notes 100 to 106), outside this branch; still Pinned here until it is merged |
 | D42 | Reading word list has a data error (`CROCODILE`, `I LOVE MOM`) | 10 | S | One-line data fix, no code change — easy win if time remains |
 | D41 | Parental check: one fixed answer unlocks everything | 9 | S | Security-adjacent but low real-world impact (kids app, not a payment gate) |
 | D45 | Leftover "Skip / Manual Success" debug button | 12 | S | Should not ship to players; same priority as D30 for a quick pass |
@@ -260,11 +262,9 @@ whenever items move; do not hand-edit the counts.
 
 | ID | Item | Risk | Effort | Note |
 |---|---|---|---|---|
-| D38 | 201 MB of uncompressed WAV in the `.exe` | 16 | L | Performance mission; needs audio re-encoding, out of scope unless Performance is chosen |
+| D38 | 201 MB of uncompressed WAV in the `.exe` | 16 | L | Performance mission; a Performance pull request exists (notes 110 and 111) and a monitoring one (notes 120 to 126), outside this branch; still Identified here until they are merged |
 | D39 | Speech recognition feels slow | 15 | M | Same mission as D38 |
 | D34 | Sounds not tied to the theme | 15 | M | Depends on D33 (themes) landing first |
-| D35 | Minecraft branding hard-coded | 15 | M | Blocks full re-theming; cosmetic, not a bug |
-| D36 | No translation system | 15 | L | Translation feature mission (board: "À faire") |
 | D07 | No branch protection on GitHub | 12 | S | Repo setting, not a code change — quick to close |
 | D09 | 31 npm vulnerabilities (dev-only) | 9 | M | No production impact; low urgency |
 | D47 | Slow App-mounting tests (4-8s, up to 20s under parallel coverage) | 9 | M | Coverage gate still passes; a developer-experience cost, not a risk to players |
@@ -280,6 +280,6 @@ whenever items move; do not hand-edit the counts.
 ### Reading this table
 
 - **Highest-risk, cheapest to close** (do these first if time remains): D30, D45, D42 — all S effort, risk ≥ 12.
-- **Tied to a feature mission, not a standalone bug**: D33, D34, D36, D37, D38, D39 — closing these means picking that feature mission, not a quick fix.
+- **Tied to a feature mission, not a standalone bug**: D33, D34, D35, D36 (Themes and Translation, in progress here), D37 (Bug Reporting), D38, D39 (Performance) — closing these means finishing or merging that feature mission, not a quick fix. The Bug Reporting, Performance and monitoring missions have their own pull requests, which are not part of this branch.
 - **Pure cleanup, no player-visible effect**: D11, D12, D13, D29, D43, D65, D66 — safe to leave for the next team, no risk to the game as shipped.
 - **Structural, ongoing by nature**: D01, D26, D27, D28 — "In progress" is the correct final state for these, not a sign of neglect; each has 4-11 PRs behind it already.

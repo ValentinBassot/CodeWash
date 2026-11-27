@@ -1,6 +1,6 @@
 # 0006 - The trivia API goes through one replaceable fetch provider
 
-- **Date:** 2026-11-24
+- **Date:** 2026-11-26
 - **Status:** Accepted
 - **Debt item:** none (New game mission)
 
@@ -19,7 +19,9 @@ live connection.
 [0004](0004-browser-apis-behind-src-io.md)'s `speechRecognition.js`. ESLint forbids the global
 `fetch` in `src/` outside this module and its tests. `fetchTriviaQuestions({ amount, difficulty,
 apiUrl })` builds the request and returns the parsed `results` array, or throws on an HTTP error or
-a non-zero `response_code` — callers (currently `src/hooks/useTriviaQueue.js`) decide what to do
+a non-zero `response_code`, or when the service does not answer within 10 seconds (the
+request is aborted); the errors carry a `kind` (`rate-limit` for HTTP 429 and `response_code` 5,
+`timeout`, `http`, `api`) — callers (currently `src/hooks/useTriviaQueue.js`) decide what to do
 with a failure (show a retry button), nothing here swallows it silently.
 
 Turning a raw API result into something the game can display (decoding, shuffling the answer

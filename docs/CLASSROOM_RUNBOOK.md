@@ -1,4 +1,4 @@
-# Runbook — what to do when it breaks in the middle of a school day
+# Classroom runbook — what to do when it breaks in the middle of a school day
 
 For whoever is running the robots' class when Level Up RPG misbehaves. The first part needs no
 developer skills — try it in the classroom, right now. The last section ("For the dev on duty")

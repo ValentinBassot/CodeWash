@@ -45,3 +45,10 @@ matching its hardcoded default.
   achievement names/descriptions are, but theme flavor text (mob/boss names per theme), in-battle
   question content (math problems, reading words), and most drawer body text are still English
   only. Each is a safe, additive follow-up with the same pattern — see `docs/DEBT.md` D36.
+- Translating the interface does not translate what the player says or writes: the microphone is
+  kept on `en-US` (`src/hooks/useVoiceListener.js`), the reading and writing word lists are
+  English, and the Trivia questions come in English from the API. In the French interface those
+  games still ask for English words. This is a product decision recorded here, not a missing key:
+  changing it needs a recognition language per game and word lists per language.
+- A key missing from a language falls back to the English text (`withEnglishFallback` in
+  `src/constants/texts/index.js`), on top of the parity test that fails when a key is missing.

@@ -18,7 +18,10 @@ difficulty/mob/level math), you get all of this for free too.
 
 1. **A `SKILL_DATA` entry** (`src/constants/gameData.jsx`): `id`, `name`, `fantasyName`,
    `actionName`, `taskDescription`, an icon (`img`), `colorStyle`/`accent` for the card, a `boss`
-   label, `hasChallenge: true`, and a unique `challengeType`.
+   label, `hasChallenge: true`, and a unique `challengeType`. Add the same skill in
+   `src/constants/texts/en.js` and `fr.js` under `skills.<id>` (name, action, description): the
+   parity test fails if one language misses it, and any message your game shows goes in its own
+   section of both files, like `trivia` ([ADR 0007](adr/0007-plain-dictionaries-for-translation.md)).
 2. **A themed name per existing theme**, in each `THEME_CONFIG.<theme>.skills` object — optional,
    but needed for "no visible difference from the originals" (themes without an entry fall back to
    the plain `SKILL_DATA.name`).
@@ -57,4 +60,4 @@ difficulty/mob/level math), you get all of this for free too.
   reminder that the skill list is itself under test, not just trusted.
 - The skill carousel tests in `src/App.navigation.test.jsx` assert exactly which action buttons
   are visible around a given center card; adding a skill shifts that window. Expected, not a bug —
-  update the assertions to the new reality, the same way 096/097 did for Trivia.
+  update the assertions to the new reality, the same way note 135 did for Trivia.

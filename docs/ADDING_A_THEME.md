@@ -9,8 +9,8 @@ this.
 
 - One background picture for the theme (what players see behind the menu).
 - One small logo picture.
-- A square-ish picture for each skill's "mob" — by default there are 6 skills (Reading, Math,
-  Writing, Cleaning, Memory, Patterns), each needs its own mob picture, plus one for the boss of
+- A square-ish picture for each skill's "mob" — by default there are 7 skills (Reading, Math,
+  Writing, Cleaning, Memory, Patterns, Trivia), each needs its own mob picture, plus one for the boss of
   each skill.
 - A short name for the theme (e.g. "Space Explorers").
 
@@ -26,8 +26,8 @@ existing ones, so nothing looks stretched or squashed when a player switches the
      `public/assets/mobs/space/`. Use simple lowercase names with no spaces, e.g.
      `robot.png`, `comet.png`.
 
-2. **Open `src/constants/gameData.jsx`.** Find `THEME_CONFIG` near the top — it's a list, one
-   entry per existing theme (`minecraft`, `kpop`, `pokemon`, `spy`). Copy one of them (the
+2. **Open `src/constants/gameData.jsx`.** Find `THEME_CONFIG` — it's an object, one
+   entry per existing theme, each under its theme id as the key (`minecraft`, `kpop`, `pokemon`, `spy`). Copy one of them (the
    `minecraft` one is the most complete example) and change:
    - The key (e.g. `space:`) — this is the internal id, lowercase, no spaces.
    - `name`: the name shown to players (e.g. `'Space Explorers'`).
@@ -36,7 +36,7 @@ existing ones, so nothing looks stretched or squashed when a player switches the
    - `assets.mobs`: one line per skill mob, each pointing to one of your pictures
      (`Reading: 'assets/mobs/space/comet.png'`, and so on — the names on the left don't have to
      match real-world creatures, they're just labels used in the game's text).
-   - `skills`: for each of the 6 skills, give a themed `name` (shown instead of "Reading", "Math"...)
+   - `skills`: for each of the 7 skills, give a themed `name` (shown instead of "Reading", "Math"...)
      and a themed `boss` name.
 
 3. **Add your theme to the picker.** In the same file, find `THEMES_LIST` just below

@@ -1,6 +1,6 @@
 # 0005 - Every save read/write goes through one persistence module
 
-- **Date:** 2026-11-11
+- **Date:** 2026-11-24
 - **Status:** Accepted
 - **Debt item:** D15
 

@@ -104,7 +104,8 @@ Every change to the project has its own short note in this folder, written in th
 | 093 | 2026-11-16 | [The word can be typed when the speech does not work](093-type-the-word.md) |
 | 094 | 2026-11-16 | [The game asks for the microphone when it opens](094-microphone-permission.md) |
 | 095 | 2026-11-17 | [The Electron app opens the system microphone settings when the microphone is blocked](095-microphone-system-settings.md) |
-| 096 | 2026-11-24 | [A visible scrollbar on the theme list](096-visible-theme-scrollbar.md) |
-| 097 | 2026-11-24 | [K-Pop and Pokemon get a working card back, Spy is hidden until it has art, two Minecraft-only terms are renamed](097-theme-assets-and-branding.md) |
-| 098 | 2026-11-24 | [Trivia: a 7th skill, fully integrated (New game + New game+)](098-trivia-skill.md) |
-| 099 | 2026-11-26 | [A language switch, with English and French (Translation, partial)](099-translation.md) |
+| 133 | 2026-11-25 | [A visible scrollbar on the theme list](133-visible-theme-scrollbar.md) |
+| 134 | 2026-11-25 | [K-Pop and Pokemon get a working card back, Spy is hidden until it has art, two Minecraft-only terms are renamed](134-theme-assets-and-branding.md) |
+| 135 | 2026-11-26 | [Trivia: a 7th skill, fully integrated (New game + New game+)](135-trivia-skill.md) |
+| 136 | 2026-11-26 | [A language switch, with English and French (Translation, partial)](136-translation.md) |
+| 137 | 2026-11-27 | [Review fixes of the GitHub issues branch (Trivia, themes, translation, CI, docs)](137-review-fixes-of-the-github-issues-branch.md) |

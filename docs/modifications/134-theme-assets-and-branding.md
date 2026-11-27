@@ -1,6 +1,6 @@
-# 097 - K-Pop and Pokemon get a working card back, Spy is hidden until it has art, two Minecraft-only terms are renamed
+# 134 - K-Pop and Pokemon get a working card back, Spy is hidden until it has art, two Minecraft-only terms are renamed
 
-- **Date:** 2026-11-24
+- **Date:** 2026-11-25
 - **Commit(s):** `fix(themes): fall back missing card backs, hide the unfinished spy theme, rename Minecraft-only terms`
 - **Debt item:** D33, D35
 

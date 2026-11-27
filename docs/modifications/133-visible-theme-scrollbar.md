@@ -1,6 +1,6 @@
-# 096 - A visible scrollbar on the theme list
+# 133 - A visible scrollbar on the theme list
 
-- **Date:** 2026-11-24
+- **Date:** 2026-11-25
 - **Commit(s):** `fix(themes): show a visible scrollbar on the theme list`
 - **Debt item:** D33
 

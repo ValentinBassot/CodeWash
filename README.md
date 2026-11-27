@@ -127,7 +127,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how these layers fit togeth
 - [docs/adr/](docs/adr/README.md): architecture decision records (why the design is the way it is)
 - [docs/LAUNCH.md](docs/LAUNCH.md): first-launch log, the problems found and how they were fixed
 - [docs/MICROPHONE_FEATURE.md](docs/MICROPHONE_FEATURE.md): how voice recognition works in the Reading game
-- [docs/RUNBOOK.md](docs/RUNBOOK.md): what to do when something breaks in the middle of a school day
+- [docs/CLASSROOM_RUNBOOK.md](docs/CLASSROOM_RUNBOOK.md): what to do when something breaks in the middle of a school day
 - [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md): how to demo the system and how a player discovers/uses each added feature
 - [docs/ACCEPTANCE_CRITERIA.md](docs/ACCEPTANCE_CRITERIA.md): what "done" means for the 4 chosen feature missions
 - [docs/ADDING_A_THEME.md](docs/ADDING_A_THEME.md): how to add a new theme, written for non-developers
