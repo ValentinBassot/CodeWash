@@ -33,8 +33,6 @@
         scrollbar-width: none;
     }
 
-    /* Thin but visible scrollbar: used where content can grow past the visible
-       area (e.g. the theme list) and the player needs an obvious hint to scroll. */
     .scrollbar-visible {
         scrollbar-width: thin;
         scrollbar-color: rgba(250, 204, 21, 0.6) rgba(30, 41, 59, 0.4);
