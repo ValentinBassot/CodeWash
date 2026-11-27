@@ -182,6 +182,7 @@ const App = () => {
         endBattle,
         isTriviaLoading,
         triviaError,
+        triviaErrorKind,
         retryTrivia,
     } = useBattleSession({
         skills,
@@ -610,6 +611,8 @@ const App = () => {
                                         bossHealing={bossHealing === item.id}
                                         isTriviaLoading={isTriviaLoading}
                                         triviaError={triviaError}
+                                        triviaErrorKind={triviaErrorKind}
+                                        triviaTexts={texts.trivia}
                                         onTriviaRetry={retryTrivia}
                                         skillTexts={texts.skills[item.id]}
                                     />

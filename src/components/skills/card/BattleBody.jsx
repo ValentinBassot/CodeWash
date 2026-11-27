@@ -26,7 +26,9 @@ const BattleBody = ({
     onTypeWord,
     isTriviaLoading,
     triviaError,
+    triviaErrorKind,
     onTriviaRetry,
+    triviaTexts,
 }) => {
     const memoryConfig = DIFFICULTY_CONTENT.memory[difficulty] || DIFFICULTY_CONTENT.memory[1];
     const memoryPairs = memoryConfig.pairs || 3;
@@ -53,6 +55,8 @@ const BattleBody = ({
                             challenge={challenge}
                             isLoading={isTriviaLoading}
                             hasError={triviaError}
+                            errorKind={triviaErrorKind}
+                            triviaTexts={triviaTexts}
                             onRetry={onTriviaRetry}
                             onAnswer={onAnswer}
                         />

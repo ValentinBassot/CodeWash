@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import TriviaGame from './TriviaGame';
+import { ALL_TEXTS } from '../../../constants/texts';
 
 const challenge = {
     type: 'trivia',
@@ -46,5 +47,26 @@ describe('TriviaGame', () => {
         render(<TriviaGame challenge={challenge} onAnswer={onAnswer} />);
         fireEvent.click(screen.getByText('Berlin'));
         expect(onAnswer).toHaveBeenCalledWith('WRONG');
+    });
+
+    it('shows the dedicated message when the service says there are too many requests', () => {
+        render(<TriviaGame hasError errorKind="rate-limit" onRetry={vi.fn()} onAnswer={vi.fn()} />);
+        expect(screen.getByText(/Too many requests/)).toBeTruthy();
+        expect(screen.getByText('Retry')).toBeTruthy();
+    });
+
+    it('shows the general message for any other error', () => {
+        render(<TriviaGame hasError errorKind="timeout" onRetry={vi.fn()} onAnswer={vi.fn()} />);
+        expect(screen.getByText(/Couldn't load trivia questions/)).toBeTruthy();
+    });
+
+    it('speaks French when given the French texts', () => {
+        const fr = ALL_TEXTS.fr.trivia;
+        const { rerender } = render(<TriviaGame isLoading triviaTexts={fr} onAnswer={vi.fn()} />);
+        expect(screen.getByText('Chargement des questions...')).toBeTruthy();
+
+        rerender(<TriviaGame hasError triviaTexts={fr} onRetry={vi.fn()} onAnswer={vi.fn()} />);
+        expect(screen.getByText('Réessayer')).toBeTruthy();
+        expect(screen.getByText(fr.loadError)).toBeTruthy();
     });
 });

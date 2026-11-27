@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { ALL_TEXTS } from '../constants/texts';
+import { useEffect, useMemo, useState } from 'react';
+import { ALL_TEXTS, withEnglishFallback } from '../constants/texts';
 import { isSupportedLanguage } from '../domain/language';
 import { browserStorage, readLanguage, writeLanguage } from '../persistence/profileStorage';
 
@@ -10,9 +10,15 @@ export const useLanguage = (storage = browserStorage) => {
         writeLanguage(storage, language);
     }, [storage, language]);
 
+    useEffect(() => {
+        document.documentElement.lang = language;
+    }, [language]);
+
     const setLanguage = (next) => {
         if (isSupportedLanguage(next)) setLanguageState(next);
     };
 
-    return { language, setLanguage, texts: ALL_TEXTS[language] };
+    const texts = useMemo(() => withEnglishFallback(ALL_TEXTS[language]), [language]);
+
+    return { language, setLanguage, texts };
 };

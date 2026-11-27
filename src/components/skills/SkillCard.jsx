@@ -9,6 +9,7 @@ import { useHitFlash } from '../../hooks/useHitFlash';
 import { HEARTS_SPACE, useBattleScale } from '../../hooks/useBattleScale';
 import { getLevelStyle, getBorderEffect, getButtonStyle, resolveMob } from './card/cardStyle';
 import { AURA_ADJECTIVES } from '../../utils/mobDisplayUtils';
+import { ALL_TEXTS } from '../../constants/texts';
 
 const PRESTIGE_LEVEL_THRESHOLD = 20;
 
@@ -40,8 +41,10 @@ const SkillCard = ({
     bossHealing,
     isTriviaLoading,
     triviaError,
+    triviaErrorKind,
     onTriviaRetry,
     skillTexts,
+    triviaTexts = ALL_TEXTS.en.trivia,
 }) => {
     const isHit = useHitFlash(damageNumbers.length);
     const { scale, showPanel } = useBattleScale();
@@ -203,6 +206,8 @@ const SkillCard = ({
                         onTypeWord={onTypeWord}
                         isTriviaLoading={isTriviaLoading}
                         triviaError={triviaError}
+                        triviaErrorKind={triviaErrorKind}
+                        triviaTexts={triviaTexts}
                         onTriviaRetry={onTriviaRetry}
                     />
                 ) : (
@@ -214,7 +219,7 @@ const SkillCard = ({
                             style={buttonStyle}
                             className={`w-full text-white text-3xl font-bold py-6 rounded-lg active:shadow-none active:translate-y-[6px] transition-all border-2 uppercase tracking-wider disabled:opacity-60`}
                         >
-                            {config.id === 'trivia' && isTriviaLoading ? 'Loading...' : actionName}
+                            {config.id === 'trivia' && isTriviaLoading ? triviaTexts.loadingAction : actionName}
                         </button>
                     </div>
                 )}

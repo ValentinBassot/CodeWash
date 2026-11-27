@@ -47,4 +47,22 @@ describe('useLanguage', () => {
 
         expect(result.current.language).toBe('en');
     });
+
+    it('tells the document which language the page is in', () => {
+        const { result } = renderHook(() => useLanguage(memoryStorage()));
+        expect(document.documentElement.lang).toBe('en');
+
+        act(() => result.current.setLanguage('fr'));
+
+        expect(document.documentElement.lang).toBe('fr');
+    });
+
+    it('keeps the same texts object between renders of the same language', () => {
+        const { result, rerender } = renderHook(() => useLanguage(memoryStorage()));
+        const first = result.current.texts;
+
+        rerender();
+
+        expect(result.current.texts).toBe(first);
+    });
 });

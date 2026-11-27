@@ -47,6 +47,13 @@ export const TEXTS = {
             taskDescription: 'Answer trivia questions to prove your knowledge and defeat your foes!',
         },
     },
+    trivia: {
+        loadingAction: 'Loading...',
+        loadingQuestions: 'Loading questions...',
+        loadError: "Couldn't load trivia questions. Check your connection.",
+        rateLimited: 'Too many requests to the trivia service. Wait a few seconds, then retry.',
+        retry: 'Retry',
+    },
     achievements: {
         phantom_hunter: { name: 'Ghost Buster', description: 'Catch Phantoms' },
         combined_levels: { name: 'Power Overwhelming', description: 'Reach high combined levels' },

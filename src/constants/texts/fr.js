@@ -45,8 +45,15 @@ export const TEXTS = {
             fantasyName: 'Défi Quiz',
             actionName: 'Quiz !',
             taskDescription:
-                'Réponds à des questions de culture générale pour prouver ton savoir et vaincre tes ennemis !',
+                'Réponds à des questions de culture générale (en anglais) pour prouver ton savoir et vaincre tes ennemis !',
         },
+    },
+    trivia: {
+        loadingAction: 'Chargement...',
+        loadingQuestions: 'Chargement des questions...',
+        loadError: 'Impossible de charger les questions du quiz. Vérifie ta connexion.',
+        rateLimited: 'Trop de demandes au service de quiz. Attends quelques secondes, puis réessaie.',
+        retry: 'Réessayer',
     },
     achievements: {
         phantom_hunter: { name: 'Chasseur de fantômes', description: 'Attrape des Phantoms' },

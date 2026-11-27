@@ -137,4 +137,47 @@ describe('trivia: when the API fails', () => {
 
         expect(screen.getByText('Question 0')).toBeTruthy();
     });
+
+    it('tells the player to wait when the service answers with too many requests', async () => {
+        setTriviaFetchProvider(vi.fn().mockResolvedValue({ ok: false, status: 429 }));
+        render(<App />);
+
+        await startTriviaBattle();
+
+        expect(screen.getByText(/Too many requests/)).toBeTruthy();
+        expect(screen.getByText('Retry')).toBeTruthy();
+    });
+
+    it('shows a loading label on the card button while the questions are being fetched', async () => {
+        setTriviaFetchProvider(vi.fn().mockReturnValue(new Promise(() => {})));
+        render(<App />);
+
+        await startTriviaBattle();
+
+        expect(screen.getByText('Loading...')).toBeTruthy();
+    });
+
+    it('shows the loading label in French when the language is French', async () => {
+        setTriviaFetchProvider(vi.fn().mockReturnValue(new Promise(() => {})));
+        render(<App />);
+        fireEvent.click(screen.getByLabelText('Change language'));
+        fireEvent.click(screen.getByText('Français'));
+
+        pressCard('Quiz !');
+        await flush();
+
+        expect(screen.getByText('Chargement...')).toBeTruthy();
+    });
+
+    it('shows the error message in French when the questions cannot be loaded', async () => {
+        setTriviaFetchProvider(vi.fn().mockRejectedValue(new Error('down')));
+        render(<App />);
+        fireEvent.click(screen.getByLabelText('Change language'));
+        fireEvent.click(screen.getByText('Français'));
+
+        pressCard('Quiz !');
+        await flush();
+
+        expect(screen.getByText('Réessayer')).toBeTruthy();
+    });
 });

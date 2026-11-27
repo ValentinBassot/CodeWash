@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_TEXTS } from './index';
+import { ALL_TEXTS, withEnglishFallback } from './index';
 import { LANGUAGES } from '../../domain/language';
 import { SKILL_DATA } from '../gameData';
 import { ACHIEVEMENTS } from '../achievements';
@@ -43,5 +43,49 @@ describe('ALL_TEXTS', () => {
             expect(ALL_TEXTS.en.achievements[id].name).toBe(achievement.name);
             expect(ALL_TEXTS.en.achievements[id].description).toBe(achievement.description);
         }
+    });
+
+    it('has a trivia section with every message the quiz can show', () => {
+        for (const dictionary of Object.values(ALL_TEXTS)) {
+            expect(Object.keys(dictionary.trivia).sort()).toEqual([
+                'loadError',
+                'loadingAction',
+                'loadingQuestions',
+                'rateLimited',
+                'retry',
+            ]);
+        }
+    });
+
+    it('tells French players that the trivia questions are in English', () => {
+        expect(ALL_TEXTS.fr.skills.trivia.taskDescription).toContain('en anglais');
+    });
+});
+
+describe('withEnglishFallback', () => {
+    it('keeps a translated value and falls back to English for a missing top bar key', () => {
+        const partial = { topBar: { openSettings: 'Réglages' }, skills: ALL_TEXTS.fr.skills };
+
+        const texts = withEnglishFallback(partial);
+
+        expect(texts.topBar.openSettings).toBe('Réglages');
+        expect(texts.topBar.openLanguage).toBe(ALL_TEXTS.en.topBar.openLanguage);
+    });
+
+    it('falls back to English for a missing skill and a missing section', () => {
+        const texts = withEnglishFallback({ skills: { math: { fantasyName: 'Calcul' } } });
+
+        expect(texts.skills.math.fantasyName).toBe('Calcul');
+        expect(texts.skills.math.actionName).toBe(ALL_TEXTS.en.skills.math.actionName);
+        expect(texts.skills.reading).toEqual(ALL_TEXTS.en.skills.reading);
+        expect(texts.trivia).toEqual(ALL_TEXTS.en.trivia);
+    });
+
+    it('returns the English texts when there is no dictionary at all', () => {
+        expect(withEnglishFallback(undefined)).toEqual(ALL_TEXTS.en);
+    });
+
+    it('leaves a complete dictionary unchanged', () => {
+        expect(withEnglishFallback(ALL_TEXTS.fr)).toEqual(ALL_TEXTS.fr);
     });
 });

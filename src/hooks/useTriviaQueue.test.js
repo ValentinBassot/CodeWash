@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { resetTriviaFetchProvider, setTriviaFetchProvider } from '../io/triviaApi';
+import { TriviaApiError, resetTriviaFetchProvider, setTriviaFetchProvider } from '../io/triviaApi';
 import { TRIVIA_BATCH_SIZE, useTriviaQueue } from './useTriviaQueue';
 
 afterEach(() => resetTriviaFetchProvider());
@@ -123,5 +123,98 @@ describe('useTriviaQueue', () => {
 
         expect(result.current.hasError).toBe(false);
         expect(result.current.queue).toHaveLength(TRIVIA_BATCH_SIZE);
+    });
+
+    it('keeps the good questions when one of them is malformed', async () => {
+        const broken = { question: '100%', correct_answer: 'A', incorrect_answers: ['B'] };
+        const missing = { question: 'Q', correct_answer: 'A' };
+        const good = [rawQuestion(1), rawQuestion(2)];
+        setTriviaFetchProvider(
+            vi.fn().mockResolvedValue({
+                ok: true,
+                json: () => Promise.resolve({ response_code: 0, results: [good[0], broken, null, missing, good[1]] }),
+            }),
+        );
+        const { result } = renderHook(() => useTriviaQueue());
+
+        await act(() => result.current.ensureReady(1));
+
+        expect(result.current.queue.map((q) => q.question)).toEqual(['Q1', 'Q2']);
+        expect(result.current.hasError).toBe(false);
+    });
+
+    it('reports an error when every question of the batch is malformed', async () => {
+        const broken = { question: '100%', correct_answer: 'A', incorrect_answers: ['B'] };
+        setTriviaFetchProvider(
+            vi.fn().mockResolvedValue({
+                ok: true,
+                json: () => Promise.resolve({ response_code: 0, results: [broken] }),
+            }),
+        );
+        const { result } = renderHook(() => useTriviaQueue());
+
+        await act(() => result.current.ensureReady(1));
+
+        expect(result.current.hasError).toBe(true);
+        expect(result.current.errorKind).toBe('failed');
+        expect(result.current.queue).toEqual([]);
+    });
+
+    it('reports an error when the API answers fine but sends no question', async () => {
+        setTriviaFetchProvider(
+            vi.fn().mockResolvedValue({
+                ok: true,
+                json: () => Promise.resolve({ response_code: 0, results: [] }),
+            }),
+        );
+        const { result } = renderHook(() => useTriviaQueue());
+
+        await act(() => result.current.ensureReady(1));
+
+        expect(result.current.hasError).toBe(true);
+        expect(result.current.errorKind).toBe('failed');
+    });
+
+    it('tells a rate limit apart from the other errors', async () => {
+        setTriviaFetchProvider(vi.fn().mockResolvedValue({ ok: false, status: 429 }));
+        const { result } = renderHook(() => useTriviaQueue());
+
+        await act(() => result.current.ensureReady(1));
+
+        expect(result.current.hasError).toBe(true);
+        expect(result.current.errorKind).toBe('rate-limit');
+    });
+
+    it('treats response_code 5 as a rate limit too', async () => {
+        setTriviaFetchProvider(
+            vi.fn().mockResolvedValue({
+                ok: true,
+                json: () => Promise.resolve({ response_code: 5, results: [] }),
+            }),
+        );
+        const { result } = renderHook(() => useTriviaQueue());
+
+        await act(() => result.current.ensureReady(1));
+
+        expect(result.current.errorKind).toBe('rate-limit');
+    });
+
+    it('turns a timed-out request into an error so that Retry shows up, then recovers', async () => {
+        const fetchSpy = vi
+            .fn()
+            .mockRejectedValueOnce(new TriviaApiError('timeout', 'too slow'))
+            .mockResolvedValue(okWith(TRIVIA_BATCH_SIZE));
+        setTriviaFetchProvider(fetchSpy);
+        const { result } = renderHook(() => useTriviaQueue());
+
+        await act(() => result.current.ensureReady(1));
+        expect(result.current.hasError).toBe(true);
+        expect(result.current.errorKind).toBe('failed');
+        expect(result.current.isLoading).toBe(false);
+
+        await act(() => result.current.retry(1));
+
+        expect(result.current.hasError).toBe(false);
+        expect(result.current.errorKind).toBeNull();
     });
 });

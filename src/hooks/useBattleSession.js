@@ -62,6 +62,7 @@ export const useBattleSession = ({
         queue: triviaQueue,
         isLoading: isTriviaLoading,
         hasError: triviaError,
+        errorKind: triviaErrorKind,
         ensureReady: ensureTriviaReady,
         consumeNext: consumeTriviaNext,
         retry: refillTrivia,
@@ -291,6 +292,7 @@ export const useBattleSession = ({
         endBattle,
         isTriviaLoading,
         triviaError,
+        triviaErrorKind,
         retryTrivia: () => refillTrivia(battleDifficulty || 1),
     };
 };

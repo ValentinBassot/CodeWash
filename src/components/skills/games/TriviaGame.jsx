@@ -1,11 +1,20 @@
 import React from 'react';
 import { judgeTriviaAnswer } from '../../../domain/trivia';
+import { ALL_TEXTS } from '../../../constants/texts';
 
-const TriviaGame = ({ challenge, isLoading, hasError, onRetry, onAnswer }) => {
+const TriviaGame = ({
+    challenge,
+    isLoading,
+    hasError,
+    errorKind,
+    onRetry,
+    onAnswer,
+    triviaTexts = ALL_TEXTS.en.trivia,
+}) => {
     if (isLoading) {
         return (
             <div className="flex-1 flex items-center justify-center text-gray-300 text-xl text-center p-4">
-                Loading questions...
+                {triviaTexts.loadingQuestions}
             </div>
         );
     }
@@ -13,12 +22,14 @@ const TriviaGame = ({ challenge, isLoading, hasError, onRetry, onAnswer }) => {
     if (hasError || !challenge) {
         return (
             <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center p-4">
-                <p className="text-red-400 text-lg">Couldn&apos;t load trivia questions. Check your connection.</p>
+                <p className="text-red-400 text-lg">
+                    {errorKind === 'rate-limit' ? triviaTexts.rateLimited : triviaTexts.loadError}
+                </p>
                 <button
                     onClick={onRetry}
                     className="bg-purple-600 hover:bg-purple-500 text-white font-bold py-2 px-6 rounded shadow-[0_4px_0_#581c87] active:shadow-none active:translate-y-[4px] transition-all"
                 >
-                    Retry
+                    {triviaTexts.retry}
                 </button>
             </div>
         );

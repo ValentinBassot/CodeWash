@@ -6,10 +6,18 @@ import { config } from '../config';
 export const TRIVIA_BATCH_SIZE = 10;
 export const TRIVIA_REFILL_THRESHOLD = 3;
 
+const buildValidChallenge = (rawResult) => {
+    try {
+        return [buildTriviaChallenge(rawResult)];
+    } catch {
+        return [];
+    }
+};
+
 export const useTriviaQueue = () => {
     const [queue, setQueue] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
-    const [hasError, setHasError] = useState(false);
+    const [errorKind, setErrorKind] = useState(null);
     const queueRef = useRef([]);
     const isFetchingRef = useRef(false);
 
@@ -27,12 +35,16 @@ export const useTriviaQueue = () => {
                 difficulty: triviaDifficultyFor(gameDifficulty),
                 apiUrl: config.triviaApiUrl || undefined,
             });
-            const built = results.map(buildTriviaChallenge);
+            const built = results.flatMap(buildValidChallenge);
+            if (built.length === 0) {
+                setErrorKind('failed');
+                return;
+            }
             queueRef.current = [...queueRef.current, ...built];
             setQueue(queueRef.current);
-            setHasError(false);
-        } catch {
-            setHasError(true);
+            setErrorKind(null);
+        } catch (error) {
+            setErrorKind(error?.kind === 'rate-limit' ? 'rate-limit' : 'failed');
         } finally {
             isFetchingRef.current = false;
             setIsLoading(false);
@@ -57,5 +69,5 @@ export const useTriviaQueue = () => {
         [refill],
     );
 
-    return { queue, isLoading, hasError, ensureReady, consumeNext, retry: refill };
+    return { queue, isLoading, hasError: errorKind !== null, errorKind, ensureReady, consumeNext, retry: refill };
 };
