@@ -41,18 +41,29 @@ export function diagnose({ nodeVersion, npmVersion, env }) {
     return problems;
 }
 
-function main() {
+export const nodeSystem = () => ({
+    nodeVersion: process.version,
+    userAgent: process.env.npm_config_user_agent,
+    env: process.env,
+    log: console.log,
+    error: console.error,
+    setExitCode: (code) => {
+        process.exitCode = code;
+    },
+});
+
+export function main(system = nodeSystem()) {
     const problems = diagnose({
-        nodeVersion: process.version,
-        npmVersion: parseNpmVersion(process.env.npm_config_user_agent),
-        env: process.env,
+        nodeVersion: system.nodeVersion,
+        npmVersion: parseNpmVersion(system.userAgent),
+        env: system.env,
     });
     if (problems.length === 0) {
-        console.log('doctor: environment OK');
+        system.log('doctor: environment OK');
         return;
     }
-    for (const p of problems) console.error(`doctor: ${p.message}\n  fix: ${p.fix}`);
-    if (problems.some((p) => p.id !== 'electron-run-as-node')) process.exitCode = 1;
+    for (const p of problems) system.error(`doctor: ${p.message}\n  fix: ${p.fix}`);
+    if (problems.some((p) => p.id !== 'electron-run-as-node')) system.setExitCode(1);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main();
