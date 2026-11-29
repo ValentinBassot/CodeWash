@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Known technical debt
+    url: https://github.com/ValentinBassot/CodeWash/blob/develop/docs/DEBT.md
+    about: Check the debt register before opening an issue for a known weakness.
+  - name: How to report a bug from the game
+    url: https://github.com/ValentinBassot/CodeWash/blob/develop/docs/BUG_REPORTING.md
+    about: The bug button of the game fills an issue for you and keeps private data out of it.

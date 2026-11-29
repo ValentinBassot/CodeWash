@@ -132,6 +132,10 @@ Every change to the project has its own short note in this folder, written in th
 | 135 | 2026-11-26 | [Trivia: a 7th skill, fully integrated (New game + New game+)](135-trivia-skill.md) |
 | 136 | 2026-11-26 | [A language switch, with English and French (Translation, partial)](136-translation.md) |
 | 137 | 2026-11-27 | [Review fixes of the GitHub issues branch (Trivia, themes, translation, CI, docs)](137-review-fixes-of-the-github-issues-branch.md) |
+| 160 | 2026-11-29 | [A security workflow: secrets, dependency audit, dependency review](160-security-workflow.md) |
+| 161 | 2026-11-29 | [A weekly OpenSSF Scorecard of the repository](161-scorecard-workflow.md) |
+| 162 | 2026-11-29 | [Pull request and issue templates](162-repository-templates.md) |
+| 163 | 2026-11-29 | [What was kept from ShieldCI, and the branch protection recipe](163-shieldci-review-and-branch-protection.md) |
 | 180 | 2026-11-29 | [The game can be served from a container](180-game-in-a-container.md) |
 | 181 | 2026-11-29 | [Prometheus, Pushgateway and Grafana for a local demo](181-prometheus-pushgateway-grafana.md) |
 | 182 | 2026-11-29 | [Documentation of the Docker stack](182-docker-documentation.md) |
