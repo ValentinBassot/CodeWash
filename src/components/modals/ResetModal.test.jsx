@@ -6,7 +6,7 @@ const setup = (props = {}) => {
     const onClose = vi.fn();
     const onConfirm = vi.fn();
     const view = render(<ResetModal isOpen onClose={onClose} onConfirm={onConfirm} {...props} />);
-    const input = view.container.querySelector('input');
+    const input = screen.queryByRole('textbox');
     const type = (text) => fireEvent.change(input, { target: { value: text } });
     return { onClose, onConfirm, input, type, view };
 };
@@ -54,10 +54,10 @@ describe('ResetModal', () => {
     });
 
     it('closes from Cancel, the cross and the backdrop without erasing anything', () => {
-        const { onClose, onConfirm, view } = setup();
+        const { onClose, onConfirm } = setup();
         fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
-        fireEvent.click(view.container.querySelector('button.absolute'));
-        fireEvent.click(view.container.querySelector('.bg-black\\/70'));
+        fireEvent.click(screen.getByTestId('reset-close'));
+        fireEvent.click(screen.getByTestId('reset-backdrop'));
         expect(onClose).toHaveBeenCalledTimes(3);
         expect(onConfirm).not.toHaveBeenCalled();
     });
@@ -70,9 +70,9 @@ describe('ResetModal', () => {
     });
 
     it('focuses the field when the letter slots are clicked', () => {
-        const { input, view } = setup();
+        const { input } = setup();
         input.blur();
-        fireEvent.click(view.container.querySelector('.relative.w-full'));
+        fireEvent.click(screen.getByTestId('reset-slots'));
         expect(document.activeElement).toBe(input);
     });
 });

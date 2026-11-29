@@ -39,16 +39,16 @@ A full run takes two to four minutes. Run one copy at a time.
 
 ## Coverage thresholds and the diff gate
 
-The thresholds are in `vite.config.js`, under `test.coverage.thresholds`: lines 90 %, statements 90 %, functions 85 %, branches 82 %, and 100 % on some files (`achievementUtils.js`, `soundManager.js`, `gameData.jsx` and others). Coverage includes `src/`, `scripts/` and `electron/`. Only test files, `src/main.jsx` and `electron/main.cjs` are excluded. A threshold is never lowered to make a run pass.
+The thresholds are in `vite.config.js`, under `test.coverage.thresholds`: lines 90 %, statements 90 %, functions 85 %, branches 82 %, and stricter values for some files: 100 % of lines on `src/utils/achievementUtils.js`, `src/constants/achievements.js`, `src/utils/soundManager.js`, `src/constants/gameData.jsx` and `src/utils/mobDisplayUtils.js` (100 % of statements, functions and branches too on `achievementUtils.js` and `gameData.jsx`; functions 80 % and branches 95 % on `soundManager.js`; no branch threshold on `achievements.js` and `mobDisplayUtils.js`), and 80 % of lines on `src/utils/gameUtils.js`. Coverage includes `src/`, `scripts/` and `electron/`. Only test files, `src/main.jsx` and `electron/main.cjs` are excluded. A threshold is never lowered to make a run pass.
 
-The diff gate (`scripts/diff-coverage.mjs`) fails a pull request when less than 100 % of the added lines or less than 80 % of the modified lines in `src` and `scripts` are covered. The gates are listed in [QUALITY_GATES.md](QUALITY_GATES.md).
+The diff gate (`scripts/diff-coverage.mjs`) fails a pull request when less than 100 % of the added lines or less than 80 % of the modified lines in `src` and `scripts` are covered. The base must be a fresh `develop`: run `git fetch origin` and use `origin/develop`, or `mirror/develop` after `git fetch mirror` when the CI runs on the mirror. A stale base counts other people's lines as yours. The gates are listed in [QUALITY_GATES.md](QUALITY_GATES.md).
 
 ## Add a test
 
 1. Put the file next to the code: `name.js` gets `name.test.js`, `Name.jsx` gets `Name.test.jsx`, `scripts/tool.mjs` gets `scripts/tool.test.mjs`.
 2. Test a behaviour, in the words of the player or the reader of the command, not a line. A test that only repeats the code is not worth adding.
 3. For a bug: write the failing test first, then fix.
-4. Replace what is not deterministic: `setRandomSource(createSeededRandom(n))` and `resetRandomSource()` for luck, the clock helpers of `src/test/game.js`, the fake speech source for voice.
+4. Replace what is not deterministic: `setRandomSource(createSeededRandom(n))` and `resetRandomSource()` for luck, the clock helpers of `src/test/game.jsx`, the fake speech source for voice.
 5. For a script: add a `nodeSystem()` and take the system as an argument, as in `scripts/run-browser.mjs`, then pass `vi.fn()` calls in the test.
 6. Run `npm run test:coverage`, `npm run lint`, `npm run format:check`, then `npm run coverage:diff -- origin/develop`.
 7. Add a note in `docs/modifications/` and its row in the README of that folder.

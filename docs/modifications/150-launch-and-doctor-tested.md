@@ -26,4 +26,4 @@ The real wiring is checked by comparing references (`spawn`, `console.log`, `pro
 
 - New tests for `runLocal`: arguments, clean environment, no exit code while running, exit code of Electron, signal and no code.
 - New tests for `main`: environment fine, blocking problem, npm 9, `ELECTRON_RUN_AS_NODE` alone (no failure), both together.
-- `npm run test:coverage`, `npm run lint`, `npm run format:check` and `npm run coverage:diff -- mirror/develop` pass.
+- `npm run test:coverage`, `npm run lint`, `npm run format:check` and `npm run coverage:diff -- mirror/develop` pass (the base is a fresh `develop`: `git fetch mirror` first, or `origin/develop` after `git fetch origin`).
