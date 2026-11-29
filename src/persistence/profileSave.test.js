@@ -166,4 +166,22 @@ describe('parseProfileSave', () => {
         expect(() => parseProfileSave('{oops')).toThrow(SyntaxError);
         expect(() => parseProfileSave('null')).toThrow(TypeError);
     });
+
+    it.each(['5', '"text"', 'true', '[]', '[{"level":3}]'])('throws on %s, which is not a save', (raw) => {
+        expect(() => parseProfileSave(raw)).toThrow(TypeError);
+    });
+
+    it.each([
+        ['skills that are not an object', { skills: 5, theme: 'spy' }],
+        ['a skill that is not an object', { skills: { math: 5 } }],
+        ['a skill that is a list', { skills: { math: [] } }],
+        ['no skills at all', { theme: 'spy' }],
+    ])('throws on %s', (_, data) => {
+        expect(() => parseProfileSave(JSON.stringify(data))).toThrow(TypeError);
+    });
+
+    it('keeps an empty save readable', () => {
+        expect(parseProfileSave('{}')).toEqual({ skills: {}, theme: 'minecraft', stats: getDefaultStats() });
+        expect(parseProfileSave('{"skills":{}}').skills).toEqual({});
+    });
 });
