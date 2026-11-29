@@ -132,10 +132,18 @@ Every change to the project has its own short note in this folder, written in th
 | 135 | 2026-11-26 | [Trivia: a 7th skill, fully integrated (New game + New game+)](135-trivia-skill.md) |
 | 136 | 2026-11-26 | [A language switch, with English and French (Translation, partial)](136-translation.md) |
 | 137 | 2026-11-27 | [Review fixes of the GitHub issues branch (Trivia, themes, translation, CI, docs)](137-review-fixes-of-the-github-issues-branch.md) |
+| 140 | 2026-11-29 | [A save that is valid JSON but not a save is kept aside](140-save-not-an-object-kept-aside.md) |
+| 141 | 2026-11-29 | [The save formats are frozen by contract tests](141-save-format-contract-tests.md) |
+| 142 | 2026-11-29 | [The save format is documented with a migration plan](142-save-format-document.md) |
+| 143 | 2026-11-29 | [The message for a save that is not an object is pinned](143-save-not-an-object-message-pinned.md) |
+| 144 | 2026-11-29 | [The save format document and the debt register are corrected](144-save-format-doc-corrections.md) |
 | 160 | 2026-11-29 | [A security workflow: secrets, dependency audit, dependency review](160-security-workflow.md) |
 | 161 | 2026-11-29 | [A weekly OpenSSF Scorecard of the repository](161-scorecard-workflow.md) |
 | 162 | 2026-11-29 | [Pull request and issue templates](162-repository-templates.md) |
 | 163 | 2026-11-29 | [What was kept from ShieldCI, and the branch protection recipe](163-shieldci-review-and-branch-protection.md) |
+| 170 | 2026-11-29 | [Two files that nothing imports are removed](170-remove-dead-components.md) |
+| 171 | 2026-11-29 | [The UI and mob sounds play, and a test checks that their files exist](171-fix-the-sound-paths.md) |
+| 172 | 2026-11-29 | [The unused function getItemsForLength is removed](172-remove-unused-get-items-for-length.md) |
 | 180 | 2026-11-29 | [The game can be served from a container](180-game-in-a-container.md) |
 | 181 | 2026-11-29 | [Prometheus, Pushgateway and Grafana for a local demo](181-prometheus-pushgateway-grafana.md) |
 | 182 | 2026-11-29 | [Documentation of the Docker stack](182-docker-documentation.md) |

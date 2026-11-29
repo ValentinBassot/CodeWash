@@ -128,6 +128,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how these layers fit togeth
 - [docs/modifications/](docs/modifications/README.md): one short note per change (what, why, proof)
 - [docs/adr/](docs/adr/README.md): architecture decision records (why the design is the way it is)
 - [docs/RUNBOOK.md](docs/RUNBOOK.md): run, build, test, troubleshoot, restore a save, what to do when the CI fails
+- [docs/SAVE_FORMAT.md](docs/SAVE_FORMAT.md): every key stored in `localStorage`, its shape, and how to change a format with a migration
 - [docs/SHIELDCI.md](docs/SHIELDCI.md): run ShieldCI on the mirror and create the token it needs
 - [docs/QUALITY_GATES.md](docs/QUALITY_GATES.md): the CI gates, how to reproduce them locally, branch protection on the mirror
 - [docs/LAUNCH.md](docs/LAUNCH.md): first-launch log, the problems found and how they were fixed

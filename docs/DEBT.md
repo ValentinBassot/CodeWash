@@ -132,8 +132,8 @@ Measured on 2026-11-06 on the code as received. Each line gives the command, so 
 | D09 | 31 npm vulnerabilities, all in dev dependencies | `package-lock.json` (electron, electron-builder, eslint, postcss, tar) | outdated deps | 3 | 3 | 9 | M | P2 | Identified |
 | D10 | Vitest 3.2.4 adds 2 critical dev-only vulnerabilities (introduced by us) | `package.json` (vitest, tinypool) | outdated deps | 2 | 2 | 4 | S | P2 | Done (005) |
 | D11 | Electron entry point outside lint and tests | `electron/main.cjs`, `eslint.config.js:8` | blind spot | 2 | 2 | 4 | S | P3 | Identified |
-| D12 | Dead components never imported | `MenuDrawer_old.jsx` (231 lines), `constants/assets.js` | dead code | 2 | 5 | 10 | S | P3 | Identified |
-| D13 | Dead functions and unreachable branches | `gameUtils.js:321`, `gameData.jsx:240,397,408`, `achievements.js:313,316`, `achievementUtils.js:189`, `mobDisplayUtils.js:36` | dead code | 2 | 5 | 10 | S | P3 | Identified |
+| D12 | Dead components never imported | `MenuDrawer_old.jsx` (231 lines), `constants/assets.js` | dead code | 2 | 5 | 10 | S | P3 | Done (170) |
+| D13 | Dead functions and unreachable branches | `gameUtils.js:321`, `gameData.jsx:240,397,408`, `achievements.js:313,316`, `achievementUtils.js:189`, `mobDisplayUtils.js:36` | dead code | 2 | 5 | 10 | S | P3 | In progress (172) |
 | D43 | Lint rule `react-hooks/set-state-in-effect` silenced instead of fixed | `SafeImage.jsx:6`, `ProfileCard.jsx:14` (`eslint-disable-next-line`) | silenced check | 2 | 3 | 6 | S | P3 | Identified |
 | D45 | "Skip / Manual Success" button shown to the player during reading battles: wins the fight without reading | `SkillCard.jsx` (generic challenge branch, `onMathSubmit(challenge?.answer)`) | leftover debug feature | 3 | 4 | 12 | S | P2 | Pinned (017) |
 
@@ -159,6 +159,7 @@ Measured on 2026-11-06 on the code as received. Each line gives the command, so 
 | D48 | "Jack of All Trades" progress text always says "6/6 skills": it counts the skills at or above the lowest level, which is every skill | `achievements.js` (`skill_mastery.getProgressText`) | unclear rule | 2 | 5 | 10 | S | P3 | Done (080) |
 | D50 | Two rules decide when a difficulty unlocks: the selector opens difficulty 2 at level 20, the XP rule expects it from level 21, so the level-20 boss beaten on difficulty 2 gives three levels at once; the maximum `7` is also written in three places | `App.jsx` (`unlockedDifficulty`, miniboss `challengeDiff`), `gameUtils.js` (`getExpectedDifficulty`) | duplication | 2 | 3 | 6 | S | P3 | Done (063) |
 | D51 | An invalid saved current profile (`abc`, `7`, `0`) opens a phantom profile (`heroSkills_v23_pNaN`): the player sees an empty game | `App.jsx` (`currentProfile` initializer, `parseInt` without check) | fragile parser | 3 | 2 | 6 | S | P3 | Done (046) |
+| D68 | A save that is valid JSON but not a save (`5`, `[]`, `{"skills":{"math":5}}`) was read as an empty game and replaced by the next autosave, with no backup and no notice | `profileSave.js` (`parseProfileSave`) | fragile parser | 4 | 2 | 8 | S | P2 | Done (140) |
 
 ### Phase 3: hot spots
 
@@ -190,7 +191,7 @@ Measured on 2026-11-06 on the code as received. Each line gives the command, so 
 
 | ID | Item | Location | Smell | I | L | Risk | Effort | Prio | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| D30 | UI and mob sounds sit in nested folders: none of them plays | `public/assets/sounds/ui/ui/`, `sounds/mob/mob/`, `soundManager.js` | bug | 4 | 5 | 20 | S | P1 | Pinned (011) |
+| D30 | UI and mob sounds sit in nested folders: none of them plays | `public/assets/sounds/ui/ui/`, `sounds/mob/mob/`, `soundManager.js` | bug | 4 | 5 | 20 | S | P1 | Done (171) |
 | D31 | Microphone never restarts after a session ends, its button does nothing | `App.jsx:999-1090` | I/O in domain | 4 | 4 | 16 | S | P1 | Done (036) |
 | D32 | Memory, patterns and wrong-answer sounds point to 10 missing files (the mismatch sound also plays on every wrong math and writing answer) | `gameData.jsx:4`, `SkillCard.jsx:228,338,374,409,417` | bug | 3 | 5 | 15 | S | P2 | Pinned (012) |
 | D33 | Themes: missing assets, inconsistent configuration | `gameData.jsx:175-214` | hardcoded values | 4 | 5 | 20 | M | P1 | In progress (012, 133, 134) |
@@ -211,7 +212,7 @@ Impact (rows) × likelihood (columns). Top-right is treated first.
 | Impact \ Likelihood | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | **5** | | | | D26, D27, D49 | D01 |
-| **4** | | | D07, D14, D19 | D05, D15, D16, D18, D31, D38 | D30, D33 |
+| **4** | | D68 | D07, D14, D19 | D05, D15, D16, D18, D31, D38 | D30, D33 |
 | **3** | | D44, D51, D56 | D03, D09, D17, D28, D29, D40, D41, D46, D47 | D20, D45, D57, D58, D59 | D02, D04, D06, D32, D34, D35, D36, D37, D39, D52, D54 |
 | **2** | | D10, D11, D21, D25 | D22, D43, D50 | D08 | D12, D13, D23, D24, D42, D48, D53, D60, D62 |
 | **1** | | | | | D55, D61 |
