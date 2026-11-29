@@ -68,7 +68,7 @@ The speech recognition of Chromium sends the sound to a Google service that need
 
 ### Port 4173 is busy
 
-The command prints `Cannot serve the game on port 4173: ...`. Another copy of the game is probably still open: close its window, which stops its server. Otherwise find what holds the port: `lsof -i :4173` on Linux or macOS, `netstat -ano | findstr :4173` on Windows. The port is fixed on purpose, so that the saves of the browser window stay under one address.
+The command prints `Cannot serve the game on port 4173: ...`. Another copy of the game is probably still open: close its window, which stops its server. Otherwise find what holds the port: `lsof -i :4173` on Linux or macOS, `netstat -ano | findstr :4173` on Windows. The port is fixed on purpose, so that the saves of the browser window stay under one address. To use another port, set `CODEWASH_PORT` (`CODEWASH_PORT=5000 npm run start:browser`, or the line `CODEWASH_PORT=5000` in `.env`): the saves are kept per address, so a different port starts from an empty save.
 
 ### `ELECTRON_RUN_AS_NODE` is set (VS Code terminals)
 

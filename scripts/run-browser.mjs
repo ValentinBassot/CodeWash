@@ -1,15 +1,34 @@
 #!/usr/bin/env node
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
-import { existsSync, readFile } from 'node:fs';
+import { existsSync, readFile, readFileSync } from 'node:fs';
 import { homedir, release } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import * as nodeUtil from 'node:util';
 import path from 'node:path';
 import { isWsl } from './run-electron-windows.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-export const PORT = 4173;
+export const DEFAULT_PORT = 4173;
+export const PORT = DEFAULT_PORT;
+
+export const resolvePort = (env) => {
+    const raw = (env.CODEWASH_PORT ?? '').trim();
+    if (raw === '') return DEFAULT_PORT;
+    if (!/^\d+$/.test(raw)) return null;
+    const port = Number(raw);
+    return port >= 1 && port <= 65535 ? port : null;
+};
+
+export const readEnvFile = (file, { read = readFileSync, parse = nodeUtil.parseEnv } = {}) => {
+    if (typeof parse !== 'function') return {};
+    try {
+        return parse(read(file, 'utf8'));
+    } catch {
+        return {};
+    }
+};
 
 const MIME_TYPES = {
     '.html': 'text/html; charset=utf-8',
@@ -110,6 +129,11 @@ export const runBrowser = ({
     launch,
     log,
 }) => {
+    const port = resolvePort(env);
+    if (port === null) {
+        log(`CODEWASH_PORT must be a port number between 1 and 65535, got "${env.CODEWASH_PORT}".`);
+        return Promise.resolve(1);
+    }
     const wsl = platform === 'linux' && isWsl(env, kernel);
     const browser = findBrowser({ platform, wsl, env, exists });
     if (!browser) {
@@ -117,17 +141,17 @@ export const runBrowser = ({
         return Promise.resolve(1);
     }
     const profileDir = profileDirectory({ wsl, platform, env, home, windowsLocalAppData });
-    return startServer(dist, PORT).then(
+    return startServer(dist, port).then(
         (server) =>
             new Promise((resolve) => {
-                const child = launch(browser, browserArguments({ url: `http://localhost:${PORT}/`, profileDir }));
+                const child = launch(browser, browserArguments({ url: `http://localhost:${port}/`, profileDir }));
                 child.on('exit', (code) => {
                     server.close();
                     resolve(code ?? 0);
                 });
             }),
         (error) => {
-            log(`Cannot serve the game on port ${PORT}: ${error.message}`);
+            log(`Cannot serve the game on port ${port}: ${error.message}`);
             return 1;
         },
     );
@@ -163,6 +187,7 @@ export const nodeSystem = () => ({
     listen,
     log: console.error,
     dist: path.join(root, 'dist'),
+    readEnvFile: () => readEnvFile(path.join(root, '.env')),
     setExitCode: (code) => {
         process.exitCode = code;
     },
@@ -171,6 +196,7 @@ export const nodeSystem = () => ({
 export const openInBrowser = (system = nodeSystem()) =>
     runBrowser({
         ...system.context,
+        env: { ...system.readEnvFile(), ...system.context.env },
         dist: system.dist,
         windowsLocalAppData: () =>
             system.execFile('cmd.exe', ['/c', 'echo %LOCALAPPDATA%'], { encoding: 'utf8', cwd: '/mnt/c' }).trim(),

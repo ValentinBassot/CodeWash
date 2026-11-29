@@ -6,7 +6,7 @@ One command runs the game, a Pushgateway, Prometheus and Grafana on your machine
 
 - Docker with the Compose plugin (Docker Desktop on Windows or macOS, Docker Engine on Linux). Check with `docker --version` and `docker compose version`.
 - On Windows, Docker Desktop must be running. From WSL, turn on the WSL integration of the distro in the Docker Desktop settings.
-- Free ports 4173, 9090, 9091 and 3000 on the machine.
+- Free ports 4173, 9090, 9091 and 3000 on the machine, or other ports chosen in `.env` (see "Change a port").
 - Nothing else to run the stack: the build runs inside the image. Node 20 or later and a checkout of this repository are needed only for the section "Pushing the monitoring of the game by hand".
 - The commands of this document are for a Bash or WSL shell. The PowerShell form is given where it differs.
 
@@ -28,14 +28,32 @@ docker compose down
 
 ## Services and ports
 
-Every port is published on `127.0.0.1` only: the services cannot be reached from another machine of the network.
+Every port is published on `127.0.0.1` only (`BIND_ADDRESS`): the services cannot be reached from another machine of the network. The ports below are the defaults; each one is a variable.
 
-| Service | Port | Image | What it is |
+| Service | Port (variable) | Image | What it is |
 |---|---|---|---|
-| `game` | 4173 | built from `Dockerfile` (nginx 1.27) | The built game, same address as `npm run start:browser`, so the browser keeps the same origin and the saves |
-| `pushgateway` | 9091 | `prom/pushgateway:v1.10.0` | Receives the metrics pushed by hand |
-| `prometheus` | 9090 | `prom/prometheus:v3.0.1` | Scrapes the Pushgateway every 15 s, keeps 7 days or 500 MB |
-| `grafana` | 3000 | `grafana/grafana:11.4.0` | Dashboard "CodeWash health" |
+| `game` | 4173 (`GAME_PORT`) | built from `Dockerfile` (nginx 1.27) | The built game, same address as `npm run start:browser`, so the browser keeps the same origin and the saves |
+| `pushgateway` | 9091 (`PUSHGATEWAY_PORT`) | `prom/pushgateway:v1.10.0` | Receives the metrics pushed by hand |
+| `prometheus` | 9090 (`PROMETHEUS_PORT`) | `prom/prometheus:v3.0.1` | Scrapes the Pushgateway every 15 s, keeps 7 days or 500 MB |
+| `grafana` | 3000 (`GRAFANA_PORT`) | `grafana/grafana:11.4.0` | Dashboard "CodeWash health" |
+
+## Change a port or a setting
+
+Docker Compose reads the `.env` file of the repository (`cp .env.example .env`) and uses the same defaults when a variable is missing. Everything that was fixed in `docker-compose.yml` is a variable:
+
+| Variable | Default | What it sets |
+|---|---|---|
+| `BIND_ADDRESS` | `127.0.0.1` | The address on which the ports are published. `0.0.0.0` opens them to the network: do not, with the default Grafana password |
+| `GAME_PORT`, `PUSHGATEWAY_PORT`, `PROMETHEUS_PORT`, `GRAFANA_PORT` | 4173, 9091, 9090, 3000 | The port on your machine (the port inside the container does not change) |
+| `GRAFANA_ADMIN_USER`, `GRAFANA_ADMIN_PASSWORD` | `admin`, `admin` | The Grafana account. Only used when the volume is created: see below |
+| `PROMETHEUS_RETENTION_TIME`, `PROMETHEUS_RETENTION_SIZE` | `7d`, `500MB` | How long and how much Prometheus keeps |
+| `PROMETHEUS_VERSION`, `PUSHGATEWAY_VERSION`, `GRAFANA_VERSION` | `v3.0.1`, `v1.10.0`, `11.4.0` | The image tags |
+
+`docker compose config` prints the file with the values it will use: run it after a change.
+
+**A busy port is not reported by Docker.** On the machine used for the check (Docker Desktop on Windows, commands run from WSL), another program already listened on port 3000. `docker compose up` ended with no error, every container was healthy, but Grafana was not published on the host (`docker compose ps` showed `3000/tcp` instead of `127.0.0.1:3000->3000/tcp`) and `http://localhost:3000` answered the other program. Look at the column "Ports" of `docker compose ps`, and set `GRAFANA_PORT` (or another port variable) when a port is taken.
+
+`CODEWASH_PORT` is not a Docker variable: it is the port of `npm run start:browser` (default 4173), read from the environment or from `.env`.
 
 ## Where to see what
 
