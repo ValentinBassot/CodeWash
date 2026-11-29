@@ -39,8 +39,16 @@ Every third-party action of these workflows is pinned to a full commit SHA of a 
 | `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1` | v7.0.1 | 2026-07-20 |
 | `actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1` | v7.1.0 | 2026-10-08 |
 | `actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294` | v5.0.0 | 2026-05-08 |
+| `ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc` | v2.4.4 | 2026-07-23 |
+| `actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9` | v7.0.2 | 2026-10-07 |
 
 `ci.yml` and `shieldci.yml` still use moving tags (`@v4`, `@v5`, `@v2`): pinning them is a follow-up (Scorecard reports it).
+
+## Supply-chain score (Scorecard)
+
+`.github/workflows/scorecard.yml` runs the OpenSSF Scorecard on every push to `develop` and `main`, by hand, and every Monday at 05:41 UTC. It is a measure, not a gate: it never fails on a low score, so do not require it in branch protection. The score and the score of each check (pinned dependencies, token permissions, branch protection, dangerous workflow, vulnerabilities, license, security policy and others) are written to the job summary, and `scorecard.json` is uploaded as the artifact `scorecard-report`.
+
+The results are not published to the Scorecard API (`publish_results: false`), and nothing is sent to the Security tab, so the job needs no write permission and no `id-token`. Without a personal access token, the checks that read the repository settings (branch protection, for example) are reported as inconclusive: that is expected. To read the same report on your machine, install the Scorecard CLI and run `scorecard --repo=github.com/ValentinBassot/CodeWash` with a `GITHUB_AUTH_TOKEN` of your own.
 
 ## Coverage thresholds
 
