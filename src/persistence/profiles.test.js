@@ -72,6 +72,17 @@ describe('loadProfile', () => {
         expect(error).toHaveBeenCalledTimes(1);
     });
 
+    it.each(['5', '"text"', '[]', '{"skills":{"math":5}}'])(
+        'a save that is valid JSON but not a save (%s) is kept as a backup, not replaced silently',
+        (raw) => {
+            vi.spyOn(console, 'error').mockImplementation(() => {});
+            const entries = { heroSkills_v23_p1: raw };
+            const profile = loadProfile(storageWith(entries), 1);
+            expect(profile.problem).toBe('corrupted');
+            expect(entries.heroSkills_v23_p1_corrupted).toBe(raw);
+        },
+    );
+
     it('a readable save has no problem', () => {
         const entries = { heroSkills_v23_p1: JSON.stringify({ skills: {}, theme: 'minecraft', stats: {} }) };
         expect(loadProfile(storageWith(entries), 1).problem).toBeUndefined();
@@ -93,5 +104,10 @@ describe('summarizeSavedProfile', () => {
     it('gives nothing for a corrupted save, with a warning', () => {
         expect(summarizeSavedProfile(storageWith({ heroSkills_v23_p1: '{oops' }), 1)).toBeNull();
         expect(warn).toHaveBeenCalledWith('Failed to parse profile stats:', expect.any(SyntaxError));
+    });
+
+    it('gives nothing for a save that is valid JSON but not a save', () => {
+        expect(summarizeSavedProfile(storageWith({ heroSkills_v23_p1: '[]' }), 1)).toBeNull();
+        expect(warn).toHaveBeenCalledWith('Failed to parse profile stats:', expect.any(TypeError));
     });
 });

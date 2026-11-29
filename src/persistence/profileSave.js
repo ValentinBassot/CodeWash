@@ -94,11 +94,21 @@ export const summarizeSkills = (skills) => {
     return { totalLevel, highestLevel };
 };
 
+const isPlainObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+const readableSkills = (skills) => {
+    if (!isPlainObject(skills) || !Object.values(skills).every(isPlainObject)) {
+        throw new TypeError('Saved skills are not an object of skills');
+    }
+    return skills;
+};
+
 export const parseProfileSave = (raw) => {
     if (!raw) return { skills: {}, theme: 'minecraft', stats: getDefaultStats() };
     const data = JSON.parse(raw);
+    if (!isPlainObject(data)) throw new TypeError('Saved profile is not an object');
     return {
-        skills: data.skills || data,
+        skills: readableSkills(data.skills || data),
         theme: data.theme || 'minecraft',
         stats: data.stats ? { ...getDefaultStats(), ...data.stats } : getDefaultStats(),
     };
