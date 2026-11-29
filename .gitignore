@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+release/
+
+# Test & coverage reports
+coverage/
+
+# OS / editor junk
+._*
+.DS_Store
+Thumbs.db
+*.log
+
+CodeWash.pdf
+# Local configuration (copy .env.example to .env)
+.env
+.env.local
+.env.*.local
