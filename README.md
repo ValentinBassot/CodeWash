@@ -97,3 +97,4 @@ docs/                 Project documentation
 - [docs/QUALITY_GATES.md](docs/QUALITY_GATES.md): the CI gates, how to reproduce them locally, branch protection on the mirror
 - [docs/LAUNCH.md](docs/LAUNCH.md): first-launch log, the problems found and how they were fixed
 - [docs/MICROPHONE_FEATURE.md](docs/MICROPHONE_FEATURE.md): how voice recognition works in the Reading game
+- [docs/DOCKER.md](docs/DOCKER.md): one `docker compose up` for the game, Prometheus, Pushgateway and Grafana (local demo)

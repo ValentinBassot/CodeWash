@@ -128,3 +128,4 @@ Every change to the project has its own short note in this folder, written in th
 | 132 | 2026-11-26 | [The chests and the farm follow the theme](132-no-minecraft-in-themes.md) |
 | 180 | 2026-11-29 | [The game can be served from a container](180-game-in-a-container.md) |
 | 181 | 2026-11-29 | [Prometheus, Pushgateway and Grafana for a local demo](181-prometheus-pushgateway-grafana.md) |
+| 182 | 2026-11-29 | [Documentation of the Docker stack](182-docker-documentation.md) |
