@@ -2,9 +2,7 @@ import React, { useState } from 'react';
 import { BUG_REPORT_TEXTS } from '../../constants/bugReportTexts';
 import { parseIssueLink } from '../../domain/ticket';
 
-const T = BUG_REPORT_TEXTS.tickets;
-
-const TicketItem = ({ record, repo, busy, onSendAgain, onSaveLink }) => {
+const TicketItem = ({ record, repo, busy, onSendAgain, onSaveLink, T }) => {
     const [linkDraft, setLinkDraft] = useState('');
     const [linkInvalid, setLinkInvalid] = useState(false);
 
@@ -77,7 +75,14 @@ const TicketItem = ({ record, repo, busy, onSendAgain, onSaveLink }) => {
     );
 };
 
-const BugReportDrawerTickets = ({ tickets, repo, busy, onSendAgain, onSaveLink }) => (
+const BugReportDrawerTickets = ({
+    tickets,
+    repo,
+    busy,
+    onSendAgain,
+    onSaveLink,
+    texts: T = BUG_REPORT_TEXTS.tickets,
+}) => (
     <section aria-labelledby="bug-report-tickets">
         <h3 id="bug-report-tickets" className="text-xl text-blue-300 mb-3 font-bold uppercase tracking-wider">
             {T.heading}
@@ -94,6 +99,7 @@ const BugReportDrawerTickets = ({ tickets, repo, busy, onSendAgain, onSaveLink }
                         busy={busy}
                         onSendAgain={onSendAgain}
                         onSaveLink={onSaveLink}
+                        T={T}
                     />
                 ))}
             </ul>

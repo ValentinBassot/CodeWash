@@ -1,3 +1,6 @@
+import { BUG_REPORT_TEXTS } from '../bugReportTexts';
+import { MONITORING_TEXTS } from '../monitoringTexts';
+
 export const TEXTS = {
     topBar: {
         openSettings: 'Open settings',
@@ -76,4 +79,6 @@ export const TEXTS = {
         full_set: { name: 'Full Set', description: 'Earn all 8 badge tiers on a single skill' },
         trivia_scholar: { name: 'Trivia Scholar', description: 'Reach level 10 in Trivia' },
     },
+    bugReport: BUG_REPORT_TEXTS,
+    health: MONITORING_TEXTS.health,
 };
