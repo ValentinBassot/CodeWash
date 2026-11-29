@@ -130,3 +130,4 @@ Every change to the project has its own short note in this folder, written in th
 | 181 | 2026-11-29 | [Prometheus, Pushgateway and Grafana for a local demo](181-prometheus-pushgateway-grafana.md) |
 | 182 | 2026-11-29 | [Documentation of the Docker stack](182-docker-documentation.md) |
 | 183 | 2026-11-29 | [The nginx rules are valid and send one cache header](183-nginx-regex-and-cache.md) |
+| 184 | 2026-11-29 | [The healthchecks use the short options of wget](184-busybox-healthchecks.md) |
