@@ -30,6 +30,7 @@ describe('BattleBody', () => {
     });
 
     afterEach(() => {
+        vi.useRealTimers();
         vi.restoreAllMocks();
     });
 
@@ -44,6 +45,7 @@ describe('BattleBody', () => {
     });
 
     it('shows the patterns game without the manual success button', () => {
+        vi.useFakeTimers();
         setup('patterns');
         expect(screen.queryByText('Skip / Manual Success')).toBeNull();
         expect(document.querySelector('.animate-in')).not.toBeNull();
@@ -75,6 +77,24 @@ describe('BattleBody', () => {
     it('does not show the typing box while the speech works', () => {
         setup('reading', { speechFallback: false });
         expect(screen.queryByLabelText('Type the word')).toBeNull();
+    });
+
+    it('shows the trivia question and options, with no manual success button', () => {
+        const challenge = {
+            type: 'trivia',
+            question: 'Capital of France?',
+            answer: 'Paris',
+            options: ['Paris', 'Lyon'],
+        };
+        setup('trivia', { challenge });
+        expect(screen.getByText('Capital of France?')).toBeTruthy();
+        expect(screen.getByText('Paris')).toBeTruthy();
+        expect(screen.queryByText('Skip / Manual Success')).toBeNull();
+    });
+
+    it('shows a loading message for trivia while questions are being fetched', () => {
+        setup('trivia', { isTriviaLoading: true, challenge: null });
+        expect(screen.getByText(/Loading questions/)).toBeTruthy();
     });
 
     it('shows the Complete! button for cleaning', () => {

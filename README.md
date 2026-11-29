@@ -1,7 +1,7 @@
 # Level Up RPG (CodeWash)
 
 An educational RPG for kids, built with React 19 + Vite (rolldown-vite) and packaged as a Windows portable `.exe` with Electron.
-The player levels up six skills (Reading, Math, Writing, Cleaning, Memory, Patterns) through mini-games, unlocks achievements and switches between visual themes.
+The player levels up seven skills (Reading, Math, Writing, Cleaning, Memory, Patterns, Trivia) through mini-games, unlocks achievements, switches between visual themes, and can play in English or French.
 
 This repository is the CodeWash project (Epitech B-ING-300): the code was delivered "vibe-coded" in commit `init`. Every later commit stabilises and cleans it.
 
@@ -32,9 +32,9 @@ cp .env.example .env
 | `VITE_BUG_REPORT_EMAIL` | Contact that receives bug reports | e-mail address | none |
 | `VITE_BUG_REPORT_REPO` | Repository that receives the bug report issues | `owner/name` | `EpitechBachelorPromo2028/B-ING-300-LYN-3-1-codewash-19` |
 | `VITE_BUG_REPORT_GITHUB_TOKEN` | Token that lets the game create the issues itself (local builds only, see `docs/BUG_REPORTING.md`) | GitHub token, no space | none |
-| `VITE_TRIVIA_API_URL` | Question source of the trivia game | `http(s)://` URL | none |
+| `VITE_TRIVIA_API_URL` | Question source of the Trivia skill | `http(s)://` URL | `https://opentdb.com/api.php` |
 
-Every variable is optional. Values are read once at startup by `src/config.js`, which rejects a malformed value with an error naming the variable. Vite copies them into the bundle at build time: rebuild (`npm run build`, `npm start`) after changing `.env`. Only variables starting with `VITE_` reach the game, and they are visible in the built files, so never put a secret there.
+Every variable is optional. Values are read once at startup by `src/config.js`, which rejects a malformed value with an error naming the variable. Vite copies them into the bundle at build time: rebuild (`npm run build`, `npm start`) after changing `.env`. Only variables starting with `VITE_` reach the game, and they are visible in the built files, so never put a secret there. Trivia itself works with no `.env` at all — `VITE_TRIVIA_API_URL` only needs setting to point it at a different question source (see `src/io/triviaApi.js`).
 
 ## Commands
 
@@ -59,12 +59,40 @@ Every variable is optional. Values are read once at startup by `src/config.js`, 
 
 `.github/workflows/ci.yml` runs on every pull request and push to `develop` and `main`:
 
-1. **quality** (Linux): `npm ci`, `npm run doctor`, `npm run lint`, `npm run format:check`, `npm run test:coverage` (fails if coverage drops below the thresholds in `vite.config.js`), `npm run build`. The coverage table is shown in the run summary and the full report is uploaded as an artifact.
+1. **quality** (Linux): `npm ci`, `npm run doctor`, `npm run lint`, `npm run format:check`, `npm run test:coverage` (fails if coverage drops below the thresholds below), `npm run coverage:diff` on pull requests (100 % of added lines, 80 % of modified lines, see `scripts/diff-coverage.mjs`), `npm run build`. The coverage table is posted as a comment on the pull request (updated on every push, not duplicated) and shown in the run summary; the full HTML/lcov report is uploaded as the `coverage-report` artifact.
 2. **sast** (Linux): Semgrep scan of the code, fails on any finding.
 3. **windows-build**: builds `LevelUpRPG-Portable.exe` and uploads it as an artifact.
 4. **release**: only on a push to `main`, publishes the `.exe` as a GitHub release.
 
 No merge on red: a failing step blocks the pull request. The runs of the mirror are at https://github.com/ValentinBassot/CodeWash/actions. The list of gates and how to reproduce each one locally is in [docs/QUALITY_GATES.md](docs/QUALITY_GATES.md).
+
+### Coverage thresholds (the gauge)
+
+Set in `vite.config.js`, enforced by `npm run test:coverage`. A pull request that drops below any
+of these fails CI:
+
+| Metric | Threshold |
+|---|---|
+| Lines | 90 % |
+| Statements | 90 % |
+| Functions | 85 % |
+| Branches | 82 % |
+
+A few files carry a stricter bar because they hold game rules or content tables that should never
+regress silently:
+
+| File | Lines | Statements | Functions | Branches |
+|---|---|---|---|---|
+| `src/utils/achievementUtils.js` | 100 % | 100 % | 100 % | 100 % |
+| `src/constants/achievements.js` | 100 % | — | 100 % | — |
+| `src/constants/gameData.jsx` | 100 % | 100 % | 100 % | 100 % |
+| `src/utils/soundManager.js` | 100 % | 100 % | 80 % | 95 % |
+| `src/utils/mobDisplayUtils.js` | 100 % | 100 % | 100 % | — |
+| `src/utils/gameUtils.js` | 80 % | 80 % | 80 % | 70 % |
+
+On top of the global thresholds, every pull request is gated on its own diff: 100 % of the lines
+it adds and 80 % of the lines it modifies must be covered (`npm run coverage:diff`), so a change
+can't hide behind an already-high repo average.
 
 ## Troubleshooting
 
@@ -80,17 +108,24 @@ The full story of how the project was first launched is in [docs/LAUNCH.md](docs
 
 ```
 electron/main.cjs     Electron entry point (loads dist/index.html)
-scripts/              Tooling: environment doctor, Electron launcher
-src/App.jsx           Main component (state, persistence, navigation)
-src/components/       UI: drawers, modals, profile, skill cards (mini-games)
+scripts/              Tooling: environment doctor, Electron launcher, coverage gate
+src/App.jsx           Root component: screen/profile/skills state, wires the hooks together
+src/components/       UI: skill cards + mini-games, drawers, modals, profile, ui widgets
+src/hooks/            Glue between components and domain/io/persistence (useProfiles, useBattleSession...)
+src/domain/           Pure game rules, no I/O (battle, challenge, reading, random, clock...)
+src/io/               Browser APIs behind a replaceable provider (speech recognition, microphone)
+src/persistence/      The only modules allowed to touch localStorage (save format, profiles)
 src/constants/        Game data, achievements, asset paths, themes
-src/utils/            Game logic helpers, achievements, sound manager
+src/utils/            Sound manager, achievement checks, other helpers not yet moved to domain/
 public/assets/        Images and sounds, grouped by type and theme
 docs/                 Project documentation
 ```
 
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how these layers fit together, with diagrams.
+
 ## Documentation
 
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the system as delivered — layers, module responsibilities, interfaces, import graph
 - [docs/DEBT.md](docs/DEBT.md): technical debt register (map, metrics, items, risk matrix, plan)
 - [docs/modifications/](docs/modifications/README.md): one short note per change (what, why, proof)
 - [docs/adr/](docs/adr/README.md): architecture decision records (why the design is the way it is)
@@ -101,4 +136,9 @@ docs/                 Project documentation
 - [docs/TESTING.md](docs/TESTING.md): test levels, commands, coverage thresholds and the diff gate, how to add a test, where the critical flows are frozen
 - [docs/LAUNCH.md](docs/LAUNCH.md): first-launch log, the problems found and how they were fixed
 - [docs/MICROPHONE_FEATURE.md](docs/MICROPHONE_FEATURE.md): how voice recognition works in the Reading game
+- [docs/CLASSROOM_RUNBOOK.md](docs/CLASSROOM_RUNBOOK.md): what to do when something breaks in the middle of a school day
+- [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md): how to demo the system and how a player discovers/uses each added feature
+- [docs/ACCEPTANCE_CRITERIA.md](docs/ACCEPTANCE_CRITERIA.md): what "done" means for the 4 chosen feature missions
+- [docs/ADDING_A_THEME.md](docs/ADDING_A_THEME.md): how to add a new theme, written for non-developers
+- [docs/ADDING_A_GAME.md](docs/ADDING_A_GAME.md): how Trivia was added, as a template for the next mini-game
 - [docs/DOCKER.md](docs/DOCKER.md): one `docker compose up` for the game, Prometheus, Pushgateway and Grafana (local demo)

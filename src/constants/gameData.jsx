@@ -7,6 +7,7 @@ export const BASE_ASSETS = {
         Cleaning: 'assets/skills/cleaning_icon.gif',
         Memory: 'assets/skills/farm_icon.png',
         Patterns: 'assets/skills/pattern_icon.png',
+        Trivia: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23581c87%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-size%3D%2238%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20fill%3D%22%23facc15%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%3C%2Fsvg%3E',
     },
     badges: {
         Wood: 'assets/badges/wood_badge.png',
@@ -15,7 +16,7 @@ export const BASE_ASSETS = {
         Iron: 'assets/badges/iron_badge.png',
         Emerald: 'assets/badges/emerald_badge.png',
         Diamond: 'assets/badges/diamond_badge.png',
-        Netherite: 'assets/badges/netherite_badge.png',
+        Titanium: 'assets/badges/netherite_badge.png',
         Obsidian: 'assets/badges/obsidian_badge.png',
         Legendary: 'assets/badges/star_badge.png',
     },
@@ -256,6 +257,7 @@ export const THEME_CONFIG = {
             cleaning: { name: 'Cleaning', boss: 'Ender Chest', mobType: 'Chest' },
             memory: { name: 'Memory', boss: 'Axolotl', mobType: 'Mascot' },
             patterns: { name: 'Pattern Recognition', boss: 'Iron Golem', mobType: 'Standard' },
+            trivia: { name: 'Trivia', boss: 'Villager Sage', mobType: 'Standard' },
         },
     },
     kpop: {
@@ -267,7 +269,7 @@ export const THEME_CONFIG = {
         },
         assets: {
             logo: 'assets/themes/kpop_logo.png',
-            cardBack: 'assets/themes/kpop_memorycard.jpg',
+            cardBack: 'assets/themes/memorycard.jpg',
             roster: THEME_ROSTERS.kpop,
             mobs: {},
         },
@@ -278,6 +280,7 @@ export const THEME_CONFIG = {
             cleaning: { name: 'Waste Mgmt', boss: 'Trash Bot' },
             memory: { name: 'Droid Repair', boss: 'Droid' },
             patterns: { name: 'Navigation', boss: 'Star Map' },
+            trivia: { name: 'Data Mining', boss: 'Info Broker' },
         },
     },
     pokemon: {
@@ -289,7 +292,7 @@ export const THEME_CONFIG = {
         },
         assets: {
             logo: 'assets/themes/pokemon_logo.png',
-            cardBack: 'assets/themes/pokemon_memorycard.jpg',
+            cardBack: 'assets/themes/memorycard.jpg',
             roster: THEME_ROSTERS.pokemon,
             mobs: {},
         },
@@ -300,12 +303,13 @@ export const THEME_CONFIG = {
             cleaning: { name: 'Looting', boss: 'Mimic' },
             memory: { name: 'Runes', boss: 'Wisp' },
             patterns: { name: 'Rituals', boss: 'Cultist' },
+            trivia: { name: 'Pokedex Quiz', boss: 'Professor Oak' },
         },
     },
     spy: {
         name: 'Spy',
         style: {
-            backgroundImage: `url('assets/themes/minecraft.png')`,
+            backgroundImage: `url('assets/themes/spy.png')`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
         },
@@ -329,7 +333,6 @@ export const THEMES_LIST = [
     { id: 'minecraft', name: 'Minecraft', img: 'assets/themes/minecraft.png' },
     { id: 'kpop', name: 'K-Pop Demon Hunters', img: 'assets/themes/kpop.jpg' },
     { id: 'pokemon', name: 'Pokemon', img: 'assets/themes/pokemon.jpg' },
-    { id: 'spy', name: 'Spy', img: 'assets/themes/spy.png' },
 ];
 export const BADGE_TIERS = [
     { level: 20, title: 'Wood' },
@@ -338,7 +341,7 @@ export const BADGE_TIERS = [
     { level: 80, title: 'Iron' },
     { level: 100, title: 'Emerald' },
     { level: 120, title: 'Diamond' },
-    { level: 140, title: 'Netherite' },
+    { level: 140, title: 'Titanium' },
     { level: 160, title: 'Obsidian' },
 ];
 
@@ -722,5 +725,20 @@ export const SKILL_DATA = [
         hasChallenge: true,
         challengeType: 'patterns',
         mobOffset: 20,
+    },
+    {
+        id: 'trivia',
+        name: 'Trivia',
+        class: 'Trivia',
+        fantasyName: 'Trivia Challenge',
+        actionName: 'Quiz!',
+        taskDescription: 'Answer trivia questions to prove your knowledge and defeat your foes!',
+        img: BASE_ASSETS.skillIcons['Trivia'],
+        colorStyle: { background: 'linear-gradient(to bottom, #4338ca, #312e81)' },
+        accent: 'text-indigo-300',
+        boss: 'Quiz Master',
+        hasChallenge: true,
+        challengeType: 'trivia',
+        mobOffset: 24,
     },
 ];

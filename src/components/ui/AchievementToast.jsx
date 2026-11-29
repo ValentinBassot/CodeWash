@@ -6,13 +6,13 @@ import { ACHIEVEMENTS, TIER_COLORS, TIER_NAMES } from '../../constants/achieveme
  * AchievementToast Component
  * Displays a celebratory toast when an achievement is unlocked
  */
-const AchievementToast = ({ achievementId, tierIndex = null }) => {
+const AchievementToast = ({ achievementId, tierIndex = null, achievementTexts }) => {
     const achievement = ACHIEVEMENTS[achievementId];
 
     if (!achievement) return null;
 
     // Determine display values
-    let displayName = achievement.name;
+    let displayName = achievementTexts?.[achievementId]?.name ?? achievement.name;
     let tierColor = null;
     let tierName = null;
 

@@ -5,6 +5,7 @@ import {
     readBorder,
     readCurrentProfile,
     readGithubToken,
+    readLanguage,
     readParentStatus,
     readPhantomLastSpawn,
     readProfileNames,
@@ -14,6 +15,7 @@ import {
     resetProfile,
     writeBorder,
     writeGithubToken,
+    writeLanguage,
     writePhantomLastSpawn,
     writeProfileSave,
     writeProfiles,
@@ -80,7 +82,7 @@ const STATS_FIELDS = [
     'uniqueMobsDefeated',
 ];
 
-const SKILL_IDS = ['cleaning', 'math', 'memory', 'patterns', 'reading', 'writing'];
+const SKILL_IDS = ['cleaning', 'math', 'memory', 'patterns', 'reading', 'trivia', 'writing'];
 
 const SAVE_V23 = {
     skills: {
@@ -138,6 +140,7 @@ describe('contract: the keys', () => {
                 'corruptedBackup',
                 'currentProfile',
                 'githubToken',
+                'language',
                 'legacySkills',
                 'parentStatus',
                 'phantomLastSpawn',
@@ -160,6 +163,7 @@ describe('contract: the keys', () => {
         expect(SAVE_KEYS.phantomLastSpawn).toBe('phantomEvent_lastSpawn_v1');
         expect(SAVE_KEYS.bugTickets).toBe('bugTickets_v1');
         expect(SAVE_KEYS.githubToken).toBe('bugReportGithubToken_v1');
+        expect(SAVE_KEYS.language).toBe('heroLanguage_v1');
     });
 
     it('written by a whole session are exactly the documented ones, nothing else reaches the storage', () => {
@@ -186,6 +190,20 @@ describe('contract: the keys', () => {
             'heroSkills_v23_p1',
             'phantomEvent_lastSpawn_v1',
         ]);
+    });
+});
+
+describe('contract: the language heroLanguage_v1', () => {
+    it('is the plain code of a supported language, and any other value is read as English', () => {
+        const storage = memoryStorage();
+        expect(readLanguage(storage)).toBe('en');
+        writeLanguage(storage, 'fr');
+        expect(storage.data.heroLanguage_v1).toBe('fr');
+        expect(readLanguage(storage)).toBe('fr');
+        for (const odd of ['de', '', '{"language":"fr"}', 'FR']) {
+            storage.setItem('heroLanguage_v1', odd);
+            expect(readLanguage(storage)).toBe('en');
+        }
     });
 });
 
@@ -253,7 +271,7 @@ describe('contract: the profile save heroSkills_v23_pN', () => {
     it('gives a new game when nothing is stored, or an empty text', () => {
         expect(loadProfile(memoryStorage(), 1).problem).toBeUndefined();
         expect(loadProfile(memoryStorage({ heroSkills_v23_p2: '' }), 2).problem).toBeUndefined();
-        expect(summarizeSavedProfile(memoryStorage(), 1)).toEqual({ totalLevel: 6, highestLevel: 1, skills: {} });
+        expect(summarizeSavedProfile(memoryStorage(), 1)).toEqual({ totalLevel: 7, highestLevel: 1, skills: {} });
     });
 
     it.each([

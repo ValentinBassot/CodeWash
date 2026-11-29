@@ -1,3 +1,4 @@
+import { DEFAULT_LANGUAGE, isSupportedLanguage } from '../domain/language';
 import { TICKET_STATES } from '../domain/ticket';
 
 export const SAVE_KEYS = {
@@ -10,6 +11,7 @@ export const SAVE_KEYS = {
     borderEffect: (profileId) => `borderEffect_p${profileId}`,
     borderColor: (profileId) => `borderColor_p${profileId}`,
     phantomLastSpawn: 'phantomEvent_lastSpawn_v1',
+    language: 'heroLanguage_v1',
     bugTickets: 'bugTickets_v1',
     githubToken: 'bugReportGithubToken_v1',
 };
@@ -90,6 +92,15 @@ export const readPhantomLastSpawn = (storage) => parseInt(storage.getItem(SAVE_K
 
 export const writePhantomLastSpawn = (storage, time) => {
     storage.setItem(SAVE_KEYS.phantomLastSpawn, time.toString());
+};
+
+export const readLanguage = (storage) => {
+    const saved = storage.getItem(SAVE_KEYS.language);
+    return isSupportedLanguage(saved) ? saved : DEFAULT_LANGUAGE;
+};
+
+export const writeLanguage = (storage, language) => {
+    storage.setItem(SAVE_KEYS.language, language);
 };
 
 export const MAX_STORED_TICKETS = 20;

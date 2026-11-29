@@ -92,7 +92,7 @@ describe('loadProfile', () => {
 
 describe('summarizeSavedProfile', () => {
     it('gives the summary of a new game for a profile never played', () => {
-        expect(summarizeSavedProfile(storageWith({}), 3)).toEqual({ totalLevel: 6, highestLevel: 1, skills: {} });
+        expect(summarizeSavedProfile(storageWith({}), 3)).toEqual({ totalLevel: 7, highestLevel: 1, skills: {} });
     });
 
     it('adds up the saved levels and gives the saved skills and theme', () => {

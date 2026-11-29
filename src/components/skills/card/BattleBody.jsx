@@ -6,6 +6,7 @@ import ChallengePrompt from '../games/ChallengePrompt';
 import MicButton from '../games/MicButton';
 import TypedWord from '../games/TypedWord';
 import CleaningChallenge from '../games/CleaningChallenge';
+import TriviaGame from '../games/TriviaGame';
 import XpBar from './XpBar';
 import { DIFFICULTY_CONTENT } from '../../../constants/gameData';
 
@@ -23,6 +24,11 @@ const BattleBody = ({
     onMicClick,
     speechFallback,
     onTypeWord,
+    isTriviaLoading,
+    triviaError,
+    triviaErrorKind,
+    onTriviaRetry,
+    triviaTexts,
 }) => {
     const memoryConfig = DIFFICULTY_CONTENT.memory[difficulty] || DIFFICULTY_CONTENT.memory[1];
     const memoryPairs = memoryConfig.pairs || 3;
@@ -44,6 +50,16 @@ const BattleBody = ({
                 <div className="flex-1 flex flex-col items-center justify-center">
                     {config.id === 'patterns' ? (
                         <PatternsGame difficulty={difficulty} onRoundWon={() => onAnswer('WIN')} />
+                    ) : config.id === 'trivia' ? (
+                        <TriviaGame
+                            challenge={challenge}
+                            isLoading={isTriviaLoading}
+                            hasError={triviaError}
+                            errorKind={triviaErrorKind}
+                            triviaTexts={triviaTexts}
+                            onRetry={onTriviaRetry}
+                            onAnswer={onAnswer}
+                        />
                     ) : (
                         <>
                             <ChallengePrompt

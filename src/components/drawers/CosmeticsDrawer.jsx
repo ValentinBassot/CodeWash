@@ -26,8 +26,8 @@ const BORDER_EFFECTS = [
     { id: 'electric', name: 'Lightning Rod', badge: 'Iron', description: 'Thunderous plasma surge', icon: Zap },
     { id: 'lifestream', name: 'Lifestream', badge: 'Emerald', description: 'Flowing ethereal energy', icon: Activity },
     { id: 'frost', name: 'Frost', badge: 'Diamond', description: 'Glacial crystal majesty', icon: Snowflake },
-    { id: 'fire', name: 'Lava', badge: 'Netherite', description: 'Infernal blazing fury', icon: Flame },
-    { id: 'shadow', name: 'Nether Portal', badge: 'Obsidian', description: 'Abyssal void whispers', icon: Skull },
+    { id: 'fire', name: 'Lava', badge: 'Titanium', description: 'Infernal blazing fury', icon: Flame },
+    { id: 'shadow', name: 'Void Portal', badge: 'Obsidian', description: 'Abyssal void whispers', icon: Skull },
     { id: 'rainbow', name: 'Legendary!', badge: 'Star', description: 'Prismatic legendary aura', icon: Gem },
 ];
 
@@ -62,6 +62,7 @@ const CosmeticsDrawer = ({
     setBorderColor,
     unlockedBorders,
     unlockedAchievements = [], // New prop for unlocked achievements
+    achievementTexts,
 }) => {
     const [showColorPicker, setShowColorPicker] = useState(false);
     const mounted = useDeferredMount(isOpen);
@@ -102,7 +103,11 @@ const CosmeticsDrawer = ({
                         <h3 className="text-xl text-blue-300 mb-5 font-bold flex items-center gap-3 uppercase tracking-wider">
                             <Sparkles size={20} /> Theme Select
                         </h3>
-                        <div className="grid grid-cols-2 gap-4">
+                        <div
+                            role="group"
+                            aria-label="Theme list"
+                            className="grid grid-cols-2 gap-4 max-h-56 overflow-y-auto pr-2 scrollbar-visible"
+                        >
                             {THEMES_LIST.map((theme) => (
                                 <button
                                     key={theme.id}
@@ -358,10 +363,12 @@ const CosmeticsDrawer = ({
                                                             <h4
                                                                 className={`text-sm font-bold ${unlocked ? 'text-yellow-400' : 'text-slate-300'}`}
                                                             >
-                                                                {achievement.name}
+                                                                {achievementTexts?.[effect.achievement]?.name ??
+                                                                    achievement.name}
                                                             </h4>
                                                             <p className="text-xs text-slate-400 mt-0.5">
-                                                                {achievement.description}
+                                                                {achievementTexts?.[effect.achievement]?.description ??
+                                                                    achievement.description}
                                                             </p>
                                                         </div>
                                                     </>

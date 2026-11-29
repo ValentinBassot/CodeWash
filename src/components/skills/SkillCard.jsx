@@ -9,6 +9,7 @@ import { useHitFlash } from '../../hooks/useHitFlash';
 import { HEARTS_SPACE, useBattleScale } from '../../hooks/useBattleScale';
 import { getLevelStyle, getBorderEffect, getButtonStyle, resolveMob } from './card/cardStyle';
 import { AURA_ADJECTIVES } from '../../utils/mobDisplayUtils';
+import { ALL_TEXTS } from '../../constants/texts';
 
 const PRESTIGE_LEVEL_THRESHOLD = 20;
 
@@ -38,9 +39,18 @@ const SkillCard = ({
     selectedBorder,
     borderColor,
     bossHealing,
+    isTriviaLoading,
+    triviaError,
+    triviaErrorKind,
+    onTriviaRetry,
+    skillTexts,
+    triviaTexts = ALL_TEXTS.en.trivia,
 }) => {
     const isHit = useHitFlash(damageNumbers.length);
     const { scale, showPanel } = useBattleScale();
+    const fantasyName = skillTexts?.fantasyName ?? config.fantasyName;
+    const actionName = skillTexts?.actionName ?? config.actionName;
+    const taskDescription = skillTexts?.taskDescription ?? config.taskDescription;
 
     // Calculate HP percentage based on mobHealth/mobMaxHealth for HP bar display
     const mobHealth = data.mobHealth || 100;
@@ -105,7 +115,7 @@ const SkillCard = ({
                 {!isBattling && (
                     <div className="absolute top-2 left-2 bg-black/50 px-2 py-1 rounded text-white border border-white/20 z-20">
                         <div className="text-xs text-gray-400 uppercase">{skillName}</div>
-                        <div className="text-lg leading-none">{config.fantasyName}</div>
+                        <div className="text-lg leading-none">{fantasyName}</div>
                     </div>
                 )}
                 {!isBattling && (
@@ -194,16 +204,22 @@ const SkillCard = ({
                         onMicClick={onMicClick}
                         speechFallback={speechFallback}
                         onTypeWord={onTypeWord}
+                        isTriviaLoading={isTriviaLoading}
+                        triviaError={triviaError}
+                        triviaErrorKind={triviaErrorKind}
+                        triviaTexts={triviaTexts}
+                        onTriviaRetry={onTriviaRetry}
                     />
                 ) : (
                     <div className="flex-1 flex flex-col items-center justify-center">
-                        <p className="text-gray-400 text-center mb-4 px-2">{config.taskDescription}</p>
+                        <p className="text-gray-400 text-center mb-4 px-2">{taskDescription}</p>
                         <button
                             onClick={onStartBattle}
+                            disabled={config.id === 'trivia' && isTriviaLoading}
                             style={buttonStyle}
-                            className={`w-full text-white text-3xl font-bold py-6 rounded-lg active:shadow-none active:translate-y-[6px] transition-all border-2 uppercase tracking-wider`}
+                            className={`w-full text-white text-3xl font-bold py-6 rounded-lg active:shadow-none active:translate-y-[6px] transition-all border-2 uppercase tracking-wider disabled:opacity-60`}
                         >
-                            {config.actionName}
+                            {config.id === 'trivia' && isTriviaLoading ? triviaTexts.loadingAction : actionName}
                         </button>
                     </div>
                 )}
@@ -236,8 +252,8 @@ const SkillCard = ({
                                     skillName={skillName}
                                     level={data.level}
                                     levelClassName={levelTextColor}
-                                    taskDescription={config.taskDescription}
-                                    fantasyName={config.fantasyName}
+                                    taskDescription={taskDescription}
+                                    fantasyName={fantasyName}
                                 />
                             )}
                         </div>

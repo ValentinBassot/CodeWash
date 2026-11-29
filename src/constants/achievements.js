@@ -18,6 +18,7 @@ import {
     Ghost,
     Users,
     Gem,
+    Brain,
 } from 'lucide-react';
 
 /**
@@ -340,6 +341,16 @@ export const ACHIEVEMENTS = {
         checkUnlock: (stats, skills) => {
             return Object.values(skills).some((s) => s.earnedBadges && s.earnedBadges.length >= 8);
         },
+    },
+
+    trivia_scholar: {
+        id: 'trivia_scholar',
+        name: 'Trivia Scholar',
+        description: 'Reach level 10 in Trivia',
+        icon: Brain,
+        category: 'skill',
+        isTiered: false,
+        checkUnlock: (stats, skills) => (skills.trivia?.level || 0) >= 10,
     },
 };
 

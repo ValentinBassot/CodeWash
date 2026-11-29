@@ -6,6 +6,7 @@ import {
     clearGithubToken,
     readBorder,
     readCurrentProfile,
+    readLanguage,
     readObject,
     readGithubToken,
     readParentStatus,
@@ -18,6 +19,7 @@ import {
     updateTicket,
     writeBorder,
     writeGithubToken,
+    writeLanguage,
     writePhantomLastSpawn,
     writeProfileSave,
     writeProfiles,
@@ -49,8 +51,30 @@ describe('SAVE_KEYS', () => {
         expect(SAVE_KEYS.borderEffect(3)).toBe('borderEffect_p3');
         expect(SAVE_KEYS.borderColor(1)).toBe('borderColor_p1');
         expect(SAVE_KEYS.phantomLastSpawn).toBe('phantomEvent_lastSpawn_v1');
+        expect(SAVE_KEYS.language).toBe('heroLanguage_v1');
         expect(SAVE_KEYS.bugTickets).toBe('bugTickets_v1');
         expect(SAVE_KEYS.githubToken).toBe('bugReportGithubToken_v1');
+    });
+});
+
+describe('language', () => {
+    it('defaults to English when nothing is saved', () => {
+        expect(readLanguage(storageWith({}))).toBe('en');
+    });
+
+    it('reads back a saved, supported language', () => {
+        expect(readLanguage(storageWith({ heroLanguage_v1: 'fr' }))).toBe('fr');
+    });
+
+    it('falls back to English for an unsupported or corrupted value', () => {
+        expect(readLanguage(storageWith({ heroLanguage_v1: 'klingon' }))).toBe('en');
+    });
+
+    it('writes the language under its own key', () => {
+        const storage = memoryStorage();
+        writeLanguage(storage, 'fr');
+        expect(storage.data).toEqual({ heroLanguage_v1: 'fr' });
+        expect(readLanguage(storage)).toBe('fr');
     });
 });
 

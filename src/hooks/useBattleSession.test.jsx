@@ -34,20 +34,26 @@ afterEach(() => {
 describe('useBattleSession monitoring', () => {
     it('records the start of a battle with its skill', () => {
         const { result } = session();
-        act(() => result.current.startBattle('math'));
+        act(() => {
+            result.current.startBattle('math');
+        });
         expect(flows()).toMatchObject([{ name: 'battle-start', detail: { skillId: 'math' } }]);
     });
 
     it('records the end of a battle that the player leaves', () => {
         const { result } = session();
-        act(() => result.current.startBattle('math'));
+        act(() => {
+            result.current.startBattle('math');
+        });
         act(() => result.current.endBattle());
         expect(flows().at(-1)).toMatchObject({ name: 'battle-end', detail: { skillId: 'math', outcome: 'left' } });
     });
 
     it('records the end of a battle lost by ten mistakes', () => {
         const { result } = session();
-        act(() => result.current.startBattle('math'));
+        act(() => {
+            result.current.startBattle('math');
+        });
         for (let mistake = 0; mistake < 10; mistake++) {
             act(() => result.current.handleSuccessHit('math', 'WRONG'));
         }
@@ -57,7 +63,9 @@ describe('useBattleSession monitoring', () => {
 
     it('records no second end when the player leaves while the death screen is shown', () => {
         const { result } = session();
-        act(() => result.current.startBattle('math'));
+        act(() => {
+            result.current.startBattle('math');
+        });
         for (let mistake = 0; mistake < 10; mistake++) {
             act(() => result.current.handleSuccessHit('math', 'WRONG'));
         }
@@ -68,7 +76,9 @@ describe('useBattleSession monitoring', () => {
 
     it('records no second end when the game goes away while the death screen is shown', () => {
         const { result, unmount } = session();
-        act(() => result.current.startBattle('math'));
+        act(() => {
+            result.current.startBattle('math');
+        });
         for (let mistake = 0; mistake < 10; mistake++) {
             act(() => result.current.handleSuccessHit('math', 'WRONG'));
         }
@@ -78,7 +88,9 @@ describe('useBattleSession monitoring', () => {
 
     it('records the end of a memory battle once it is completed', () => {
         const { result } = session();
-        act(() => result.current.startBattle('memory'));
+        act(() => {
+            result.current.startBattle('memory');
+        });
         act(() => result.current.handleSuccessHit('memory'));
         expect(flows().at(-1)).toMatchObject({
             name: 'battle-end',
@@ -88,14 +100,18 @@ describe('useBattleSession monitoring', () => {
 
     it('records nothing when the answer is right in a math battle', () => {
         const { result } = session();
-        act(() => result.current.startBattle('math'));
+        act(() => {
+            result.current.startBattle('math');
+        });
         act(() => result.current.handleSuccessHit('math'));
         expect(flows()).toHaveLength(1);
     });
 
     it('records the end of a battle that is still running when the game goes away', () => {
         const { result, unmount } = session();
-        act(() => result.current.startBattle('reading'));
+        act(() => {
+            result.current.startBattle('reading');
+        });
         unmount();
         expect(flows().at(-1)).toMatchObject({
             name: 'battle-end',
@@ -105,7 +121,9 @@ describe('useBattleSession monitoring', () => {
 
     it('records nothing when the game goes away outside a battle', () => {
         const { result, unmount } = session();
-        act(() => result.current.startBattle('math'));
+        act(() => {
+            result.current.startBattle('math');
+        });
         act(() => result.current.endBattle());
         monitor.clear();
         unmount();
@@ -115,7 +133,9 @@ describe('useBattleSession monitoring', () => {
     it('records one end of battle at the unmount under StrictMode, and nothing at the mount', () => {
         const { result, unmount } = session({ wrapper: StrictMode });
         expect(flows()).toEqual([]);
-        act(() => result.current.startBattle('math'));
+        act(() => {
+            result.current.startBattle('math');
+        });
         unmount();
         expect(flows().filter((event) => event.name === 'battle-end')).toHaveLength(1);
     });

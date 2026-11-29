@@ -36,6 +36,7 @@ describe('save format of a new player', () => {
             'borderColor_p1',
             'borderEffect_p1',
             'currentProfile_v1',
+            'heroLanguage_v1',
             'heroParentStatus_v1',
             'heroProfileNames_v1',
             'heroSkills_v23_p1',

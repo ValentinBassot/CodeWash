@@ -17,7 +17,7 @@ import { calculateXPToLevel } from '../../utils/gameUtils';
 const ACHIEVEMENT_GRID_COLUMNS = 6;
 const TOOLTIP_POSITION_THRESHOLD = 4; // Columns >= this show tooltip on left
 
-const MenuDrawer = ({ isOpen, skills, stats }) => {
+const MenuDrawer = ({ isOpen, skills, stats, achievementTexts }) => {
     const mounted = useDeferredMount(isOpen);
     const totalLevels = Object.values(skills).reduce((acc, s) => acc + s.level, 0);
 
@@ -187,7 +187,7 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
                                     let nextTier = null;
                                     let progress = 0;
                                     let tierProgress = 0;
-                                    let displayName = achievement.name;
+                                    let displayName = achievementTexts?.[achievement.id]?.name ?? achievement.name;
                                     let tierColor = null;
 
                                     if (achievement.isTiered) {
@@ -272,7 +272,8 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
                                                             {displayName}
                                                         </h4>
                                                         <p className="text-xs text-slate-400 mt-0.5">
-                                                            {achievement.description}
+                                                            {achievementTexts?.[achievement.id]?.description ??
+                                                                achievement.description}
                                                         </p>
                                                     </div>
                                                 </div>

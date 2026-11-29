@@ -42,7 +42,7 @@ describe('phantom fly-by', () => {
 
         expect(screen.getByText('+1 Level!')).toBeTruthy();
         expect(save().stats.phantomsCaught).toBe(1);
-        expect(Object.values(save().skills).map((s) => s.level)).toEqual([1, 1, 1, 1, 1, 1]);
+        expect(Object.values(save().skills).map((s) => s.level)).toEqual([1, 1, 1, 1, 1, 1, 1]);
 
         wait(200);
         expect(phantom()).toBeNull();

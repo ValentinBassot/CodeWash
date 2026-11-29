@@ -127,6 +127,11 @@ Every change to the project has its own short note in this folder, written in th
 | 130 | 2026-11-26 | [ShieldCI can generate the pipelines on the mirror](130-shieldci-workflow.md) |
 | 131 | 2026-11-26 | [The monitoring is wired into the game](131-monitoring-wired-in-the-game.md) |
 | 132 | 2026-11-26 | [The chests and the farm follow the theme](132-no-minecraft-in-themes.md) |
+| 133 | 2026-11-25 | [A visible scrollbar on the theme list](133-visible-theme-scrollbar.md) |
+| 134 | 2026-11-25 | [K-Pop and Pokemon get a working card back, Spy is hidden until it has art, two Minecraft-only terms are renamed](134-theme-assets-and-branding.md) |
+| 135 | 2026-11-26 | [Trivia: a 7th skill, fully integrated (New game + New game+)](135-trivia-skill.md) |
+| 136 | 2026-11-26 | [A language switch, with English and French (Translation, partial)](136-translation.md) |
+| 137 | 2026-11-27 | [Review fixes of the GitHub issues branch (Trivia, themes, translation, CI, docs)](137-review-fixes-of-the-github-issues-branch.md) |
 | 140 | 2026-11-29 | [A save that is valid JSON but not a save is kept aside](140-save-not-an-object-kept-aside.md) |
 | 141 | 2026-11-29 | [The save formats are frozen by contract tests](141-save-format-contract-tests.md) |
 | 142 | 2026-11-29 | [The save format is documented with a migration plan](142-save-format-document.md) |
@@ -149,4 +154,7 @@ Every change to the project has its own short note in this folder, written in th
 | 184 | 2026-11-29 | [The healthchecks use the short options of wget](184-busybox-healthchecks.md) |
 | 185 | 2026-11-29 | [The crash panel shows crashes per session](185-crashes-per-session-panel.md) |
 | 186 | 2026-11-29 | [The Docker document tells when Node is needed and how to use PowerShell](186-docker-doc-prerequisites-and-shells.md) |
+| 190 | 2026-11-29 | [The translation and Trivia branch is merged with the current develop](190-merge-translation-and-trivia.md) |
+| 191 | 2026-11-29 | [A second battle cannot start while the Trivia questions are loading](191-one-battle-starts-at-a-time.md) |
+| 192 | 2026-11-29 | [The save format contract follows the language key and the Trivia skill](192-save-format-contract-follows-language-and-trivia.md) |
 | 195 | 2026-11-29 | [The bug report sends its issues to the project repository by default](195-bug-report-default-repository.md) |
