@@ -159,6 +159,7 @@ Measured on 2026-11-06 on the code as received. Each line gives the command, so 
 | D48 | "Jack of All Trades" progress text always says "6/6 skills": it counts the skills at or above the lowest level, which is every skill | `achievements.js` (`skill_mastery.getProgressText`) | unclear rule | 2 | 5 | 10 | S | P3 | Done (080) |
 | D50 | Two rules decide when a difficulty unlocks: the selector opens difficulty 2 at level 20, the XP rule expects it from level 21, so the level-20 boss beaten on difficulty 2 gives three levels at once; the maximum `7` is also written in three places | `App.jsx` (`unlockedDifficulty`, miniboss `challengeDiff`), `gameUtils.js` (`getExpectedDifficulty`) | duplication | 2 | 3 | 6 | S | P3 | Done (063) |
 | D51 | An invalid saved current profile (`abc`, `7`, `0`) opens a phantom profile (`heroSkills_v23_pNaN`): the player sees an empty game | `App.jsx` (`currentProfile` initializer, `parseInt` without check) | fragile parser | 3 | 2 | 6 | S | P3 | Done (046) |
+| D68 | A save that is valid JSON but not a save (`5`, `[]`, `{"skills":{"math":5}}`) was read as an empty game and replaced by the next autosave, with no backup and no notice | `profileSave.js` (`parseProfileSave`) | fragile parser | 4 | 2 | 8 | S | P2 | Done (140) |
 
 ### Phase 3: hot spots
 
@@ -211,7 +212,7 @@ Impact (rows) × likelihood (columns). Top-right is treated first.
 | Impact \ Likelihood | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | **5** | | | | D26, D27, D49 | D01 |
-| **4** | | | D07, D14, D19 | D05, D15, D16, D18, D31, D38 | D30, D33 |
+| **4** | | D68 | D07, D14, D19 | D05, D15, D16, D18, D31, D38 | D30, D33 |
 | **3** | | D44, D51, D56 | D03, D09, D17, D28, D29, D40, D41, D46, D47 | D20, D45, D57, D58, D59 | D02, D04, D06, D32, D34, D35, D36, D37, D39, D52, D54 |
 | **2** | | D10, D11, D21, D25 | D22, D43, D50 | D08 | D12, D13, D23, D24, D42, D48, D53, D60, D62 |
 | **1** | | | | | D55, D61 |

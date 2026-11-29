@@ -2,7 +2,7 @@
 
 Everything the game keeps on the player's machine lives in the `localStorage` of the game window. A child's progress is in it, so the format is a public contract: it is frozen by tests, and it is never changed without a migration.
 
-All reads and writes go through `src/persistence/profileStorage.js` (keys, plain values, tickets, token) and `src/persistence/profiles.js` with `profileSave.js` (the profile save). No component calls `localStorage` itself: they receive `browserStorage` or an injected storage. Nothing else is stored: no cookie, no `sessionStorage`, no IndexedDB, and the monitoring module (`src/monitoring/`) keeps its data in memory only.
+All reads and writes go through `src/persistence/profileStorage.js` (keys, plain values, tickets, token) and `src/persistence/profiles.js` with `profileSave.js` (the profile save). No component calls `localStorage` itself: they receive `browserStorage` or an injected storage. Nothing else is stored: no cookie, no `sessionStorage`, no IndexedDB, and the monitoring module (`src/monitoring/`) keeps its data in memory only. The save file that the bug report drawer can export (`buildSaveFile` in `src/domain/ticket.js`) is built from a read of the storage for the report: it is not itself stored. The storage belongs to one origin: the Chrome or Edge window opened by `npm run start:browser` does not share it with the Electron window, so the same player has two separate saves.
 
 The contract is pinned by `src/persistence/profileStorage.contract.test.js` (fixtures of what is really stored, old and current, corrupted ones included). If one of its tests fails, a stored format changed: follow the section "Changing a format" below, do not just edit the test.
 
@@ -12,7 +12,7 @@ The contract is pinned by `src/persistence/profileStorage.contract.test.js` (fix
 
 | Key | Content | Owner (writer) | Version | Written by the game |
 | --- | --- | --- | --- | --- |
-| `heroSkills_v23_pN` | Profile save: JSON `{ skills, theme, stats }` (see below) | `writeProfileSave`, called by `src/hooks/useProfiles.js` | v23 | on every change of skills, theme or stats |
+| `heroSkills_v23_pN` | Profile save: JSON `{ skills, theme, stats }` (see below) | `writeProfileSave`, called by `src/hooks/useProfiles.js` | v23 | when the game starts, and on every change of skills, theme, stats, profile, name or parent status (a profile never played gets a save written at startup) |
 | `heroSkills_v23_pN_corrupted` | Raw text of a save that could not be read, kept untouched | `backupCorruptedSave`, called by `loadProfile` | v23 | when a save is unreadable |
 | `heroSkills_v23` | Legacy save of profile 1, same shape as above or only the skills object | nobody any more | v23 (before profiles) | never; read for profile 1 when `heroSkills_v23_p1` is missing, erased by the reset of profile 1 |
 | `currentProfile_v1` | Number of the open profile, as text: `"1"`, `"2"` or `"3"` | `writeProfiles` | v1 | with every save |
@@ -62,7 +62,7 @@ What the reader accepts (`parseProfileSave`, `buildSkills`), all pinned by tests
 
 ## Rules
 
-1. Reading never throws on stored data: it falls back to a default, or keeps the raw text aside (profile save).
+1. Reading a stored value never throws because of its content: it falls back to a default, or keeps the raw text aside (profile save). Only the token reader also catches a storage that refuses to answer; the other readers let that exception through.
 2. A profile save that cannot be understood is never overwritten silently: it is copied first.
 3. Adding an optional field with a default is a compatible change (see below). Renaming, removing, retyping or reinterpreting a field, or renaming a key, is a breaking change and needs a migration.
 4. The key names and the field lists above are asserted by the contract tests. Changing one without updating the tests, this file and a note in `docs/modifications/` is a failed review.
@@ -95,3 +95,4 @@ Migration plan for the next change: no format change is pending. The next one, w
 - A corrupted `phantomEvent_lastSpawn_v1` (text that is not a number) is read as `NaN`, which makes the Phantom delay `NaN`: not pinned by a test because the wanted behaviour is not decided yet.
 - `stats` and `theme` inside a save are merged or read without checking their types; only `skills` is validated.
 - The token is stored in clear text in the `localStorage` of the window; anyone with the browser profile can read it.
+- A stored object with `stats` but no `skills` and no `theme` is still read as a bare save of skills, with a junk skill named `stats`, unlike `{"theme":"spy"}` which is now corrupted. The game never writes such an entry; the code was not changed.

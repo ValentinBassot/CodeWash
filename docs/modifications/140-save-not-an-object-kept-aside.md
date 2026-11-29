@@ -2,7 +2,7 @@
 
 - **Date:** 2026-11-29
 - **Commit(s):** `see git log`
-- **Debt item:** D28 (a skills save that cannot be read must not be replaced silently)
+- **Debt item:** D68
 
 ## What
 
