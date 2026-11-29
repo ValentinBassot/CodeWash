@@ -6,7 +6,10 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import {
+    DEFAULT_PORT,
     PORT,
+    readEnvFile,
+    resolvePort,
     browserArguments,
     browserCandidates,
     canOpenInBrowser,
@@ -190,6 +193,24 @@ describe('runBrowser', () => {
         expect(deps.startServer).not.toHaveBeenCalled();
     });
 
+    it('serves and opens the port chosen in CODEWASH_PORT', async () => {
+        const { deps, child } = setup({ env: { WSL_DISTRO_NAME: 'Ubuntu', CODEWASH_PORT: '5050' } });
+        const done = runBrowser(deps);
+        await vi.waitFor(() => expect(deps.launch).toHaveBeenCalled());
+        expect(deps.startServer).toHaveBeenCalledWith('/site', 5050);
+        expect(deps.launch.mock.calls[0][1]).toContain('--app=http://localhost:5050/');
+        child.emit('exit', 0);
+        await done;
+    });
+
+    it.each(['abc', '0', '65536', '40.5', '-1'])('refuses CODEWASH_PORT=%s and names the variable', async (value) => {
+        const { deps } = setup({ env: { WSL_DISTRO_NAME: 'Ubuntu', CODEWASH_PORT: value } });
+        expect(await runBrowser(deps)).toBe(1);
+        expect(deps.log).toHaveBeenCalledWith(expect.stringContaining('CODEWASH_PORT'));
+        expect(deps.startServer).not.toHaveBeenCalled();
+        expect(deps.launch).not.toHaveBeenCalled();
+    });
+
     it('explains when the port is taken', async () => {
         const { deps } = setup({ startServer: vi.fn(() => Promise.reject(new Error('EADDRINUSE'))) });
         expect(await runBrowser(deps)).toBe(1);
@@ -275,6 +296,12 @@ describe('nodeSystem', () => {
         expect(system.dist).toBe(path.join(process.cwd(), 'dist'));
     });
 
+    it('reads the variables of the .env file of the repository, and nothing when there is none', () => {
+        const variables = nodeSystem().readEnvFile();
+        expect(variables).toEqual(expect.any(Object));
+        expect(Array.isArray(variables)).toBe(false);
+    });
+
     it('sets the exit code of the process', () => {
         const before = process.exitCode;
         try {
@@ -304,6 +331,7 @@ describe('openInBrowser', () => {
             spawnProcess: vi.fn(() => child),
             listen: vi.fn(() => Promise.resolve(server)),
             log: vi.fn(),
+            readEnvFile: vi.fn(() => ({})),
             setExitCode: vi.fn(),
         };
         return { system, child };
@@ -327,11 +355,71 @@ describe('openInBrowser', () => {
         expect(system.setExitCode).toHaveBeenCalledWith(3);
     });
 
+    it('takes the port from the .env file and lets the environment win', async () => {
+        const first = setup();
+        first.system.readEnvFile.mockReturnValue({ CODEWASH_PORT: '5050' });
+        const done = openInBrowser(first.system);
+        await vi.waitFor(() => expect(first.system.spawnProcess).toHaveBeenCalled());
+        expect(first.system.listen).toHaveBeenCalledWith('/site', 5050);
+        first.child.emit('exit', 0);
+        await done;
+
+        const second = setup({ env: { WSL_DISTRO_NAME: 'Ubuntu', CODEWASH_PORT: '6060' } });
+        second.system.readEnvFile.mockReturnValue({ CODEWASH_PORT: '5050' });
+        const again = openInBrowser(second.system);
+        await vi.waitFor(() => expect(second.system.spawnProcess).toHaveBeenCalled());
+        expect(second.system.listen).toHaveBeenCalledWith('/site', 6060);
+        second.child.emit('exit', 0);
+        await again;
+    });
+
     it('reports a failure when no browser is installed', async () => {
         const { system } = setup({ exists: () => false });
         await openInBrowser(system);
         expect(system.log).toHaveBeenCalledWith(expect.stringContaining('No Chrome or Edge found'));
         expect(system.setExitCode).toHaveBeenCalledWith(1);
         expect(system.spawnProcess).not.toHaveBeenCalled();
+    });
+});
+
+describe('resolvePort', () => {
+    it('is 4173 when the variable is missing or empty', () => {
+        expect(DEFAULT_PORT).toBe(4173);
+        expect(resolvePort({})).toBe(4173);
+        expect(resolvePort({ CODEWASH_PORT: '' })).toBe(4173);
+        expect(resolvePort({ CODEWASH_PORT: '   ' })).toBe(4173);
+    });
+
+    it('reads a port number and ignores the spaces around it', () => {
+        expect(resolvePort({ CODEWASH_PORT: ' 8080 ' })).toBe(8080);
+        expect(resolvePort({ CODEWASH_PORT: '1' })).toBe(1);
+        expect(resolvePort({ CODEWASH_PORT: '65535' })).toBe(65535);
+    });
+
+    it('gives null for anything that is not a port number', () => {
+        for (const value of ['abc', '0', '65536', '40.5', '-1', '80a', '0x50']) {
+            expect(resolvePort({ CODEWASH_PORT: value })).toBeNull();
+        }
+    });
+});
+
+describe('readEnvFile', () => {
+    it('gives the variables of the file', () => {
+        const read = vi.fn(() => 'CODEWASH_PORT=5050\n');
+        const parse = vi.fn(() => ({ CODEWASH_PORT: '5050' }));
+        expect(readEnvFile('/repo/.env', { read, parse })).toEqual({ CODEWASH_PORT: '5050' });
+        expect(read).toHaveBeenCalledWith('/repo/.env', 'utf8');
+        expect(parse).toHaveBeenCalledWith('CODEWASH_PORT=5050\n');
+    });
+
+    it('gives nothing when the file is missing', () => {
+        const read = vi.fn(() => {
+            throw new Error('ENOENT');
+        });
+        expect(readEnvFile('/repo/.env', { read, parse: vi.fn() })).toEqual({});
+    });
+
+    it('gives nothing when this Node cannot parse an env file', () => {
+        expect(readEnvFile('/repo/.env', { read: vi.fn(() => 'A=1'), parse: null })).toEqual({});
     });
 });
