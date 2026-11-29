@@ -1,9 +1,13 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
 import LoadingGate from './components/LoadingGate.jsx';
+import { installMonitoring } from './monitoring';
 import { browserStorage } from './persistence/profileStorage';
 import { loadGame } from './utils/preload';
 import './index.css';
+
+installMonitoring();
 
 const load = (onProgress) =>
     loadGame({
@@ -15,6 +19,8 @@ const load = (onProgress) =>
 
 ReactDOM.createRoot(document.getElementById('root')).render(
     <React.StrictMode>
-        <LoadingGate load={load} />
+        <ErrorBoundary>
+            <LoadingGate load={load} />
+        </ErrorBoundary>
     </React.StrictMode>,
 );

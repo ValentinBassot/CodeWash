@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Menu, Sparkles, Gift, Maximize, Minimize, Settings, Bug } from 'lucide-react';
+import { Activity, Menu, Sparkles, Gift, Maximize, Minimize, Settings, Bug } from 'lucide-react';
 import { todayKey } from './domain/clock';
 import { PLAYER_MAX_HEALTH, getAuraForSkill, withDifficulty } from './domain/battle';
 import { useBattleSession } from './hooks/useBattleSession';
@@ -20,6 +20,8 @@ import { browserStorage } from './persistence/profileStorage';
 import { summarizeSkills } from './persistence/profileSave';
 import ResetModal from './components/modals/ResetModal';
 import BugReportDrawer from './components/drawers/BugReportDrawer';
+import HealthDrawer from './components/drawers/HealthDrawer';
+import { recordFlow } from './monitoring';
 import SettingsDrawer from './components/drawers/SettingsDrawer';
 import CosmeticsDrawer from './components/drawers/CosmeticsDrawer';
 import MenuDrawer from './components/drawers/MenuDrawer';
@@ -88,6 +90,7 @@ const App = () => {
     const [isCosmeticsOpen, setIsCosmeticsOpen] = useState(false);
     const [isResetOpen, setIsResetOpen] = useState(false);
     const [isBugReportOpen, setIsBugReportOpen] = useState(false);
+    const [isHealthOpen, setIsHealthOpen] = useState(false);
     const [isFullscreen, setIsFullscreen] = useState(false);
     const loginTrackedRef = useRef(false); // Track if we've already recorded today's login
     const [bgmVol, setBgmVol] = useState(0.3);
@@ -223,6 +226,7 @@ const App = () => {
             setIsCosmeticsOpen(false);
             setIsMenuOpen(false);
             setIsBugReportOpen(false);
+            setIsHealthOpen(false);
         };
         document.addEventListener('keydown', closeDrawersOnEscape);
         return () => document.removeEventListener('keydown', closeDrawersOnEscape);
@@ -231,9 +235,10 @@ const App = () => {
     useEffect(() => installErrorLog(), []);
 
     const closeBugReport = useCallback(() => setIsBugReportOpen(false), []);
+    const closeHealth = useCallback(() => setIsHealthOpen(false), []);
     const otherDrawerOpen = useRef(false);
     useEffect(() => {
-        otherDrawerOpen.current = isMenuOpen || isSettingsOpen || isCosmeticsOpen;
+        otherDrawerOpen.current = isMenuOpen || isSettingsOpen || isCosmeticsOpen || isHealthOpen;
     });
     const openBugReport = useCallback(() => {
         if (!otherDrawerOpen.current) setIsBugReportOpen(true);
@@ -279,6 +284,18 @@ const App = () => {
 
     const microphoneAccess = useMicrophoneAccess();
 
+    useEffect(() => {
+        recordFlow('profile-loaded', { profileId: currentProfile });
+    }, [currentProfile]);
+
+    useEffect(() => {
+        if (saveProblem === 'corrupted') recordFlow('save-corrupted');
+    }, [saveProblem]);
+
+    useEffect(() => {
+        if (microphoneAccess === 'denied') recordFlow('mic-denied', { reason: 'permission' });
+    }, [microphoneAccess]);
+
     const [isMicrophoneNoticeDismissed, setIsMicrophoneNoticeDismissed] = useState(false);
 
     const fit = useFitToViewport();
@@ -300,6 +317,7 @@ const App = () => {
                     setIsMenuOpen(false);
                     setIsCosmeticsOpen(false);
                     setIsBugReportOpen(false);
+                    setIsHealthOpen(false);
                     setIsSettingsOpen(true);
                     playClick();
                 }}
@@ -313,6 +331,7 @@ const App = () => {
                     setIsMenuOpen(false);
                     setIsSettingsOpen(false);
                     setIsBugReportOpen(false);
+                    setIsHealthOpen(false);
                     setIsCosmeticsOpen(true);
                     playClick();
                 }}
@@ -400,6 +419,7 @@ const App = () => {
                     setIsSettingsOpen(false);
                     setIsCosmeticsOpen(false);
                     setIsBugReportOpen(false);
+                    setIsHealthOpen(false);
                     setIsMenuOpen(true);
                     playClick();
                 }}
@@ -431,6 +451,40 @@ const App = () => {
             )}
             <BugReportDrawer isOpen={isBugReportOpen} onClose={closeBugReport} onOpen={openBugReport} />
 
+            {isHealthOpen && (
+                <div
+                    className="fixed inset-0 bg-black/50 z-40"
+                    onClick={() => {
+                        setIsHealthOpen(false);
+                        playClick();
+                    }}
+                />
+            )}
+            <HealthDrawer
+                isOpen={isHealthOpen}
+                onClose={closeHealth}
+                onReportProblem={() => {
+                    setIsHealthOpen(false);
+                    setIsBugReportOpen(true);
+                }}
+            />
+
+            <button
+                aria-label="Open app health"
+                onClick={() => {
+                    setIsMenuOpen(false);
+                    setIsCosmeticsOpen(false);
+                    setIsSettingsOpen(false);
+                    setIsBugReportOpen(false);
+                    setIsHealthOpen(true);
+                    recordFlow('drawer-open', { drawer: 'health' });
+                    playClick();
+                }}
+                className="absolute z-40 bg-stone-800/90 text-white p-1.5 md:p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg bottom-12 left-3 md:bottom-6 md:left-6"
+            >
+                <Activity size={48} className="text-green-400 w-8 h-8 md:w-12 md:h-12" />
+            </button>
+
             {/* Bottom Right Bug Report Button */}
             <button
                 aria-label="Report a bug"
@@ -438,6 +492,7 @@ const App = () => {
                     setIsMenuOpen(false);
                     setIsCosmeticsOpen(false);
                     setIsSettingsOpen(false);
+                    setIsHealthOpen(false);
                     setIsBugReportOpen(true);
                     playClick();
                 }}
