@@ -160,3 +160,4 @@ Every change to the project has its own short note in this folder, written in th
 | 195 | 2026-11-29 | [The bug report sends its issues to the project repository by default](195-bug-report-default-repository.md) |
 | 196 | 2026-11-29 | [The before and after figures of the refactorings in one document](196-before-and-after-metrics.md) |
 | 197 | 2026-11-29 | [The ports and the settings that were fixed in the code are variables of .env](197-ports-and-settings-in-env.md) |
+| 199 | 2026-11-29 | [The settings, cosmetics and achievements drawers are translated into French](199-settings-cosmetics-menu-in-french.md) |
