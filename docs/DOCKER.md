@@ -7,7 +7,8 @@ One command runs the game, a Pushgateway, Prometheus and Grafana on your machine
 - Docker with the Compose plugin (Docker Desktop on Windows or macOS, Docker Engine on Linux). Check with `docker --version` and `docker compose version`.
 - On Windows, Docker Desktop must be running. From WSL, turn on the WSL integration of the distro in the Docker Desktop settings.
 - Free ports 4173, 9090, 9091 and 3000 on the machine.
-- Nothing else: Node is not needed on the host, the build runs inside the image.
+- Nothing else to run the stack: the build runs inside the image. Node 20 or later and a checkout of this repository are needed only for the section "Pushing the monitoring of the game by hand".
+- The commands of this document are for a Bash or WSL shell. The PowerShell form is given where it differs.
 
 ## Start and stop
 
@@ -41,12 +42,18 @@ Every port is published on `127.0.0.1` only: the services cannot be reached from
 - The game: http://localhost:4173. The game must be used in Chrome or Edge for voice recognition, see [MICROPHONE_FEATURE.md](MICROPHONE_FEATURE.md).
 - Pushgateway: http://localhost:9091 lists the groups of metrics received.
 - Prometheus: http://localhost:9090. The targets are on the page Status, Targets (`prometheus` and `pushgateway`). Try the query `codewash_errors_total`.
-- Grafana: http://localhost:3000, user `admin`, password `admin` unless `GRAFANA_ADMIN_PASSWORD` is set. The datasource Prometheus and the dashboard "CodeWash health" are provisioned from `docker/grafana`: nothing to click. The dashboard shows errors by type, crashes and crash rate, latency p50 and p95 by operation, FPS during battles (average and lowest second), key moments and failed operations.
+- Grafana: http://localhost:3000, user `admin`, password `admin` unless `GRAFANA_ADMIN_PASSWORD` is set. The datasource Prometheus and the dashboard "CodeWash health" are provisioned from `docker/grafana`: nothing to click. The dashboard shows errors by type, crashes and crashes per session, latency p50 and p95 by operation, FPS during battles (average and lowest second), key moments and failed operations.
 
 `admin` / `admin` is the default account of this demo and is safe only because the port is bound to `127.0.0.1`. To choose another password:
 
 ```bash
 GRAFANA_ADMIN_PASSWORD='something-else' docker compose up -d
+```
+
+In PowerShell:
+
+```powershell
+$env:GRAFANA_ADMIN_PASSWORD='something-else'; docker compose up -d
 ```
 
 The password of an existing Grafana volume is not changed by this variable: reset the volume (see below) or change it in Grafana.
@@ -65,11 +72,19 @@ Then send the text to the Pushgateway:
 curl --data-binary @codewash.prom http://localhost:9091/metrics/job/codewash
 ```
 
+In PowerShell, use `curl.exe` (`curl` is an alias of another command there) and the same file:
+
+```powershell
+curl.exe --data-binary '@codewash.prom' http://localhost:9091/metrics/job/codewash
+```
+
 Within about 30 seconds the dashboard shows the values. Pushing again with the same job replaces the metrics of the same names. To remove the group:
 
 ```bash
 curl -X DELETE http://localhost:9091/metrics/job/codewash
 ```
+
+In PowerShell: `curl.exe -X DELETE http://localhost:9091/metrics/job/codewash`.
 
 The metric names come from `toPrometheusText`: `codewash_events`, `codewash_errors_total{error_type}`, `codewash_crashes_total`, `codewash_crash_rate`, `codewash_operation_calls_total{operation}`, `codewash_operation_failures_total{operation}`, `codewash_operation_latency_ms{operation,quantile}` (quantiles `0.5` and `0.95`), `codewash_fps_average`, `codewash_fps_min` and `codewash_flow_events_total{flow}`. A metric with no sample is not written, for example the FPS without a battle, and its panel stays empty.
 
