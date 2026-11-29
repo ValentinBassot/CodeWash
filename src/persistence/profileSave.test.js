@@ -171,6 +171,10 @@ describe('parseProfileSave', () => {
         expect(() => parseProfileSave(raw)).toThrow(TypeError);
     });
 
+    it.each(['5', '"text"', '[]', 'null'])('says the profile is not an object for %s', (raw) => {
+        expect(() => parseProfileSave(raw)).toThrow('Saved profile is not an object');
+    });
+
     it.each([
         ['skills that are not an object', { skills: 5, theme: 'spy' }],
         ['a skill that is not an object', { skills: { math: 5 } }],
