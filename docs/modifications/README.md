@@ -125,10 +125,18 @@ Every change to the project has its own short note in this folder, written in th
 | 125 | 2026-11-26 | [The battle and speech hooks record key moments](125-monitoring-key-moments.md) |
 | 126 | 2026-11-26 | [The summary can be written in the Prometheus text format](126-prometheus-text-export.md) |
 | 130 | 2026-11-26 | [ShieldCI can generate the pipelines on the mirror](130-shieldci-workflow.md) |
+| 131 | 2026-11-26 | [The monitoring is wired into the game](131-monitoring-wired-in-the-game.md) |
 | 132 | 2026-11-26 | [The chests and the farm follow the theme](132-no-minecraft-in-themes.md) |
 | 133 | 2026-11-25 | [A visible scrollbar on the theme list](133-visible-theme-scrollbar.md) |
 | 134 | 2026-11-25 | [K-Pop and Pokemon get a working card back, Spy is hidden until it has art, two Minecraft-only terms are renamed](134-theme-assets-and-branding.md) |
 | 135 | 2026-11-26 | [Trivia: a 7th skill, fully integrated (New game + New game+)](135-trivia-skill.md) |
 | 136 | 2026-11-26 | [A language switch, with English and French (Translation, partial)](136-translation.md) |
 | 137 | 2026-11-27 | [Review fixes of the GitHub issues branch (Trivia, themes, translation, CI, docs)](137-review-fixes-of-the-github-issues-branch.md) |
+| 180 | 2026-11-29 | [The game can be served from a container](180-game-in-a-container.md) |
+| 181 | 2026-11-29 | [Prometheus, Pushgateway and Grafana for a local demo](181-prometheus-pushgateway-grafana.md) |
+| 182 | 2026-11-29 | [Documentation of the Docker stack](182-docker-documentation.md) |
+| 183 | 2026-11-29 | [The nginx rules are valid and send one cache header](183-nginx-regex-and-cache.md) |
+| 184 | 2026-11-29 | [The healthchecks use the short options of wget](184-busybox-healthchecks.md) |
+| 185 | 2026-11-29 | [The crash panel shows crashes per session](185-crashes-per-session-panel.md) |
+| 186 | 2026-11-29 | [The Docker document tells when Node is needed and how to use PowerShell](186-docker-doc-prerequisites-and-shells.md) |
 | 190 | 2026-11-29 | [The translation and Trivia branch is merged with the current develop](190-merge-translation-and-trivia.md) |

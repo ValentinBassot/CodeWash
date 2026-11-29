@@ -137,3 +137,4 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how these layers fit togeth
 - [docs/ACCEPTANCE_CRITERIA.md](docs/ACCEPTANCE_CRITERIA.md): what "done" means for the 4 chosen feature missions
 - [docs/ADDING_A_THEME.md](docs/ADDING_A_THEME.md): how to add a new theme, written for non-developers
 - [docs/ADDING_A_GAME.md](docs/ADDING_A_GAME.md): how Trivia was added, as a template for the next mini-game
+- [docs/DOCKER.md](docs/DOCKER.md): one `docker compose up` for the game, Prometheus, Pushgateway and Grafana (local demo)
