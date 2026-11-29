@@ -158,3 +158,4 @@ Every change to the project has its own short note in this folder, written in th
 | 191 | 2026-11-29 | [A second battle cannot start while the Trivia questions are loading](191-one-battle-starts-at-a-time.md) |
 | 192 | 2026-11-29 | [The save format contract follows the language key and the Trivia skill](192-save-format-contract-follows-language-and-trivia.md) |
 | 195 | 2026-11-29 | [The bug report sends its issues to the project repository by default](195-bug-report-default-repository.md) |
+| 196 | 2026-11-29 | [The before and after figures of the refactorings in one document](196-before-and-after-metrics.md) |

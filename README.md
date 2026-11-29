@@ -134,6 +134,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how these layers fit togeth
 - [docs/SHIELDCI.md](docs/SHIELDCI.md): run ShieldCI on the mirror and create the token it needs
 - [docs/QUALITY_GATES.md](docs/QUALITY_GATES.md): the CI gates, how to reproduce them locally, branch protection on the mirror
 - [docs/TESTING.md](docs/TESTING.md): test levels, commands, coverage thresholds and the diff gate, how to add a test, where the critical flows are frozen
+- [docs/METRICS.md](docs/METRICS.md): the figures of the code as received next to the figures of today, with the command of each, and what got worse
 - [docs/LAUNCH.md](docs/LAUNCH.md): first-launch log, the problems found and how they were fixed
 - [docs/MICROPHONE_FEATURE.md](docs/MICROPHONE_FEATURE.md): how voice recognition works in the Reading game
 - [docs/CLASSROOM_RUNBOOK.md](docs/CLASSROOM_RUNBOOK.md): what to do when something breaks in the middle of a school day

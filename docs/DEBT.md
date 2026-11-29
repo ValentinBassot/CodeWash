@@ -111,6 +111,8 @@ Measured on 2026-11-06 on the code as received. Each line gives the command, so 
 | Tracked `._*` files | 374 | `git ls-tree -r --name-only ade7726 \| grep -c '\._'` |
 | Startup time, menu responsiveness | not measured yet | to measure on `npm run build && npm run preview` and in Electron |
 
+The same figures measured again on 2026-11-29, with what improved and what did not, are in [METRICS.md](METRICS.md).
+
 ## 3. Debt items
 
 **Risk** = impact (1-5) × likelihood (1-5). **Effort**: S (< half a day), M (1 day), L (2-3 days), XL (more).
