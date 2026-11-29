@@ -56,6 +56,7 @@ export const useBattleSession = ({
     const [bossHealing, setBossHealing] = useState(null);
     const battlingSkillIdRef = useRef(null);
     const battleEndedRef = useRef(false);
+    const startingRef = useRef(false);
     const liveRef = useRef({ skills, stats, playerHealth });
     const challengeDataRef = useRef(null);
     const damageIdRef = useRef(0);
@@ -267,9 +268,17 @@ export const useBattleSession = ({
     };
 
     const startBattle = async (id) => {
+        if (startingRef.current) return;
         const skill = SKILL_DATA.find((s) => s.id === id);
         const challengeDiff = getChallengeDifficulty(skills[id]);
-        if (skill.challengeType === 'trivia') await ensureTriviaReady(challengeDiff);
+        if (skill.challengeType === 'trivia') {
+            startingRef.current = true;
+            try {
+                await ensureTriviaReady(challengeDiff);
+            } finally {
+                startingRef.current = false;
+            }
+        }
         setBattlingSkillId(id);
         setBattleDifficulty(challengeDiff);
         setChallengeData(nextChallengeFor(skill, challengeDiff));
