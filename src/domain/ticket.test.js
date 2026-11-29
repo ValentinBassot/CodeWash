@@ -17,7 +17,6 @@ import {
     buildSaveFile,
     buildTicket,
     compactTicket,
-    isValidTicket,
     issueBody,
     parseIssueLink,
     summarizeSave,
@@ -64,7 +63,6 @@ const ticketWith = (fieldOverrides = {}, contextOverrides = {}) =>
 describe('validateTicketFields', () => {
     it('accepts a complete report', () => {
         expect(validateTicketFields(fields())).toEqual({});
-        expect(isValidTicket(fields())).toBe(true);
     });
 
     it('asks for a title and a description', () => {
@@ -72,7 +70,6 @@ describe('validateTicketFields', () => {
             title: 'required',
             description: 'required',
         });
-        expect(isValidTicket(fields({ title: '' }))).toBe(false);
     });
 
     it('treats missing fields as empty', () => {

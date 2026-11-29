@@ -29,8 +29,6 @@ export const validateTicketFields = ({ title, description, category, contact }) 
     return errors;
 };
 
-export const isValidTicket = (fields) => Object.keys(validateTicketFields(fields)).length === 0;
-
 export const summarizeSave = (saves) => {
     const values = Object.values(saves);
     const readable = values.filter((save) => save !== null && typeof save === 'object');

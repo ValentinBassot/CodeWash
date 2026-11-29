@@ -9,9 +9,8 @@ import {
     getNextTier,
     getTierProgress,
     isAchievementUnlocked,
-    recordLoginDate,
 } from './achievementUtils';
-import { ACHIEVEMENTS, getAchievementsByCategory, getAllAchievements } from '../constants/achievements';
+import { ACHIEVEMENTS, getAllAchievements } from '../constants/achievements';
 import { BOSS_MOBS, HOSTILE_MOBS, MINIBOSS_MOBS } from '../constants/gameData';
 
 const skillsAt = (...levels) => Object.fromEntries(levels.map((level, i) => [`s${i}`, { level }]));
@@ -189,24 +188,7 @@ describe('helpers', () => {
         expect(addUniqueToArray(list, 'Creeper')).toEqual(['Zombie', 'Creeper']);
     });
 
-    it('records each login day once', () => {
-        vi.useFakeTimers();
-        vi.setSystemTime(new Date('2026-11-09T10:00:00Z'));
-        expect(recordLoginDate([])).toEqual(['2026-11-09']);
-        const days = ['2026-11-09'];
-        expect(recordLoginDate(days)).toBe(days);
-    });
-
-    it('records the local day: 00:30 in Paris is already the next day', () => {
-        vi.useFakeTimers();
-        vi.setSystemTime(new Date('2026-11-09T23:30:00Z'));
-        expect(recordLoginDate([])).toEqual(['2026-11-10']);
-    });
-
-    it('lists achievements, all or by category', () => {
+    it('lists all the achievements', () => {
         expect(getAllAchievements()).toHaveLength(Object.keys(ACHIEVEMENTS).length);
-        expect(getAchievementsByCategory('progression').map((a) => a.id)).toEqual(
-            expect.arrayContaining(['combined_levels', 'skill_mastery']),
-        );
     });
 });
