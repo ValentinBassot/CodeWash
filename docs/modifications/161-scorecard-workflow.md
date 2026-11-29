@@ -6,7 +6,7 @@
 
 ## What
 
-- `.github/workflows/scorecard.yml` runs the OpenSSF Scorecard action (pinned to the commit of v2.4.4) on pushes to `develop` and `main`, by hand, and every Monday.
+- `.github/workflows/scorecard.yml` runs the OpenSSF Scorecard action (pinned to the commit of v2.4.4) on pushes to the default branch (`develop`), every Monday, and by hand on that branch. The pinned action refuses any other ref, so `main` is not a trigger.
 - It writes the score and the score of each check to the job summary and uploads `scorecard.json` as an artifact. It never fails on a low score.
 - No write permission, no `id-token`, nothing published to the Scorecard API or to the Security tab.
 - `docs/QUALITY_GATES.md` explains what it measures and how to read it.

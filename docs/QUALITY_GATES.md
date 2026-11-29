@@ -26,9 +26,9 @@ The jobs of `security.yml` also run every Monday at 05:17 UTC on the default bra
 
 ## Secrets and dependencies
 
-`.github/workflows/security.yml` has three jobs. None of them uses a secret or a token, and each one asks only for `contents: read`.
+`.github/workflows/security.yml` has three jobs. None of them uses a secret other than the automatic `GITHUB_TOKEN`, and each one asks only for `contents: read`.
 
-- `secrets` downloads the Gitleaks 8.30.1 binary from the project releases, checks its SHA-256 (`551f6fc8...470eb`), and scans the whole history (`fetch-depth: 0`). The Gitleaks action was not used: it needs a license key for organization repositories, the plain binary does not. To replay it, download the same release for your system, then run `gitleaks git --no-banner --redact --exit-code 1 .` at the root of the repository.
+- `secrets` downloads the Gitleaks 8.30.1 binary from the project releases, checks its SHA-256 (`551f6fc8...470eb`), and scans the whole history (`fetch-depth: 0`). The Gitleaks action was not used: the binary is pinned and checksummed, which the action does not give. To replay it, download the same release for your system, then run `gitleaks git --no-banner --redact --exit-code 1 .` at the root of the repository.
 - `audit` runs `npm audit --omit=dev --audit-level=high` on `package-lock.json`, with five retries so that a registry hiccup does not turn the job red. Only the dependencies that ship in the game are audited, not the development tools. A new advisory can turn the job red on a pull request that did not touch any dependency: fix it by bumping the package (`npm audit fix`, or a manual bump), not by lowering the level.
 - `dependency-review` runs the GitHub action `actions/dependency-review-action` on pull requests. It compares the dependencies of the base and of the head and fails only on a new high or critical vulnerability in a runtime dependency (license checks are off). It needs the dependency graph of the repository, which is on by default on a public repository.
 
@@ -46,7 +46,7 @@ Every third-party action of these workflows is pinned to a full commit SHA of a 
 
 ## Supply-chain score (Scorecard)
 
-`.github/workflows/scorecard.yml` runs the OpenSSF Scorecard on every push to `develop` and `main`, by hand, and every Monday at 05:41 UTC. It is a measure, not a gate: it never fails on a low score, so do not require it in branch protection. The score and the score of each check (pinned dependencies, token permissions, branch protection, dangerous workflow, vulnerabilities, license, security policy and others) are written to the job summary, and `scorecard.json` is uploaded as the artifact `scorecard-report`.
+`.github/workflows/scorecard.yml` runs the OpenSSF Scorecard on every push to the default branch (`develop`), every Monday at 05:41 UTC, and by hand on the default branch only: the pinned action refuses any other ref, even with `publish_results: false`. It is a measure, not a gate: it never fails on a low score, so do not require it in branch protection. The score and the score of each check (pinned dependencies, token permissions, branch protection, dangerous workflow, vulnerabilities, license, security policy and others) are written to the job summary, and `scorecard.json` is uploaded as the artifact `scorecard-report`.
 
 The results are not published to the Scorecard API (`publish_results: false`), and nothing is sent to the Security tab, so the job needs no write permission and no `id-token`. Without a personal access token, the checks that read the repository settings (branch protection, for example) are reported as inconclusive: that is expected. To read the same report on your machine, install the Scorecard CLI and run `scorecard --repo=github.com/ValentinBassot/CodeWash` with a `GITHUB_AUTH_TOKEN` of your own.
 
@@ -83,7 +83,7 @@ When SAST fails, fix the code. Do not hide a finding: the project forbids commen
 | `audit` | `security.yml` | Yes | pull requests, pushes, weekly |
 | `dependency-review` | `security.yml` | Yes, once it has run green one time | pull requests only |
 | `windows-build` | `ci.yml` | No (it runs after `quality` and `sast`) | pull requests, pushes |
-| `scorecard` | `scorecard.yml` | No (a measure) | pushes, weekly |
+| `scorecard` | `scorecard.yml` | No (a measure) | push to the default branch, weekly |
 
 ## Replay the gates on your machine
 
