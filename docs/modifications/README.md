@@ -131,6 +131,9 @@ Every change to the project has its own short note in this folder, written in th
 | 161 | 2026-11-29 | [A weekly OpenSSF Scorecard of the repository](161-scorecard-workflow.md) |
 | 162 | 2026-11-29 | [Pull request and issue templates](162-repository-templates.md) |
 | 163 | 2026-11-29 | [What was kept from ShieldCI, and the branch protection recipe](163-shieldci-review-and-branch-protection.md) |
+| 170 | 2026-11-29 | [Two files that nothing imports are removed](170-remove-dead-components.md) |
+| 171 | 2026-11-29 | [The UI and mob sounds play, and a test checks that their files exist](171-fix-the-sound-paths.md) |
+| 172 | 2026-11-29 | [The unused function getItemsForLength is removed](172-remove-unused-get-items-for-length.md) |
 | 180 | 2026-11-29 | [The game can be served from a container](180-game-in-a-container.md) |
 | 181 | 2026-11-29 | [Prometheus, Pushgateway and Grafana for a local demo](181-prometheus-pushgateway-grafana.md) |
 | 182 | 2026-11-29 | [Documentation of the Docker stack](182-docker-documentation.md) |
