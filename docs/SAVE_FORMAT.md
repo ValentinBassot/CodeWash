@@ -23,6 +23,7 @@ The contract is pinned by `src/persistence/profileStorage.contract.test.js` (fix
 | `phantomEvent_lastSpawn_v1` | Time of the last Phantom, milliseconds since 1970, as a decimal string | `writePhantomLastSpawn`, called by `PhantomEvent.jsx` | v1 | at each Phantom spawn |
 | `bugTickets_v1` | JSON list of ticket records, at most 20, the most recent kept (see below) | `addTicket`, `updateTicket`, called by `BugReportDrawer.jsx` | v1 | when a bug report is made or its state changes |
 | `bugReportGithubToken_v1` | GitHub token typed by the player, raw text, not JSON | `writeGithubToken`, `clearGithubToken` | v1 | when the player stores or removes it |
+| `heroLanguage_v1` | Language of the game, plain string `en` or `fr` (default `en`, an unknown value is read as the default) | `writeLanguage`, called by `src/hooks/useLanguage.js` | v1 | when the player changes the language |
 
 The token is the only secret. It is never copied into a ticket, a save, a log or the monitoring data; the contract tests check it is in no other key.
 

@@ -153,3 +153,4 @@ Every change to the project has its own short note in this folder, written in th
 | 186 | 2026-11-29 | [The Docker document tells when Node is needed and how to use PowerShell](186-docker-doc-prerequisites-and-shells.md) |
 | 190 | 2026-11-29 | [The translation and Trivia branch is merged with the current develop](190-merge-translation-and-trivia.md) |
 | 191 | 2026-11-29 | [A second battle cannot start while the Trivia questions are loading](191-one-battle-starts-at-a-time.md) |
+| 192 | 2026-11-29 | [The save format contract follows the language key and the Trivia skill](192-save-format-contract-follows-language-and-trivia.md) |
