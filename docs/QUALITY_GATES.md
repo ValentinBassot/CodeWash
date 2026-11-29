@@ -73,22 +73,69 @@ Result on the day it was added (2026-11-26, Semgrep 1.187.0, run locally on the 
 
 When SAST fails, fix the code. Do not hide a finding: the project forbids comments in the code, so a `nosemgrep` comment is not an option.
 
+## What blocks a merge
+
+| Check name | Workflow | Blocks the merge | Runs on |
+|---|---|---|---|
+| `quality` | `ci.yml` | Yes | pull requests, pushes |
+| `sast` | `ci.yml` | Yes | pull requests, pushes |
+| `secrets` | `security.yml` | Yes | pull requests, pushes, weekly |
+| `audit` | `security.yml` | Yes | pull requests, pushes, weekly |
+| `dependency-review` | `security.yml` | Yes, once it has run green one time | pull requests only |
+| `windows-build` | `ci.yml` | No (it runs after `quality` and `sast`) | pull requests, pushes |
+| `scorecard` | `scorecard.yml` | No (a measure) | pushes, weekly |
+
+## Replay the gates on your machine
+
+```bash
+npm run doctor
+npm run lint
+npm run format:check
+npm run test:coverage
+git fetch origin
+npm run coverage:diff -- origin/develop
+npm run build
+npm audit --omit=dev --audit-level=high
+```
+
+Semgrep and Gitleaks are the two commands given in the sections "SAST" and "Secrets and dependencies".
+
 ## Make the gates block a merge (branch protection)
 
-A red check only blocks a merge when branch protection requires it. On the mirror:
+A red check only blocks a merge when branch protection requires it. This is a step for the owner of the mirror: nothing in the repository applies it, and no workflow changes a setting. The mirror is public, so branch protection and rulesets are free on it.
+
+Through the website:
 
 1. Open https://github.com/ValentinBassot/CodeWash/settings/branches.
-2. Add a branch protection rule (or a ruleset) for `main`, then the same for `develop`.
-3. Turn on "Require a pull request before merging".
+2. Add a branch protection rule for `develop`, then the same for `main`.
+3. Turn on "Require a pull request before merging". Leave the number of approvals at 0 when you are the only member: you cannot approve your own pull request.
 4. Turn on "Require status checks to pass before merging" and "Require branches to be up to date before merging".
-5. In the list of checks, add `quality` and `sast`. A check appears in the list only after it has run once in the last week, so open one pull request first.
-6. Save.
+5. In the list of checks, add `quality`, `sast`, `secrets` and `audit`. Add `dependency-review` after it has run once on a pull request. A check appears in the list only after it has run in the last week, so open one pull request first.
+6. Leave "Allow force pushes" and "Allow deletions" off, so a force push on these branches is refused.
+7. Save.
 
-GitHub may refuse this. Branch protection and rulesets are free for public repositories only. On a private repository, they need a paid plan (GitHub Pro, Team or Enterprise), so on a free plan the settings page shows an upgrade message instead of the rule form. This was not tried on the mirror from here: check the page above. If it is refused, there are three ways out:
+The same rule from a terminal, for `develop` (repeat with `main`). Write the body to a file first, then:
 
-- make the mirror public (the sources are not secret; check that nothing private is in the history first),
-- take a paid plan for the repository,
-- keep the rule by discipline: never merge a pull request whose checks are red. The checks still run and still show red or green, they just do not lock the merge button.
+```json
+{
+  "required_status_checks": { "strict": true, "contexts": ["quality", "sast", "secrets", "audit"] },
+  "enforce_admins": false,
+  "required_pull_request_reviews": { "required_approving_review_count": 0 },
+  "restrictions": null,
+  "allow_force_pushes": false,
+  "allow_deletions": false
+}
+```
+
+```bash
+gh api --method PUT repos/ValentinBassot/CodeWash/branches/develop/protection --input protection.json
+```
+
+`enforce_admins` is false so that the owner can still fix a broken pipeline by hand. Set it to true to apply the rules to the owner too.
+
+Branch protection and rulesets are free for public repositories only. If the mirror is ever made private again on a free plan, the settings page shows an upgrade message instead of the rule form. The ways out are then a paid plan, or keeping the rule by discipline: never merge a pull request whose checks are red. The checks still run and show red or green, they just do not lock the merge button.
+
+Not verified from here: the rule was never applied to the mirror.
 
 ## When a gate fails
 
