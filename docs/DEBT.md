@@ -232,7 +232,7 @@ Impact (rows) × likelihood (columns). Top-right is treated first.
 
 ## 7. Residual debt — handover snapshot (2026-11-18, D33, D35 and D36 updated 2026-11-27)
 
-39 of the 66 items above are Done. The 27 below are not: this is the residual debt, handed over
+40 of the 67 items above are Done. The 26 below are not: this is the residual debt, handed over
 as-is per the rule in §6. Re-generate this section (`grep -c` on the status column, or re-read §3)
 whenever items move; do not hand-edit the counts.
 
@@ -254,7 +254,6 @@ whenever items move; do not hand-edit the counts.
 |---|---|---|---|---|
 | D30 | UI/mob sounds in nested folders, silently 404ing | 20 | S | Test pins the bug (011); cheapest high-risk item left — should be next |
 | D32 | 10 missing sound files (memory/patterns/wrong-answer) | 15 | S | Same family as D30 |
-| D37 | Bug report button opens a placeholder | 15 | M | A Bug Reporting pull request exists (notes 100 to 106), outside this branch; still Pinned here until it is merged |
 | D42 | Reading word list has a data error (`CROCODILE`, `I LOVE MOM`) | 10 | S | One-line data fix, no code change — easy win if time remains |
 | D41 | Parental check: one fixed answer unlocks everything | 9 | S | Security-adjacent but low real-world impact (kids app, not a payment gate) |
 | D45 | Leftover "Skip / Manual Success" debug button | 12 | S | Should not ship to players; same priority as D30 for a quick pass |
@@ -281,6 +280,6 @@ whenever items move; do not hand-edit the counts.
 ### Reading this table
 
 - **Highest-risk, cheapest to close** (do these first if time remains): D30, D45, D42 — all S effort, risk ≥ 12.
-- **Tied to a feature mission, not a standalone bug**: D33, D34, D35, D36 (Themes and Translation, in progress here), D37 (Bug Reporting), D38, D39 (Performance) — closing these means finishing or merging that feature mission, not a quick fix. The Bug Reporting, Performance and monitoring missions have their own pull requests, which are not part of this branch.
+- **Tied to a feature mission, not a standalone bug**: D33, D34, D35, D36 (Themes and Translation, in progress here), D38, D39 (Performance) — closing these means finishing or merging that feature mission, not a quick fix. The Bug Reporting, Performance and monitoring missions are merged in develop (D37 is Done).
 - **Pure cleanup, no player-visible effect**: D11, D12, D13, D29, D43, D65, D66 — safe to leave for the next team, no risk to the game as shipped.
 - **Structural, ongoing by nature**: D01, D26, D27, D28 — "In progress" is the correct final state for these, not a sign of neglect; each has 4-11 PRs behind it already.
