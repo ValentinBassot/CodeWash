@@ -1,3 +1,5 @@
+export const DEFAULT_BUG_REPORT_REPO = 'EpitechBachelorPromo2028/B-ING-300-LYN-3-1-codewash-19';
+
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const REPOSITORY = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
@@ -20,6 +22,12 @@ const repository = (name, value) => {
     return v;
 };
 
+const secret = (name, value) => {
+    const v = optional(value);
+    if (v !== null && /\s/.test(v)) throw new Error(`${name} must not contain a space or a line break`);
+    return v;
+};
+
 const httpUrl = (name, value) => {
     const v = optional(value);
     if (v === null) return null;
@@ -37,7 +45,8 @@ const httpUrl = (name, value) => {
 
 export const parseConfig = (env) => ({
     bugReportEmail: email('VITE_BUG_REPORT_EMAIL', env.VITE_BUG_REPORT_EMAIL),
-    bugReportRepo: repository('VITE_BUG_REPORT_REPO', env.VITE_BUG_REPORT_REPO),
+    bugReportRepo: repository('VITE_BUG_REPORT_REPO', env.VITE_BUG_REPORT_REPO) ?? DEFAULT_BUG_REPORT_REPO,
+    bugReportGithubToken: secret('VITE_BUG_REPORT_GITHUB_TOKEN', env.VITE_BUG_REPORT_GITHUB_TOKEN),
     triviaApiUrl: httpUrl('VITE_TRIVIA_API_URL', env.VITE_TRIVIA_API_URL),
 });
 

@@ -285,6 +285,33 @@ describe('creating the issue with a token', () => {
         expect(JSON.stringify(storage.data.bugTickets_v1)).not.toContain(FAKE_TOKEN);
     });
 
+    it('creates the issue with the token of the build when none is saved on the device', async () => {
+        fetch.mockResolvedValue(answer(201, { number: 21 }));
+        const { storage } = show({ settings: { ...SETTINGS, bugReportGithubToken: FAKE_TOKEN } });
+        fill();
+        press(T.actions.createIssue);
+        expect(await screen.findByText(T.feedback.created(21))).toBeTruthy();
+        expect(opened).toEqual([]);
+        expect(fetch.mock.calls[0][1].headers.Authorization).toBe(`Bearer ${FAKE_TOKEN}`);
+        expect(screen.getByText(T.token.builtIn)).toBeTruthy();
+        expect(document.body.innerHTML).not.toContain(FAKE_TOKEN);
+        expect(JSON.stringify(storage.data)).not.toContain(FAKE_TOKEN);
+        expect(JSON.stringify(downloads)).not.toContain(FAKE_TOKEN);
+    });
+
+    it('prefers the token saved on the device over the token of the build', async () => {
+        fetch.mockResolvedValue(answer(201, { number: 22 }));
+        show({
+            storage: memoryStorage({ bugReportGithubToken_v1: 'token-of-the-device' }),
+            settings: { ...SETTINGS, bugReportGithubToken: FAKE_TOKEN },
+        });
+        fill();
+        press(T.actions.createIssue);
+        expect(await screen.findByText(T.feedback.created(22))).toBeTruthy();
+        expect(fetch.mock.calls[0][1].headers.Authorization).toBe('Bearer token-of-the-device');
+        expect(screen.getByText(T.token.saved)).toBeTruthy();
+    });
+
     it('shows that it is working and ignores a second submit meanwhile', async () => {
         let finish;
         fetch.mockReturnValue(new Promise((resolve) => (finish = resolve)));

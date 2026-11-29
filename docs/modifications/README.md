@@ -146,3 +146,4 @@ Every change to the project has its own short note in this folder, written in th
 | 184 | 2026-11-29 | [The healthchecks use the short options of wget](184-busybox-healthchecks.md) |
 | 185 | 2026-11-29 | [The crash panel shows crashes per session](185-crashes-per-session-panel.md) |
 | 186 | 2026-11-29 | [The Docker document tells when Node is needed and how to use PowerShell](186-docker-doc-prerequisites-and-shells.md) |
+| 195 | 2026-11-29 | [The bug report sends its issues to the project repository by default](195-bug-report-default-repository.md) |
