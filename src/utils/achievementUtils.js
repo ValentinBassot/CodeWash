@@ -1,5 +1,4 @@
 import { ACHIEVEMENTS } from '../constants/achievements';
-import { todayKey } from '../domain/clock';
 
 /**
  * Achievement Utilities
@@ -180,19 +179,6 @@ export const addUniqueToArray = (arr, value) => {
         return [...arr, value];
     }
     return arr;
-};
-
-/**
- * Record a login date (only once per day)
- * @param {array} loginDates - Array of date strings
- * @returns {array} - Updated login dates
- */
-export const recordLoginDate = (loginDates) => {
-    const today = todayKey();
-    if (!loginDates.includes(today)) {
-        return [...loginDates, today];
-    }
-    return loginDates;
 };
 
 /**
