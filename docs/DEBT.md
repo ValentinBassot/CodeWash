@@ -135,7 +135,7 @@ The same figures measured again on 2026-11-29, with what improved and what did n
 | D10 | Vitest 3.2.4 adds 2 critical dev-only vulnerabilities (introduced by us) | `package.json` (vitest, tinypool) | outdated deps | 2 | 2 | 4 | S | P2 | Done (005) |
 | D11 | Electron entry point outside lint and tests | `electron/main.cjs`, `eslint.config.js:8` | blind spot | 2 | 2 | 4 | S | P3 | Identified |
 | D12 | Dead components never imported | `MenuDrawer_old.jsx` (231 lines), `constants/assets.js` | dead code | 2 | 5 | 10 | S | P3 | Done (170) |
-| D13 | Dead functions and unreachable branches | `gameUtils.js:321`, `gameData.jsx:240,397,408`, `achievements.js:313,316`, `achievementUtils.js:189`, `mobDisplayUtils.js:36` | dead code | 2 | 5 | 10 | S | P3 | In progress (172) |
+| D13 | Dead functions and unreachable branches | `gameUtils.js:321`, `gameData.jsx:240,397,408`, `achievements.js:313,316`, `achievementUtils.js:189`, `mobDisplayUtils.js:36` | dead code | 2 | 5 | 10 | S | P3 | Done (172, 200) |
 | D43 | Lint rule `react-hooks/set-state-in-effect` silenced instead of fixed | `SafeImage.jsx:6`, `ProfileCard.jsx:14` (`eslint-disable-next-line`) | silenced check | 2 | 3 | 6 | S | P3 | Identified |
 | D45 | "Skip / Manual Success" button shown to the player during reading battles: wins the fight without reading | `SkillCard.jsx` (generic challenge branch, `onMathSubmit(challenge?.answer)`) | leftover debug feature | 3 | 4 | 12 | S | P2 | Pinned (017) |
 
@@ -235,7 +235,7 @@ Impact (rows) × likelihood (columns). Top-right is treated first.
 
 ## 7. Residual debt — handover snapshot (2026-11-18, D33, D35 and D36 updated 2026-11-27)
 
-40 of the 67 items above are Done. The 26 below are not: this is the residual debt, handed over
+41 of the 67 items above are Done. The 25 below are not: this is the residual debt, handed over
 as-is per the rule in §6. Re-generate this section (`grep -c` on the status column, or re-read §3)
 whenever items move; do not hand-edit the counts.
 
@@ -272,7 +272,6 @@ whenever items move; do not hand-edit the counts.
 | D09 | 31 npm vulnerabilities (dev-only) | 9 | M | No production impact; low urgency |
 | D47 | Slow App-mounting tests (4-8s, up to 20s under parallel coverage) | 9 | M | Coverage gate still passes; a developer-experience cost, not a risk to players |
 | D40 | Achievements duplicate the mob/boss lists by hand | 9 | S | Internal duplication, no visible bug |
-| D13 | Dead functions and unreachable branches | 10 | S | Cleanup, no behavior change |
 | D12 | Two dead files never imported (`MenuDrawer_old.jsx`, `constants/assets.js`) | 10 | S | Same as D13, cheapest cleanup left |
 | D66 | ~315 comment lines against the team's "no comments" rule | 5 | M | Style debt, not a functional risk |
 | D65 | 3 `eslint-disable-next-line` not yet converted into a real fix | 6 | S | Known lint-rule workaround, tracked since D43 |
@@ -284,5 +283,5 @@ whenever items move; do not hand-edit the counts.
 
 - **Highest-risk, cheapest to close** (do these first if time remains): D30, D45, D42 — all S effort, risk ≥ 12.
 - **Tied to a feature mission, not a standalone bug**: D33, D34, D35, D36 (Themes and Translation, in progress here), D38, D39 (Performance) — closing these means finishing or merging that feature mission, not a quick fix. The Bug Reporting, Performance and monitoring missions are merged in develop (D37 is Done).
-- **Pure cleanup, no player-visible effect**: D11, D12, D13, D29, D43, D65, D66 — safe to leave for the next team, no risk to the game as shipped.
+- **Pure cleanup, no player-visible effect**: D11, D12, D29, D43, D65, D66 — safe to leave for the next team, no risk to the game as shipped.
 - **Structural, ongoing by nature**: D01, D26, D27, D28 — "In progress" is the correct final state for these, not a sign of neglect; each has 4-11 PRs behind it already.

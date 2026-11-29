@@ -7,6 +7,7 @@ export const MONITORING_TEXTS = {
     },
     health: {
         title: 'App health',
+        open: 'Open app health',
         close: 'Close',
         empty: 'Nothing was recorded yet in this session.',
         statusGood: 'Everything looks fine.',

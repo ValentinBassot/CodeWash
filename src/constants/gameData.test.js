@@ -15,9 +15,8 @@ import {
     THEMES_LIST,
     WRITING_DIFFICULTY_POOLS,
     WRITING_WORD_INDEX,
-    formatDisplayName,
 } from './gameData';
-import { AURA_ADJECTIVES, generateMobWithAura, getRandomAura } from '../utils/mobDisplayUtils';
+import { AURA_ADJECTIVES, getRandomAura } from '../utils/mobDisplayUtils';
 
 const assetPaths = (value, found = []) => {
     if (typeof value === 'string' && value.startsWith('assets/')) found.push(value);
@@ -99,15 +98,6 @@ describe('reading words', () => {
     });
 });
 
-describe('display names', () => {
-    it('splits known compound names and capitalizes the others', () => {
-        expect(formatDisplayName('magmacube')).toBe('Magma Cube');
-        expect(formatDisplayName('Shulker_Box')).toBe('Shulker Box');
-        expect(formatDisplayName('ZOMBIE')).toBe('Zombie');
-        expect(formatDisplayName('')).toBe('');
-    });
-});
-
 describe('mob auras', () => {
     it('draws an aura from the eight available ones', () => {
         vi.spyOn(Math, 'random').mockReturnValue(0);
@@ -115,15 +105,5 @@ describe('mob auras', () => {
         vi.spyOn(Math, 'random').mockReturnValue(0.99);
         expect(getRandomAura()).toBe('nature');
         expect(Object.keys(AURA_ADJECTIVES)).toHaveLength(8);
-    });
-
-    it('names the mob after its aura', () => {
-        vi.spyOn(Math, 'random').mockReturnValue(0);
-        expect(generateMobWithAura('Zombie', 'zombie.png')).toEqual({
-            mobName: 'Zombie',
-            mobSrc: 'zombie.png',
-            aura: 'rainbow',
-            displayName: 'Prismatic Zombie',
-        });
     });
 });

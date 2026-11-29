@@ -375,6 +375,7 @@ const App = () => {
                 />
             )}
             <CosmeticsDrawer
+                texts={texts.cosmetics}
                 isOpen={isCosmeticsOpen}
                 activeTheme={activeTheme}
                 setActiveTheme={handleThemeChange}
@@ -398,6 +399,7 @@ const App = () => {
                 />
             )}
             <SettingsDrawer
+                texts={texts.settings}
                 isOpen={isSettingsOpen}
                 onReset={() => setIsResetOpen(true)}
                 bgmVol={bgmVol}
@@ -460,7 +462,13 @@ const App = () => {
                     }}
                 />
             )}
-            <MenuDrawer isOpen={isMenuOpen} skills={skills} stats={stats} achievementTexts={texts.achievements} />
+            <MenuDrawer
+                isOpen={isMenuOpen}
+                skills={skills}
+                stats={stats}
+                achievementTexts={texts.achievements}
+                texts={texts.menu}
+            />
 
             {isBugReportOpen && (
                 <div
@@ -471,7 +479,12 @@ const App = () => {
                     }}
                 />
             )}
-            <BugReportDrawer isOpen={isBugReportOpen} onClose={closeBugReport} onOpen={openBugReport} />
+            <BugReportDrawer
+                isOpen={isBugReportOpen}
+                onClose={closeBugReport}
+                onOpen={openBugReport}
+                texts={texts.bugReport}
+            />
 
             {isHealthOpen && (
                 <div
@@ -485,6 +498,7 @@ const App = () => {
             <HealthDrawer
                 isOpen={isHealthOpen}
                 onClose={closeHealth}
+                texts={texts.health}
                 onReportProblem={() => {
                     setIsHealthOpen(false);
                     setIsBugReportOpen(true);
@@ -492,7 +506,7 @@ const App = () => {
             />
 
             <button
-                aria-label="Open app health"
+                aria-label={texts.health.open}
                 onClick={() => {
                     setIsMenuOpen(false);
                     setIsCosmeticsOpen(false);

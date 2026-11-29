@@ -33,8 +33,18 @@ cp .env.example .env
 | `VITE_BUG_REPORT_REPO` | Repository that receives the bug report issues | `owner/name` | `EpitechBachelorPromo2028/B-ING-300-LYN-3-1-codewash-19` |
 | `VITE_BUG_REPORT_GITHUB_TOKEN` | Token that lets the game create the issues itself (local builds only, see `docs/BUG_REPORTING.md`) | GitHub token, no space | none |
 | `VITE_TRIVIA_API_URL` | Question source of the Trivia skill | `http(s)://` URL | `https://opentdb.com/api.php` |
+| `CODEWASH_PORT` | Port of `npm run start:browser` | port number 1 to 65535 | `4173` |
+| `BIND_ADDRESS` | Address on which Docker publishes the ports | IP address | `127.0.0.1` |
+| `GAME_PORT` | Port of the game in Docker | port number | `4173` |
+| `PUSHGATEWAY_PORT` | Port of the Pushgateway in Docker | port number | `9091` |
+| `PROMETHEUS_PORT` | Port of Prometheus in Docker | port number | `9090` |
+| `GRAFANA_PORT` | Port of Grafana in Docker | port number | `3000` |
+| `GRAFANA_ADMIN_USER` | Grafana account | text | `admin` |
+| `GRAFANA_ADMIN_PASSWORD` | Grafana password (local demo, change it) | text | `admin` |
+| `PROMETHEUS_VERSION`, `PUSHGATEWAY_VERSION`, `GRAFANA_VERSION` | Docker image tags | tag | `v3.0.1`, `v1.10.0`, `11.4.0` |
+| `PROMETHEUS_RETENTION_TIME`, `PROMETHEUS_RETENTION_SIZE` | How long and how much Prometheus keeps | `7d`, `500MB` | `7d`, `500MB` |
 
-Every variable is optional. Values are read once at startup by `src/config.js`, which rejects a malformed value with an error naming the variable. Vite copies them into the bundle at build time: rebuild (`npm run build`, `npm start`) after changing `.env`. Only variables starting with `VITE_` reach the game, and they are visible in the built files, so never put a secret there. Trivia itself works with no `.env` at all — `VITE_TRIVIA_API_URL` only needs setting to point it at a different question source (see `src/io/triviaApi.js`).
+Every variable is optional. The `VITE_` values are read once at startup by `src/config.js`, which rejects a malformed value with an error naming the variable. Vite copies them into the bundle at build time: rebuild (`npm run build`, `npm start`) after changing `.env`. Only variables starting with `VITE_` reach the game, and they are visible in the built files, so never put a secret there. Trivia itself works with no `.env` at all — `VITE_TRIVIA_API_URL` only needs setting to point it at a different question source (see `src/io/triviaApi.js`).
 
 ## Commands
 
