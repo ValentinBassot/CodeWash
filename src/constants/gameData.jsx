@@ -475,27 +475,6 @@ export const SPELLING_ITEMS = [
     { word: 'NETHERITE', length: 9 },
 ];
 
-// Helper function to format multi-word display names
-// Converts "coppergolem" -> "Copper Golem", "witherskeleton" -> "Wither Skeleton"
-export const formatDisplayName = (word) => {
-    const multiWordMap = {
-        coppergolem: 'Copper Golem',
-        irongolem: 'Iron Golem',
-        snowgolem: 'Snow Golem',
-        glowsquid: 'Glow Squid',
-        polarbear: 'Polar Bear',
-        magmacube: 'Magma Cube',
-        elderguardian: 'Elder Guardian',
-        enderdragon: 'Ender Dragon',
-        witherskeleton: 'Wither Skeleton',
-        ender_chest: 'Ender Chest',
-        shulker_box: 'Shulker Box',
-        trapped_chest: 'Trapped Chest',
-    };
-
-    return multiWordMap[word.toLowerCase()] || word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-};
-
 // Comprehensive writing word index from all mobs (excluding axolotls), blocks, and items
 export const WRITING_WORD_INDEX = [
     // Mobs from friendly
@@ -609,17 +588,6 @@ export const WRITING_DIFFICULTY_POOLS = {
     5: WRITING_WORD_INDEX.filter((w) => w.length >= 9 && w.length <= 15), // Expert: 9-15 chars
 };
 
-// Writing items organized by length for quick lookup
-export const WRITING_ITEMS_BY_LENGTH = {
-    3: SPELLING_ITEMS.filter((i) => i.length === 3),
-    4: SPELLING_ITEMS.filter((i) => i.length === 4),
-    5: SPELLING_ITEMS.filter((i) => i.length === 5),
-    6: SPELLING_ITEMS.filter((i) => i.length === 6),
-    7: SPELLING_ITEMS.filter((i) => i.length === 7),
-    8: SPELLING_ITEMS.filter((i) => i.length === 8),
-    9: SPELLING_ITEMS.filter((i) => i.length >= 9),
-};
-
 export const HOMOPHONES = {
     SEE: ['SEA', 'C'],
     TO: ['TWO', 'TOO', '2'],
@@ -633,8 +601,6 @@ export const HOMOPHONES = {
     BEE: ['BE'],
     ONE: ['WON', '1'],
 };
-export const MOB_KEYS = Object.keys(HOSTILE_MOBS);
-
 export const SKILL_DATA = [
     {
         id: 'reading',
