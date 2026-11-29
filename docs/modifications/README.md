@@ -127,3 +127,10 @@ Every change to the project has its own short note in this folder, written in th
 | 130 | 2026-11-26 | [ShieldCI can generate the pipelines on the mirror](130-shieldci-workflow.md) |
 | 131 | 2026-11-26 | [The monitoring is wired into the game](131-monitoring-wired-in-the-game.md) |
 | 132 | 2026-11-26 | [The chests and the farm follow the theme](132-no-minecraft-in-themes.md) |
+| 180 | 2026-11-29 | [The game can be served from a container](180-game-in-a-container.md) |
+| 181 | 2026-11-29 | [Prometheus, Pushgateway and Grafana for a local demo](181-prometheus-pushgateway-grafana.md) |
+| 182 | 2026-11-29 | [Documentation of the Docker stack](182-docker-documentation.md) |
+| 183 | 2026-11-29 | [The nginx rules are valid and send one cache header](183-nginx-regex-and-cache.md) |
+| 184 | 2026-11-29 | [The healthchecks use the short options of wget](184-busybox-healthchecks.md) |
+| 185 | 2026-11-29 | [The crash panel shows crashes per session](185-crashes-per-session-panel.md) |
+| 186 | 2026-11-29 | [The Docker document tells when Node is needed and how to use PowerShell](186-docker-doc-prerequisites-and-shells.md) |
