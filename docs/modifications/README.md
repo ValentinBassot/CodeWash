@@ -129,6 +129,7 @@ Every change to the project has its own short note in this folder, written in th
 | 132 | 2026-11-26 | [The chests and the farm follow the theme](132-no-minecraft-in-themes.md) |
 | 160 | 2026-11-29 | [A security workflow: secrets, dependency audit, dependency review](160-security-workflow.md) |
 | 161 | 2026-11-29 | [A weekly OpenSSF Scorecard of the repository](161-scorecard-workflow.md) |
+| 162 | 2026-11-29 | [Pull request and issue templates](162-repository-templates.md) |
 | 180 | 2026-11-29 | [The game can be served from a container](180-game-in-a-container.md) |
 | 181 | 2026-11-29 | [Prometheus, Pushgateway and Grafana for a local demo](181-prometheus-pushgateway-grafana.md) |
 | 182 | 2026-11-29 | [Documentation of the Docker stack](182-docker-documentation.md) |
