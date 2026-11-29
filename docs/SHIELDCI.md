@@ -4,7 +4,7 @@
 
 The workflow is `.github/workflows/shieldci.yml`. It runs only by hand (`workflow_dispatch`), pinned to the commit of ShieldCI `v1.14.0` (`ab5388255e0c2f860312ccc1b0ea8d9a025aafe9`) because the action receives a token that can write to the repository: update the pin on purpose, after reading the release, never to a moving tag.
 
-Settings chosen for CodeWash: `language: node`, no Docker and no Kubernetes (the game ships as a web build and an Electron app, not as an image), Trivy off because there is no image to scan, Gitleaks on, SAST on with `sast-tool: semgrep` because CodeQL needs GitHub Advanced Security on a private repository.
+Settings chosen for CodeWash: `language: node`, no Docker input and no Kubernetes, and Trivy off because at the date of the dry-run no image existed yet (the Dockerfile arrived afterwards, see `docs/DOCKER.md`; an image scan can be added), Gitleaks on, SAST on with `sast-tool: semgrep` because CodeQL needs GitHub Advanced Security on a private repository.
 
 ## Create the token
 
@@ -22,7 +22,7 @@ When the work is done, delete the token (Settings, Developer settings) and the s
 
 ## Run it
 
-1. The workflow file must be on the default branch of the mirror for GitHub to list it. The mirror default branch is `main`, which only holds the first commit: make `develop` the default branch with `gh repo edit ValentinBassot/CodeWash --default-branch develop`.
+1. The workflow file must be on the default branch of the mirror for GitHub to list it. The default branch of the mirror is `develop`, which is already done.
 2. Push the branch holding this file to the mirror and merge it into `develop` there.
 3. Open the Actions tab, choose ShieldCI, Run workflow, keep `dry-run` ticked. The generated files appear in the job summary and nothing is written to the repository.
 4. Read them against the hand-written `.github/workflows/ci.yml`: keep ShieldCI Gitleaks and Scorecard if they add something, drop what duplicates the existing jobs.
@@ -30,7 +30,7 @@ When the work is done, delete the token (Settings, Developer settings) and the s
 
 ## What the dry-run produced
 
-The dry-run is run 45805872788 of the mirror (2026-11-26, branch `feature/ci-quality-gates`, ShieldCI `v1.14.0`). Its log says `detected: language=node docker=false k8s=false buildTool=npm` and `generated 6 workflows file(s)`. The files themselves are printed in the job summary, which the GitHub API does not return, so this note rebuilt the list from the templates of the action at the pinned commit (`internal/generate/templates`, read on GitHub, nothing executed). With Docker and Kubernetes off, the six files are:
+The dry-run is run 45805872788 of the mirror (2026-11-26, branch `feature/ci-quality-gates`, ShieldCI `v1.14.0`). At the date of the dry-run, its log says `detected: language=node docker=false k8s=false buildTool=npm` and `generated 6 workflows file(s)`. The files themselves are printed in the job summary, which the GitHub API does not return, so this note rebuilt the list from the templates of the action at the pinned commit (`internal/generate/templates`, read on GitHub, nothing executed). With Docker and Kubernetes off, the six files are:
 
 | Generated file | What it does |
 |---|---|
@@ -45,9 +45,9 @@ The dry-run is run 45805872788 of the mirror (2026-11-26, branch `feature/ci-qua
 
 | Generated | Decision | Why |
 |---|---|---|
-| Secret scanning (Gitleaks) | Kept, rewritten as the `secrets` job of `security.yml` | Nothing in `ci.yml` looked for secrets. The Gitleaks action needs a license key for organization repositories, so the 8.30.1 binary is downloaded and its SHA-256 is checked |
+| Secret scanning (Gitleaks) | Kept, rewritten as the `secrets` job of `security.yml` | Nothing in `ci.yml` looked for secrets. The 8.30.1 binary is chosen because it is pinned and its SHA-256 is checked, not because of a license (the action needs a license key for organization repositories only, and the mirror is a personal account) |
 | OpenSSF Scorecard | Kept, rewritten as `scorecard.yml` | It is the only measure of the supply chain. The SARIF upload to code scanning was dropped (it needs a feature that may be off); the report is a job summary and an artifact |
-| `ci.yml` orchestrator | Rejected | Duplicates our `ci.yml`, and has the same file name: running ShieldCI with `dry-run` off would overwrite ours |
+| `ci.yml` orchestrator | Rejected | Duplicates our `ci.yml`, and has the same file name: the pull request of ShieldCI would replace ours |
 | `lint.yml` | Rejected | Our `quality` job already runs `npm run lint`, plus the format check |
 | `test.yml` | Rejected | Our `quality` job runs the tests with the coverage thresholds and the diff gate. The matrix includes Node 18, which is below `engines` (Node 20 or more), so it would fail |
 | Semgrep job | Rejected | Our `sast` job already runs Semgrep with fixed rule packs. `--config=auto` requires sending metrics to Semgrep, and the job reads a `SEMGREP_APP_TOKEN` secret that this project does not have |
@@ -56,7 +56,7 @@ The dry-run is run 45805872788 of the mirror (2026-11-26, branch `feature/ci-qua
 | Pins of the generated files | Rejected | They mix releases (checkout v4.2.2 and v6.0.2, Scorecard v2.4.1, CodeQL v3.28.16) and have a comment on each pin. The new workflows pin each action to the commit of a release older than two weeks |
 | Not generated, added by hand | Added | `npm audit` of the runtime dependencies and the dependency review of pull requests (`security.yml`), see [QUALITY_GATES.md](QUALITY_GATES.md) |
 
-Do not run ShieldCI with `dry-run` unticked on the branches that hold the hand-written files: it writes `ci.yml` and `security.yml` and would replace them. The work of ShieldCI is done: the dry-run is the only run needed.
+Do not run ShieldCI with `dry-run` unticked: the pull request it opens (branch `shieldci/generated-workflows`) would replace `ci.yml` and `security.yml`. Nothing is overwritten on `develop` until that pull request is merged. The work of ShieldCI is done: the dry-run is the only run needed.
 
 ## Delete the token when finished
 

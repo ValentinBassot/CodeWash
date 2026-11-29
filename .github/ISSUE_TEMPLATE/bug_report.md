@@ -2,7 +2,6 @@
 name: Bug report
 about: Something does not work as expected
 title: ''
-labels: needs-triage
 assignees: ''
 ---
 

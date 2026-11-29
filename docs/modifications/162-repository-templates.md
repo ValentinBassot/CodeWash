@@ -7,7 +7,7 @@
 ## What
 
 - `.github/pull_request_template.md`: the title convention and a checklist (tests, lint, format, coverage of the diff, modification note and its README row, debt, no secret).
-- `.github/ISSUE_TEMPLATE/bug_report.md` and `feature_request.md`: short forms, labelled `needs-triage` (the first label of the triage vocabulary).
+- `.github/ISSUE_TEMPLATE/bug_report.md` and `feature_request.md`: short forms, with no label (the label `needs-triage` does not exist on the mirror).
 - `.github/ISSUE_TEMPLATE/config.yml`: links to the debt register and to `docs/BUG_REPORTING.md`.
 
 ## Why
@@ -17,7 +17,7 @@ The checks of the CI catch what a machine can see. The checklist reminds the aut
 ## Limits
 
 - Blank issues stay enabled on purpose. The bug button of the game opens `issues/new?title=...&body=...`: with blank issues disabled, GitHub would show the template chooser and drop the title and the body.
-- The templates are read by GitHub only on the default branch of the repository. The label `needs-triage` is ignored if it does not exist on the mirror.
+- The templates are read by GitHub only on the default branch of the repository.
 - Not tested on GitHub from here: the front matter and `config.yml` parse as YAML and Prettier accepts them.
 
 ## Proof
