@@ -20,7 +20,7 @@ The mid-term grade for Continuous Quality was 2/4: no quality gates, no SAST. Th
 ## Limits
 
 - The workflow was not run on GitHub from here: only the YAML syntax, the Prettier format, the pins and the action inputs were checked.
-- `dependency-review` needs the dependency graph of the mirror (on by default for a public repository). If the job says the feature is not supported, enable it in the repository settings.
+- `dependency-review` needs the dependency graph of the mirror, which was not on: the first run failed with "Dependency review is not supported on this repository". Enabling the Dependabot alerts of the mirror turned the graph on and the job passed on the rerun.
 - `npm audit` depends on the npm registry: a new advisory can turn a pull request red without any change in its diff.
 
 ## Proof
