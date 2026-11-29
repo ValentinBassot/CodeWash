@@ -1,6 +1,6 @@
 # Quality gates
 
-A change reaches `develop` or `main` only if every gate below is green. The gates run in `.github/workflows/ci.yml` on every pull request and every push to `develop` and `main`. If a step fails, its job fails, and a failed job turns the pull request red.
+A change reaches `develop` or `main` only if every gate below is green. The gates run in `.github/workflows/ci.yml` and `.github/workflows/security.yml` on every pull request and every push to `develop` and `main`. If a step fails, its job fails, and a failed job turns the pull request red.
 
 CI runs on the mirror: https://github.com/ValentinBassot/CodeWash/actions
 
@@ -16,8 +16,31 @@ CI runs on the mirror: https://github.com/ValentinBassot/CodeWash/actions
 | Coverage of the diff | `quality`, "Coverage of changed lines", pull requests only | Less than 100 % of the added lines or 80 % of the modified lines covered, in `src` and `scripts` (`scripts/diff-coverage.mjs`) | `npm run test:coverage`, then `npm run coverage:diff -- origin/develop` |
 | Build | `quality`, "Build" | `vite build` fails | `npm run build` |
 | SAST | `sast` | Semgrep finds a problem (`--error` makes any finding fail the job) | see below |
+| Secrets | `security.yml`, job `secrets` | Gitleaks finds a secret anywhere in the git history | see "Secrets and dependencies" |
+| Dependency audit | `security.yml`, job `audit` | A production dependency has a known vulnerability of severity high or critical | `npm audit --omit=dev --audit-level=high` |
+| Dependency review | `security.yml`, job `dependency-review`, pull requests only | The pull request adds or bumps a runtime dependency with a known vulnerability of severity high or critical | none (it needs the pull request on GitHub) |
+
+The jobs of `security.yml` also run every Monday at 05:17 UTC on the default branch, so a vulnerability published after a merge shows up without a new pull request.
 
 `windows-build` needs both `quality` and `sast`, and `release` needs `windows-build`: nothing is built for Windows or released while a gate is red.
+
+## Secrets and dependencies
+
+`.github/workflows/security.yml` has three jobs. None of them uses a secret or a token, and each one asks only for `contents: read`.
+
+- `secrets` downloads the Gitleaks 8.30.1 binary from the project releases, checks its SHA-256 (`551f6fc8...470eb`), and scans the whole history (`fetch-depth: 0`). The Gitleaks action was not used: it needs a license key for organization repositories, the plain binary does not. To replay it, download the same release for your system, then run `gitleaks git --no-banner --redact --exit-code 1 .` at the root of the repository.
+- `audit` runs `npm audit --omit=dev --audit-level=high` on `package-lock.json`, with five retries so that a registry hiccup does not turn the job red. Only the dependencies that ship in the game are audited, not the development tools. A new advisory can turn the job red on a pull request that did not touch any dependency: fix it by bumping the package (`npm audit fix`, or a manual bump), not by lowering the level.
+- `dependency-review` runs the GitHub action `actions/dependency-review-action` on pull requests. It compares the dependencies of the base and of the head and fails only on a new high or critical vulnerability in a runtime dependency (license checks are off). It needs the dependency graph of the repository, which is on by default on a public repository.
+
+Every third-party action of these workflows is pinned to a full commit SHA of a release at least two weeks old, and the workflow files hold no comment, like the code: the table below gives the version of each pin. To update one, take the commit of the new release (`gh api repos/OWNER/REPO/git/ref/tags/TAG`; for an annotated tag, read the tag object to get the commit) and check the release date.
+
+| Pin | Release | Date |
+|---|---|---|
+| `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1` | v7.0.1 | 2026-07-20 |
+| `actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1` | v7.1.0 | 2026-10-08 |
+| `actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294` | v5.0.0 | 2026-05-08 |
+
+`ci.yml` and `shieldci.yml` still use moving tags (`@v4`, `@v5`, `@v2`): pinning them is a follow-up (Scorecard reports it).
 
 ## Coverage thresholds
 
@@ -36,7 +59,7 @@ semgrep scan --config p/javascript --config p/react --error --metrics=off
 
 The rule packs `p/javascript` and `p/react` are downloaded from the public Semgrep registry at each run. Run the same two lines on Linux, macOS or WSL to reproduce the job. The scan covers the files tracked by git.
 
-CodeQL was not chosen: it needs GitHub Advanced Security, which is not available on a private repository of a free plan, and the mirror is private.
+CodeQL was not chosen: it needs GitHub Advanced Security on a private repository, and the project should not depend on the repository staying public. Semgrep OSS runs anywhere with no account.
 
 Result on the day it was added (2026-11-26, Semgrep 1.187.0, run locally on the code of `develop`): 0 findings, 68 rules on 140 files.
 
