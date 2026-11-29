@@ -43,6 +43,10 @@ const UI_SOUNDS = {
 const MOB_FOLDER_MAP = {
     // Hostile mobs
     Zombie: 'zombie',
+    Bogged: 'skeleton',
+    Parched: 'skeleton',
+    Breeze: 'blaze',
+    Herobrine: 'wither_skeleton',
     Creeper: 'creeper',
     Skeleton: 'skeleton',
     Spider: 'spider',
@@ -58,16 +62,13 @@ const MOB_FOLDER_MAP = {
     Evoker: 'evoker',
     Guardian: 'guardian',
     'Magma Cube': 'magmacube',
-    Witch: 'witch',
     // Boss mobs
     'Ender Dragon': 'enderdragon',
     Wither: 'wither',
-    Warden: 'warden',
     // Miniboss mobs
     'Elder Guardian': 'elderguardian',
     Ravager: 'ravager',
     'Wither Skeleton': 'wither_skeleton',
-    Creaking: 'creaking',
     // Friendly mobs
     Cat: 'cat',
     Chicken: 'chicken',
@@ -92,6 +93,61 @@ const MOB_FOLDER_MAP = {
     'Iron Golem': 'irongolem',
     'Wandering Trader': 'wandering_trader',
     Strider: 'strider',
+};
+
+const MOB_SOUND_FILES = {
+    bat: ['hurt', 'death'],
+    bee: ['hurt', 'death'],
+    blaze: ['hurt', 'death'],
+    cat: ['say'],
+    chicken: ['say'],
+    cow: ['say'],
+    creeper: ['hurt', 'death'],
+    dolphin: ['hurt', 'death', 'say'],
+    drowned: ['hurt', 'death'],
+    elderguardian: ['hurt', 'death'],
+    enderdragon: ['hurt'],
+    endermen: ['hurt', 'death'],
+    evoker: ['hurt', 'death'],
+    fox: ['hurt', 'death'],
+    ghast: ['hurt', 'death'],
+    guardian: ['hurt', 'death'],
+    hoglin: ['hurt', 'death'],
+    horse: ['hurt'],
+    husk: ['hurt', 'death'],
+    illusionist: ['hurt', 'death'],
+    irongolem: ['hurt', 'death'],
+    llama: ['hurt', 'death'],
+    magmacube: ['hurt'],
+    mooshroom: ['say'],
+    panda: ['hurt', 'death', 'say'],
+    parrot: ['hurt', 'death'],
+    phantom: ['death'],
+    pig: ['death', 'say'],
+    piglin: ['hurt', 'death'],
+    pillager: ['hurt', 'death'],
+    polarbear: ['hurt', 'death'],
+    rabbit: ['death'],
+    ravager: ['hurt', 'death'],
+    sheep: ['say'],
+    silverfish: ['hurt'],
+    skeleton: ['hurt', 'death'],
+    slime: ['hurt'],
+    spider: ['death', 'say'],
+    stray: ['hurt', 'death'],
+    strider: ['hurt', 'death'],
+    turtle: ['hurt', 'death'],
+    vex: ['hurt', 'death'],
+    villager: ['hurt', 'death', 'say'],
+    vindicator: ['hurt', 'death'],
+    wandering_trader: ['hurt', 'death'],
+    wither: ['hurt', 'death'],
+    wither_skeleton: ['hurt', 'death'],
+    wolf: ['hurt', 'death', 'say'],
+    zoglin: ['hurt', 'death'],
+    zombie: ['hurt', 'death'],
+    zombie_villager: ['hurt', 'death'],
+    zombified_piglin: ['hurt', 'death'],
 };
 
 // Class for managing BGM playback with shuffle
@@ -247,51 +303,18 @@ export const playSuccessfulHit = () => playUISound('successful_hit');
  */
 export const playAchievement = () => playUISound('notification');
 
-/**
- * Get the folder name for a mob
- * @param {string} mobName - Display name of the mob
- * @returns {string|null} - Folder name or null if not found/mapped
- */
-const getMobFolder = (mobName) => {
-    // Only use explicit mappings to avoid loading non-existent files
-    return MOB_FOLDER_MAP[mobName] || null;
+const playMobSound = (mobName, kind) => {
+    const folder = MOB_FOLDER_MAP[mobName];
+    if (!MOB_SOUND_FILES[folder]?.includes(kind)) return;
+
+    playSfx(`assets/sounds/mob/${folder}/${kind}.wav`);
 };
 
-/**
- * Play mob hurt sound
- * @param {string} mobName - Display name of the mob
- */
-export const playMobHurt = (mobName) => {
-    const folder = getMobFolder(mobName);
-    if (!folder) return;
+export const playMobHurt = (mobName) => playMobSound(mobName, 'hurt');
 
-    // Use standardized naming (all files renamed to hurt.wav)
-    playSfx(`assets/sounds/mob/${folder}/hurt.wav`);
-};
+export const playMobDeath = (mobName) => playMobSound(mobName, 'death');
 
-/**
- * Play mob death sound
- * @param {string} mobName - Display name of the mob
- */
-export const playMobDeath = (mobName) => {
-    const folder = getMobFolder(mobName);
-    if (!folder) return;
-
-    // Use standardized naming (all files renamed to death.wav)
-    playSfx(`assets/sounds/mob/${folder}/death.wav`);
-};
-
-/**
- * Play mob say sound (for friendly mobs)
- * @param {string} mobName - Display name of the mob
- */
-export const playMobSay = (mobName) => {
-    const folder = getMobFolder(mobName);
-    if (!folder) return;
-
-    // Use standardized naming (all files renamed to say.wav)
-    playSfx(`assets/sounds/mob/${folder}/say.wav`);
-};
+export const playMobSay = (mobName) => playMobSound(mobName, 'say');
 
 export const playMatch = () => playSfx(BASE_ASSETS.audio.match);
 

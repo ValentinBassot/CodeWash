@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BOSS_MOBS, HOSTILE_MOBS, MINIBOSS_MOBS } from '../constants/gameData';
+import { BOSS_MOBS, FRIENDLY_MOBS, HOSTILE_MOBS, MINIBOSS_MOBS } from '../constants/gameData';
 
 class FakeAudio {
     static created = [];
@@ -84,11 +84,10 @@ describe('UI sounds', () => {
         ]);
     });
 
-    it('KNOWN DEBT D30: none of the UI sound files exists where the code looks for it', () => {
+    it('every UI sound file exists on disk', () => {
         sound.UI_SOUND_NAMES.forEach((name) => sound.playUISound(name));
-        const found = FakeAudio.created.filter((a) => onDisk(a.src));
-        expect(found).toEqual([]);
-        expect(onDisk('assets/sounds/ui/ui/click.wav')).toBe(true);
+        expect(FakeAudio.created).toHaveLength(sound.UI_SOUND_NAMES.length);
+        expect(FakeAudio.created.filter((a) => !onDisk(a.src)).map((a) => a.src)).toEqual([]);
     });
 });
 
@@ -98,31 +97,68 @@ describe('mob sounds', () => {
         expect(lastSrc()).toBe('assets/sounds/mob/magmacube/hurt.wav');
         sound.playMobDeath('Enderman');
         expect(lastSrc()).toBe('assets/sounds/mob/endermen/death.wav');
-        sound.playMobSay('Bunny');
-        expect(lastSrc()).toBe('assets/sounds/mob/rabbit/say.wav');
+        sound.playMobSay('Cow');
+        expect(lastSrc()).toBe('assets/sounds/mob/cow/say.wav');
     });
 
     it('a mob without a folder plays nothing', () => {
-        sound.playMobHurt('Herobrine');
-        sound.playMobDeath('Herobrine');
-        sound.playMobSay('Herobrine');
+        sound.playMobHurt('Steve');
+        sound.playMobDeath('Steve');
+        sound.playMobSay('Steve');
         expect(FakeAudio.created).toHaveLength(0);
     });
 
-    it('these fighting mobs have no sound at all', () => {
-        const fighters = [...Object.keys(HOSTILE_MOBS), ...Object.keys(BOSS_MOBS), ...Object.keys(MINIBOSS_MOBS)];
-        const silent = fighters.filter((mob) => {
-            const before = FakeAudio.created.length;
-            sound.playMobHurt(mob);
-            return FakeAudio.created.length === before;
-        });
-        expect(silent.sort()).toEqual(['Bogged', 'Breeze', 'Herobrine', 'Parched']);
+    it('a mob plays nothing for a sound it has no file for', () => {
+        sound.playMobHurt('Cat');
+        sound.playMobDeath('Cow');
+        sound.playMobSay('Zombie');
+        expect(FakeAudio.created).toHaveLength(0);
     });
 
-    it('KNOWN DEBT D30: mob sound files sit one folder deeper than the code looks', () => {
-        sound.playMobHurt('Zombie');
-        expect(onDisk(lastSrc())).toBe(false);
-        expect(onDisk('assets/sounds/mob/mob/zombie/hurt.wav')).toBe(true);
+    it('every mob sound that plays is a file that exists on disk', () => {
+        const mobs = [
+            ...Object.keys(HOSTILE_MOBS),
+            ...Object.keys(BOSS_MOBS),
+            ...Object.keys(MINIBOSS_MOBS),
+            ...Object.keys(FRIENDLY_MOBS),
+        ];
+        mobs.forEach((mob) => {
+            sound.playMobHurt(mob);
+            sound.playMobDeath(mob);
+            sound.playMobSay(mob);
+        });
+        expect(FakeAudio.created.length).toBeGreaterThan(0);
+        expect(FakeAudio.created.filter((a) => !onDisk(a.src)).map((a) => a.src)).toEqual([]);
+    });
+
+    it('a fighting mob that is hit and defeated has a sound for each, except these', () => {
+        const fighters = [...Object.keys(HOSTILE_MOBS), ...Object.keys(BOSS_MOBS), ...Object.keys(MINIBOSS_MOBS)];
+        const silent = (play) =>
+            fighters.filter((mob) => {
+                const before = FakeAudio.created.length;
+                play(mob);
+                return FakeAudio.created.length === before;
+            });
+        expect(silent(sound.playMobHurt).sort()).toEqual(['Creaking', 'Phantom', 'Spider', 'Warden', 'Witch']);
+        expect(silent(sound.playMobDeath).sort()).toEqual([
+            'Creaking',
+            'Ender Dragon',
+            'Magma Cube',
+            'Slime',
+            'Warden',
+            'Witch',
+        ]);
+    });
+
+    it('the mobs without a folder of their own borrow the one of a close mob', () => {
+        sound.playMobHurt('Bogged');
+        expect(lastSrc()).toBe('assets/sounds/mob/skeleton/hurt.wav');
+        sound.playMobHurt('Parched');
+        expect(lastSrc()).toBe('assets/sounds/mob/skeleton/hurt.wav');
+        sound.playMobHurt('Breeze');
+        expect(lastSrc()).toBe('assets/sounds/mob/blaze/hurt.wav');
+        sound.playMobHurt('Herobrine');
+        expect(lastSrc()).toBe('assets/sounds/mob/wither_skeleton/hurt.wav');
     });
 });
 
