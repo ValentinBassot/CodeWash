@@ -128,6 +128,7 @@ Every change to the project has its own short note in this folder, written in th
 | 131 | 2026-11-26 | [The monitoring is wired into the game](131-monitoring-wired-in-the-game.md) |
 | 132 | 2026-11-26 | [The chests and the farm follow the theme](132-no-minecraft-in-themes.md) |
 | 140 | 2026-11-29 | [A save that is valid JSON but not a save is kept aside](140-save-not-an-object-kept-aside.md) |
+| 141 | 2026-11-29 | [The save formats are frozen by contract tests](141-save-format-contract-tests.md) |
 | 160 | 2026-11-29 | [A security workflow: secrets, dependency audit, dependency review](160-security-workflow.md) |
 | 161 | 2026-11-29 | [A weekly OpenSSF Scorecard of the repository](161-scorecard-workflow.md) |
 | 162 | 2026-11-29 | [Pull request and issue templates](162-repository-templates.md) |
