@@ -30,6 +30,7 @@ describe('BattleBody', () => {
     });
 
     afterEach(() => {
+        vi.useRealTimers();
         vi.restoreAllMocks();
     });
 
@@ -44,6 +45,7 @@ describe('BattleBody', () => {
     });
 
     it('shows the patterns game without the manual success button', () => {
+        vi.useFakeTimers();
         setup('patterns');
         expect(screen.queryByText('Skip / Manual Success')).toBeNull();
         expect(document.querySelector('.animate-in')).not.toBeNull();
