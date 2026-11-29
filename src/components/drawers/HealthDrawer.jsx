@@ -5,8 +5,6 @@ import { monitor } from '../../monitoring/monitor';
 import { summarize, ticketSuggestionReasons } from '../../monitoring/analysis';
 import { downloadReport, exportReportJson } from '../../monitoring/report';
 
-const TEXTS = MONITORING_TEXTS.health;
-
 const Section = ({ title, children }) => (
     <section className="flex flex-col gap-2">
         <h3 className="text-xl font-bold uppercase tracking-wider text-blue-300">{title}</h3>
@@ -14,7 +12,7 @@ const Section = ({ title, children }) => (
     </section>
 );
 
-const HealthContent = ({ collector, onReportProblem }) => {
+const HealthContent = ({ collector, onReportProblem, TEXTS }) => {
     const events = useSyncExternalStore(collector.subscribe, collector.getEvents);
     const summary = useMemo(() => summarize(events), [events]);
     const reasons = ticketSuggestionReasons(summary);
@@ -128,7 +126,13 @@ const HealthContent = ({ collector, onReportProblem }) => {
     );
 };
 
-const HealthDrawer = ({ isOpen, onClose, onReportProblem, collector = monitor }) => {
+const HealthDrawer = ({
+    isOpen,
+    onClose,
+    onReportProblem,
+    collector = monitor,
+    texts: TEXTS = MONITORING_TEXTS.health,
+}) => {
     useEffect(() => {
         if (!isOpen) return undefined;
         const closeOnEscape = (event) => {
@@ -164,7 +168,7 @@ const HealthDrawer = ({ isOpen, onClose, onReportProblem, collector = monitor })
                     </button>
                 </div>
                 <div className="flex-1 overflow-y-auto py-6">
-                    {isOpen && <HealthContent collector={collector} onReportProblem={onReportProblem} />}
+                    {isOpen && <HealthContent collector={collector} onReportProblem={onReportProblem} TEXTS={TEXTS} />}
                 </div>
                 <p className="shrink-0 border-t-2 border-slate-700 pt-3 text-sm text-slate-400">{TEXTS.privacy}</p>
             </div>
