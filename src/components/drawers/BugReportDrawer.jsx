@@ -32,11 +32,9 @@ import {
 } from '../../persistence/profileStorage';
 import BugReportDrawerTickets from './BugReportDrawerTickets';
 
-const T = BUG_REPORT_TEXTS;
-
 const EMPTY_FIELDS = { title: '', description: '', category: 'bug', contact: '' };
 
-const FIELD_ERROR_TEXTS = {
+const fieldErrorTexts = (T) => ({
     title: { required: T.validation.titleRequired, tooLong: T.validation.titleTooLong(LIMITS.title) },
     description: {
         required: T.validation.descriptionRequired,
@@ -44,7 +42,7 @@ const FIELD_ERROR_TEXTS = {
     },
     category: { invalid: T.validation.categoryInvalid },
     contact: { invalid: T.validation.contactInvalid, tooLong: T.validation.contactTooLong(LIMITS.contact) },
-};
+});
 
 const INPUT_CLASS = 'w-full bg-slate-950 border-2 border-slate-600 rounded px-3 py-2 text-white';
 const BUTTON_CLASS =
@@ -69,7 +67,14 @@ const Field = ({ id, label, error, hint, children }) => (
     </div>
 );
 
-const BugReportDrawer = ({ isOpen, onClose, onOpen, storage = browserStorage, settings = config }) => {
+const BugReportDrawer = ({
+    isOpen,
+    onClose,
+    onOpen,
+    storage = browserStorage,
+    settings = config,
+    texts: T = BUG_REPORT_TEXTS,
+}) => {
     const [opened, setOpened] = useState(isOpen);
     const [fields, setFields] = useState(EMPTY_FIELDS);
     const [fieldErrors, setFieldErrors] = useState({});
@@ -232,7 +237,7 @@ const BugReportDrawer = ({ isOpen, onClose, onOpen, storage = browserStorage, se
         refreshTickets();
     };
 
-    const errorText = (name) => FIELD_ERROR_TEXTS[name][fieldErrors[name]];
+    const errorText = (name) => fieldErrorTexts(T)[name][fieldErrors[name]];
     const errorCount = getErrorLog().length;
 
     return (
@@ -438,6 +443,7 @@ const BugReportDrawer = ({ isOpen, onClose, onOpen, storage = browserStorage, se
                             busy={busy}
                             onSendAgain={sendAgain}
                             onSaveLink={saveLink}
+                            texts={T.tickets}
                         />
 
                         <section aria-labelledby="bug-report-token" className="flex flex-col gap-3">

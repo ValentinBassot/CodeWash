@@ -471,7 +471,12 @@ const App = () => {
                     }}
                 />
             )}
-            <BugReportDrawer isOpen={isBugReportOpen} onClose={closeBugReport} onOpen={openBugReport} />
+            <BugReportDrawer
+                isOpen={isBugReportOpen}
+                onClose={closeBugReport}
+                onOpen={openBugReport}
+                texts={texts.bugReport}
+            />
 
             {isHealthOpen && (
                 <div
@@ -485,6 +490,7 @@ const App = () => {
             <HealthDrawer
                 isOpen={isHealthOpen}
                 onClose={closeHealth}
+                texts={texts.health}
                 onReportProblem={() => {
                     setIsHealthOpen(false);
                     setIsBugReportOpen(true);
@@ -492,7 +498,7 @@ const App = () => {
             />
 
             <button
-                aria-label="Open app health"
+                aria-label={texts.health.open}
                 onClick={() => {
                     setIsMenuOpen(false);
                     setIsCosmeticsOpen(false);
