@@ -161,4 +161,5 @@ Every change to the project has its own short note in this folder, written in th
 | 196 | 2026-11-29 | [The before and after figures of the refactorings in one document](196-before-and-after-metrics.md) |
 | 197 | 2026-11-29 | [The ports and the settings that were fixed in the code are variables of .env](197-ports-and-settings-in-env.md) |
 | 198 | 2026-11-29 | [The bug report drawer and the app health drawer are translated into French](198-bug-report-and-health-in-french.md) |
+| 199 | 2026-11-29 | [The settings, cosmetics and achievements drawers are translated into French](199-settings-cosmetics-menu-in-french.md) |
 | 200 | 2026-11-29 | [The functions and constants that nothing uses are removed](200-remove-the-unused-exports.md) |

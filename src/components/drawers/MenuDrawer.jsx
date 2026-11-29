@@ -12,12 +12,13 @@ import {
     getAchievementDisplayName,
 } from '../../utils/achievementUtils';
 import { calculateXPToLevel } from '../../utils/gameUtils';
+import { ALL_TEXTS } from '../../constants/texts';
 
 // Achievement grid constants
 const ACHIEVEMENT_GRID_COLUMNS = 6;
 const TOOLTIP_POSITION_THRESHOLD = 4; // Columns >= this show tooltip on left
 
-const MenuDrawer = ({ isOpen, skills, stats, achievementTexts }) => {
+const MenuDrawer = ({ isOpen, skills, stats, achievementTexts, texts = ALL_TEXTS.en.menu }) => {
     const mounted = useDeferredMount(isOpen);
     const totalLevels = Object.values(skills).reduce((acc, s) => acc + s.level, 0);
 
@@ -40,7 +41,7 @@ const MenuDrawer = ({ isOpen, skills, stats, achievementTexts }) => {
     return (
         <div
             role="dialog"
-            aria-label="Achievements"
+            aria-label={texts.label}
             aria-hidden={!isOpen}
             inert={!isOpen}
             className={`fixed h-full w-[75%] md:w-[60%] bg-[#1a1a1a]/95 z-50 border-l-4 border-stone-600 shadow-2xl transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
@@ -51,17 +52,17 @@ const MenuDrawer = ({ isOpen, skills, stats, achievementTexts }) => {
                     {/* Header */}
                     <div className="shrink-0 border-b-4 border-stone-600 pb-4 mb-4">
                         <h2 className="text-5xl text-yellow-400 font-bold uppercase tracking-widest mb-2 drop-shadow-md">
-                            Achievements
+                            {texts.title}
                         </h2>
                         <div className="flex gap-6 text-stone-400 text-2xl">
                             <p>
-                                Total Level: <span className="text-white font-bold">{totalLevels}</span>
+                                {texts.totalLevel} <span className="text-white font-bold">{totalLevels}</span>
                             </p>
                             <p>
-                                Badges: <span className="text-yellow-400 font-bold">{totalBadges}</span>
+                                {texts.badges} <span className="text-yellow-400 font-bold">{totalBadges}</span>
                             </p>
                             <p>
-                                Achievements:{' '}
+                                {texts.achievements}{' '}
                                 <span className="text-green-400 font-bold">
                                     {unlockedAchievements}/{totalAchievements}
                                 </span>
@@ -96,10 +97,10 @@ const MenuDrawer = ({ isOpen, skills, stats, achievementTexts }) => {
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex justify-between items-center mb-1">
                                                     <h3 className="text-2xl font-bold text-white tracking-wide truncate">
-                                                        {key.toUpperCase()}
+                                                        {texts.skillNames[key] ?? key.toUpperCase()}
                                                     </h3>
                                                     <span className="text-stone-400 text-xl font-bold ml-2 shrink-0">
-                                                        Lvl {userSkill.level}
+                                                        {texts.level} {userSkill.level}
                                                     </span>
                                                 </div>
                                                 <div className="w-full h-3 bg-stone-900 rounded-full border border-stone-600 relative overflow-hidden">
@@ -139,7 +140,8 @@ const MenuDrawer = ({ isOpen, skills, stats, achievementTexts }) => {
                                                         </div>
                                                         {/* Tooltip */}
                                                         <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-black/90 text-white text-xs rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
-                                                            {tier.title} (Lvl {tier.level})
+                                                            {texts.tiers[tier.title] ?? tier.title} ({texts.level}{' '}
+                                                            {tier.level})
                                                         </div>
                                                     </div>
                                                 );
@@ -162,7 +164,7 @@ const MenuDrawer = ({ isOpen, skills, stats, achievementTexts }) => {
                                                         )}
                                                     </div>
                                                     <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-black/90 text-white text-xs rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
-                                                        LEGENDARY! (Lvl 180+)
+                                                        {texts.legendary} ({texts.level} 180+)
                                                     </div>
                                                 </div>
                                             )}
@@ -175,7 +177,7 @@ const MenuDrawer = ({ isOpen, skills, stats, achievementTexts }) => {
                         {/* Special Achievements Section */}
                         <div className="mt-8">
                             <h3 className="text-3xl text-yellow-400 font-bold uppercase tracking-widest mb-4 border-b-2 border-stone-600 pb-2">
-                                Special Achievements
+                                {texts.specialAchievements}
                             </h3>
                             <div className="grid grid-cols-6 gap-3">
                                 {Object.values(ACHIEVEMENTS).map((achievement, index) => {
