@@ -137,6 +137,9 @@ Every change to the project has its own short note in this folder, written in th
 | 142 | 2026-11-29 | [The save format is documented with a migration plan](142-save-format-document.md) |
 | 143 | 2026-11-29 | [The message for a save that is not an object is pinned](143-save-not-an-object-message-pinned.md) |
 | 144 | 2026-11-29 | [The save format document and the debt register are corrected](144-save-format-doc-corrections.md) |
+| 150 | 2026-11-29 | [The Electron launcher and the doctor are tested](150-launch-and-doctor-tested.md) |
+| 151 | 2026-11-29 | [The reset confirmation and the achievement toast are tested](151-reset-and-achievement-toast-tested.md) |
+| 152 | 2026-11-29 | [The testing strategy is written down, with the remaining coverage gaps](152-testing-strategy-doc.md) |
 | 160 | 2026-11-29 | [A security workflow: secrets, dependency audit, dependency review](160-security-workflow.md) |
 | 161 | 2026-11-29 | [A weekly OpenSSF Scorecard of the repository](161-scorecard-workflow.md) |
 | 162 | 2026-11-29 | [Pull request and issue templates](162-repository-templates.md) |
@@ -154,3 +157,4 @@ Every change to the project has its own short note in this folder, written in th
 | 190 | 2026-11-29 | [The translation and Trivia branch is merged with the current develop](190-merge-translation-and-trivia.md) |
 | 191 | 2026-11-29 | [A second battle cannot start while the Trivia questions are loading](191-one-battle-starts-at-a-time.md) |
 | 192 | 2026-11-29 | [The save format contract follows the language key and the Trivia skill](192-save-format-contract-follows-language-and-trivia.md) |
+| 195 | 2026-11-29 | [The bug report sends its issues to the project repository by default](195-bug-report-default-repository.md) |

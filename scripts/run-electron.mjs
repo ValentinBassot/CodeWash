@@ -9,15 +9,22 @@ export function electronEnv(env) {
     return clean;
 }
 
-export function runLocal() {
-    const electronBinary = createRequire(import.meta.url)('electron');
-    const child = spawn(electronBinary, ['.', ...process.argv.slice(2)], {
+export const nodeSystem = () => ({
+    electronBinary: createRequire(import.meta.url)('electron'),
+    env: process.env,
+    argv: process.argv.slice(2),
+    spawnProcess: spawn,
+    setExitCode: (code) => {
+        process.exitCode = code;
+    },
+});
+
+export function runLocal(system = nodeSystem()) {
+    const child = system.spawnProcess(system.electronBinary, ['.', ...system.argv], {
         stdio: 'inherit',
-        env: electronEnv(process.env),
+        env: electronEnv(system.env),
     });
-    child.on('exit', (code, signal) => {
-        process.exitCode = code ?? (signal ? 1 : 0);
-    });
+    child.on('exit', (code, signal) => system.setExitCode(code ?? (signal ? 1 : 0)));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) runLocal();

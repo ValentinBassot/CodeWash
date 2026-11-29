@@ -1,9 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { parseConfig } from './config';
+import { DEFAULT_BUG_REPORT_REPO, parseConfig } from './config';
 
 describe('parseConfig', () => {
-    it('is empty when nothing is configured', () => {
-        expect(parseConfig({})).toEqual({ bugReportEmail: null, bugReportRepo: null, triviaApiUrl: null });
+    it('has only the project repository when nothing is configured', () => {
+        expect(parseConfig({})).toEqual({
+            bugReportEmail: null,
+            bugReportRepo: DEFAULT_BUG_REPORT_REPO,
+            bugReportGithubToken: null,
+            triviaApiUrl: null,
+        });
+    });
+
+    it('sends the bug reports to the repository of the project by default', () => {
+        expect(DEFAULT_BUG_REPORT_REPO).toBe('EpitechBachelorPromo2028/B-ING-300-LYN-3-1-codewash-19');
+    });
+
+    it('lets VITE_BUG_REPORT_REPO replace the default repository', () => {
+        expect(parseConfig({ VITE_BUG_REPORT_REPO: ' someone/fork ' }).bugReportRepo).toBe('someone/fork');
     });
 
     it('reads the bug report contact and the trivia API', () => {
@@ -16,6 +29,7 @@ describe('parseConfig', () => {
         ).toEqual({
             bugReportEmail: 'support@example.com',
             bugReportRepo: 'ValentinBassot/CodeWash',
+            bugReportGithubToken: null,
             triviaApiUrl: 'https://example.com/api.php',
         });
     });
@@ -56,8 +70,26 @@ describe('parseConfig', () => {
             parseConfig({ VITE_BUG_REPORT_EMAIL: '', VITE_BUG_REPORT_REPO: ' ', VITE_TRIVIA_API_URL: '   ' }),
         ).toEqual({
             bugReportEmail: null,
-            bugReportRepo: null,
+            bugReportRepo: DEFAULT_BUG_REPORT_REPO,
+            bugReportGithubToken: null,
             triviaApiUrl: null,
         });
+    });
+
+    it('reads the token of the bug report from the environment and trims it', () => {
+        expect(parseConfig({ VITE_BUG_REPORT_GITHUB_TOKEN: '  fake-token-for-tests \n' }).bugReportGithubToken).toBe(
+            'fake-token-for-tests',
+        );
+    });
+
+    it('rejects a token with a space inside without writing it in the message', () => {
+        let message = '';
+        try {
+            parseConfig({ VITE_BUG_REPORT_GITHUB_TOKEN: 'fake token for tests' });
+        } catch (error) {
+            message = error.message;
+        }
+        expect(message).toMatch(/VITE_BUG_REPORT_GITHUB_TOKEN/);
+        expect(message).not.toContain('fake');
     });
 });

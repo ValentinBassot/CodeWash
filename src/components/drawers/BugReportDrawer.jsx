@@ -115,7 +115,7 @@ const BugReportDrawer = ({ isOpen, onClose, onOpen, storage = browserStorage, se
 
     const sendRecord = async (record) => {
         if (!isOnline()) return { kind: 'error', text: T.feedback.offline };
-        const token = readGithubToken(storage);
+        const token = readGithubToken(storage) ?? settings.bugReportGithubToken ?? null;
         if (token) {
             setBusy(true);
             const result = await createIssue({
@@ -219,6 +219,8 @@ const BugReportDrawer = ({ isOpen, onClose, onOpen, storage = browserStorage, se
         if (saved) setHasToken(true);
         setTokenDraft('');
     };
+
+    const tokenStatus = hasToken ? T.token.saved : settings.bugReportGithubToken ? T.token.builtIn : T.token.none;
 
     const removeToken = () => {
         setTokenFailed(false);
@@ -475,7 +477,7 @@ const BugReportDrawer = ({ isOpen, onClose, onOpen, storage = browserStorage, se
                                 >
                                     {T.token.remove}
                                 </button>
-                                <span role="status">{hasToken ? T.token.saved : T.token.none}</span>
+                                <span role="status">{tokenStatus}</span>
                             </div>
                             {tokenFailed && (
                                 <p role="alert" className="text-red-400 font-bold">

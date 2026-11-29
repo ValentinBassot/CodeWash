@@ -42,9 +42,14 @@ const ResetModal = ({ isOpen, onClose, onConfirm }) => {
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
-            <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={handleClose}></div>
+            <div
+                className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+                data-testid="reset-backdrop"
+                onClick={handleClose}
+            ></div>
             <div className="relative bg-stone-900 border-4 border-red-600 rounded-2xl p-8 max-w-md mx-4 shadow-2xl">
                 <button
+                    data-testid="reset-close"
                     onClick={handleClose}
                     className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
                 >
@@ -63,7 +68,11 @@ const ResetModal = ({ isOpen, onClose, onConfirm }) => {
                         Type <span className="text-red-400 font-bold">DELETE</span> to confirm:
                     </p>
                     <form onSubmit={handleSubmit} className="w-full">
-                        <div className="relative w-full flex justify-center mb-4" onClick={handleSlotClick}>
+                        <div
+                            className="relative w-full flex justify-center mb-4"
+                            data-testid="reset-slots"
+                            onClick={handleSlotClick}
+                        >
                             <input
                                 ref={inputRef}
                                 type="text"

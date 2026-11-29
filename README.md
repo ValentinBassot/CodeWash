@@ -30,6 +30,8 @@ cp .env.example .env
 | Variable | Used for | Format | Default |
 |---|---|---|---|
 | `VITE_BUG_REPORT_EMAIL` | Contact that receives bug reports | e-mail address | none |
+| `VITE_BUG_REPORT_REPO` | Repository that receives the bug report issues | `owner/name` | `EpitechBachelorPromo2028/B-ING-300-LYN-3-1-codewash-19` |
+| `VITE_BUG_REPORT_GITHUB_TOKEN` | Token that lets the game create the issues itself (local builds only, see `docs/BUG_REPORTING.md`) | GitHub token, no space | none |
 | `VITE_TRIVIA_API_URL` | Question source of the Trivia skill | `http(s)://` URL | `https://opentdb.com/api.php` |
 
 Every variable is optional. Values are read once at startup by `src/config.js`, which rejects a malformed value with an error naming the variable. Vite copies them into the bundle at build time: rebuild (`npm run build`, `npm start`) after changing `.env`. Only variables starting with `VITE_` reach the game, and they are visible in the built files, so never put a secret there. Trivia itself works with no `.env` at all — `VITE_TRIVIA_API_URL` only needs setting to point it at a different question source (see `src/io/triviaApi.js`).
@@ -131,6 +133,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how these layers fit togeth
 - [docs/SAVE_FORMAT.md](docs/SAVE_FORMAT.md): every key stored in `localStorage`, its shape, and how to change a format with a migration
 - [docs/SHIELDCI.md](docs/SHIELDCI.md): run ShieldCI on the mirror and create the token it needs
 - [docs/QUALITY_GATES.md](docs/QUALITY_GATES.md): the CI gates, how to reproduce them locally, branch protection on the mirror
+- [docs/TESTING.md](docs/TESTING.md): test levels, commands, coverage thresholds and the diff gate, how to add a test, where the critical flows are frozen
 - [docs/LAUNCH.md](docs/LAUNCH.md): first-launch log, the problems found and how they were fixed
 - [docs/MICROPHONE_FEATURE.md](docs/MICROPHONE_FEATURE.md): how voice recognition works in the Reading game
 - [docs/CLASSROOM_RUNBOOK.md](docs/CLASSROOM_RUNBOOK.md): what to do when something breaks in the middle of a school day
