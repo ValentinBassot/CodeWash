@@ -104,6 +104,28 @@ Every change to the project has its own short note in this folder, written in th
 | 093 | 2026-11-16 | [The word can be typed when the speech does not work](093-type-the-word.md) |
 | 094 | 2026-11-16 | [The game asks for the microphone when it opens](094-microphone-permission.md) |
 | 095 | 2026-11-17 | [The Electron app opens the system microphone settings when the microphone is blocked](095-microphone-system-settings.md) |
+| 096 | 2026-11-17 | [The game opens in Chrome or Edge, where voice recognition works](096-start-in-browser.md) |
+| 097 | 2026-11-26 | [A security scan in the CI and the list of quality gates](097-sast-and-quality-gates.md) |
+| 098 | 2026-11-26 | [A runbook for running, repairing and restoring the game](098-runbook.md) |
+| 099 | 2026-11-26 | [The launchers of the browser and of the Windows Electron are tested](099-launchers-tested.md) |
+| 100 | 2026-11-26 | [The game keeps the last errors of the page in memory](100-error-log.md) |
+| 101 | 2026-11-26 | [A bug ticket is a pure, tested object](101-ticket-domain.md) |
+| 102 | 2026-11-26 | [Tickets and the optional GitHub token are stored through profileStorage](102-ticket-storage.md) |
+| 103 | 2026-11-26 | [The game can create a GitHub issue](103-github-issues.md) |
+| 104 | 2026-11-26 | [A report can hold a screenshot, the game file and the full JSON report](104-report-attachments.md) |
+| 105 | 2026-11-26 | [The bug button opens a bug report drawer](105-bug-report-drawer.md) |
+| 106 | 2026-11-26 | [The bug report is safer: cleaned log, characters, private report, capture timeout](106-bug-report-hardening.md) |
+| 110 | 2026-11-26 | [The game opens on a loading screen with a real percentage and starts lighter](110-loading-screen-with-percentage.md) |
+| 111 | 2026-11-26 | [The home screen does less work while it waits](111-lighter-home-screen.md) |
+| 120 | 2026-11-26 | [The events of the app are recorded in a bounded local buffer](120-monitoring-event-collector.md) |
+| 121 | 2026-11-26 | [The events are summed up and a ticket can be suggested](121-monitoring-analysis.md) |
+| 122 | 2026-11-26 | [Sensors watch the errors, the long tasks and the frames](122-monitoring-sensors.md) |
+| 123 | 2026-11-26 | [A crash of React shows a clear screen instead of a white page](123-error-boundary.md) |
+| 124 | 2026-11-26 | [The App health drawer shows the summary](124-health-drawer.md) |
+| 125 | 2026-11-26 | [The battle and speech hooks record key moments](125-monitoring-key-moments.md) |
+| 126 | 2026-11-26 | [The summary can be written in the Prometheus text format](126-prometheus-text-export.md) |
+| 130 | 2026-11-26 | [ShieldCI can generate the pipelines on the mirror](130-shieldci-workflow.md) |
+| 132 | 2026-11-26 | [The chests and the farm follow the theme](132-no-minecraft-in-themes.md) |
 | 133 | 2026-11-25 | [A visible scrollbar on the theme list](133-visible-theme-scrollbar.md) |
 | 134 | 2026-11-25 | [K-Pop and Pokemon get a working card back, Spy is hidden until it has art, two Minecraft-only terms are renamed](134-theme-assets-and-branding.md) |
 | 135 | 2026-11-26 | [Trivia: a 7th skill, fully integrated (New game + New game+)](135-trivia-skill.md) |

@@ -42,7 +42,7 @@ describe('skill carousel', () => {
     it('the cards that are not shown cannot be reached nor clicked', () => {
         render(<App />);
         const hidden = [...document.querySelectorAll('div.perspective-1000 > div[aria-hidden="true"]')];
-        expect(hidden).toHaveLength(8);
+        expect(hidden).toHaveLength(4);
         for (const card of hidden) {
             expect(card.hasAttribute('inert')).toBe(true);
             expect(card.style.pointerEvents).toBe('none');
@@ -100,16 +100,6 @@ describe('drawers', () => {
         fireEvent.change(effects, { target: { value: '0.1' } });
         expect(getBGMManager().volume).toBe(0.75);
         expect(getSfxVolume()).toBe(0.1);
-    });
-});
-
-describe('bug report', () => {
-    it('KNOWN DEBT D37: the bug button opens a modal that only sympathizes', () => {
-        render(<App />);
-        fireEvent.click(topButton('bug'));
-        expect(screen.getByText('Discovered a bug?')).toBeTruthy();
-        expect(screen.getByText('Whoa... That sucks...')).toBeTruthy();
-        expect(screen.queryByRole('textbox')).toBeNull();
     });
 });
 

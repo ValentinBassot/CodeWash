@@ -42,7 +42,8 @@ Every variable is optional. Values are read once at startup by `src/config.js`, 
 | `npm run dev` | Starts the game in the browser with hot reload (http://localhost:5173) |
 | `npm start` | Builds, then launches the desktop (Electron) version |
 | `npm run start:windows` | From WSL, builds then opens the game in a native Windows window instead of WSLg |
-| `npm run start:native` | Builds then opens the game natively wherever you are: a Windows window from WSL, the desktop app on macOS, Linux and Windows |
+| `npm run start:native` | Builds then opens the game in a Chrome or Edge application window (voice recognition works there), or in Electron when none is installed: a Windows window from WSL, the desktop app elsewhere |
+| `npm run start:browser` | Builds, serves the game on `localhost:4173` and opens it in a Chrome or Edge application window, the only way to use voice recognition (Electron cannot) |
 | `npm test` | Runs the test suite once (Vitest) |
 | `npm run test:watch` | Re-runs the tests on every file change |
 | `npm run test:coverage` | Runs the tests and writes the coverage report to `coverage/` |
@@ -57,10 +58,11 @@ Every variable is optional. Values are read once at startup by `src/config.js`, 
 `.github/workflows/ci.yml` runs on every pull request and push to `develop` and `main`:
 
 1. **quality** (Linux): `npm ci`, `npm run doctor`, `npm run lint`, `npm run format:check`, `npm run test:coverage` (fails if coverage drops below the thresholds below), `npm run coverage:diff` on pull requests (100 % of added lines, 80 % of modified lines, see `scripts/diff-coverage.mjs`), `npm run build`. The coverage table is posted as a comment on the pull request (updated on every push, not duplicated) and shown in the run summary; the full HTML/lcov report is uploaded as the `coverage-report` artifact.
-2. **windows-build**: builds `LevelUpRPG-Portable.exe` and uploads it as an artifact.
-3. **release**: only on a push to `main`, publishes the `.exe` as a GitHub release.
+2. **sast** (Linux): Semgrep scan of the code, fails on any finding.
+3. **windows-build**: builds `LevelUpRPG-Portable.exe` and uploads it as an artifact.
+4. **release**: only on a push to `main`, publishes the `.exe` as a GitHub release.
 
-No merge on red: a failing step blocks the pull request.
+No merge on red: a failing step blocks the pull request. The runs of the mirror are at https://github.com/ValentinBassot/CodeWash/actions. The list of gates and how to reproduce each one locally is in [docs/QUALITY_GATES.md](docs/QUALITY_GATES.md).
 
 ### Coverage thresholds (the gauge)
 
@@ -125,6 +127,9 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how these layers fit togeth
 - [docs/DEBT.md](docs/DEBT.md): technical debt register (map, metrics, items, risk matrix, plan)
 - [docs/modifications/](docs/modifications/README.md): one short note per change (what, why, proof)
 - [docs/adr/](docs/adr/README.md): architecture decision records (why the design is the way it is)
+- [docs/RUNBOOK.md](docs/RUNBOOK.md): run, build, test, troubleshoot, restore a save, what to do when the CI fails
+- [docs/SHIELDCI.md](docs/SHIELDCI.md): run ShieldCI on the mirror and create the token it needs
+- [docs/QUALITY_GATES.md](docs/QUALITY_GATES.md): the CI gates, how to reproduce them locally, branch protection on the mirror
 - [docs/LAUNCH.md](docs/LAUNCH.md): first-launch log, the problems found and how they were fixed
 - [docs/MICROPHONE_FEATURE.md](docs/MICROPHONE_FEATURE.md): how voice recognition works in the Reading game
 - [docs/CLASSROOM_RUNBOOK.md](docs/CLASSROOM_RUNBOOK.md): what to do when something breaks in the middle of a school day

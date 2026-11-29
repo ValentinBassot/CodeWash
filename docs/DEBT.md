@@ -184,6 +184,7 @@ Measured on 2026-11-06 on the code as received. Each line gives the command, so 
 | D64 | Three effects of `SkillCard` copy a prop into state after it changes (the typed answer, the hit flash, the wrong-word flash); the lint rule `react-hooks/set-state-in-effect` was switched off for this file | `SkillCard.jsx`, `eslint.config.js` | complexity | 2 | 3 | 6 | S | P3 | Done (072) |
 | D65 | Three `eslint-disable-next-line` remain although the team rule is to fix the configuration instead: two for `react-hooks/set-state-in-effect` (`SafeImage.jsx`, `ProfileCard.jsx`) and one for `react-hooks/exhaustive-deps` (`App.jsx`, the login date) | `SafeImage.jsx:6`, `ProfileCard.jsx:13`, `App.jsx` | lint exception | 2 | 3 | 6 | S | P3 | Identified |
 | D66 | About 315 comment lines remain in 20 source files although the team rule is no comments in the code (explanations go in `docs/` and in the PRs) | `App.jsx`, `soundManager.js`, `gameUtils.js`, drawers and others | comments | 1 | 5 | 5 | M | P3 | Identified |
+| D67 | Voice recognition fails in the Electron app with the error `network`: Chromium in Electron has no Google speech key, although the microphone itself works | `electron/main.cjs`, `src/io/speechRecognition.js` | external dependency | 4 | 5 | 20 | M | P1 | Worked around (096): `npm run start:browser` opens the game in Chrome or Edge, where it works; Electron keeps the typed word |
 
 ### Phase 4: features and their debt
 
@@ -196,7 +197,7 @@ Measured on 2026-11-06 on the code as received. Each line gives the command, so 
 | D34 | Music and sounds not tied to the theme | `soundManager.js:7-13` | hardcoded values | 3 | 5 | 15 | M | P2 | Identified |
 | D35 | Minecraft branding hard-coded | `gameData.jsx:411-416`, `achievements.js`, UI texts | hardcoded values | 3 | 5 | 15 | M | P2 | In progress (134) |
 | D36 | No translation system: UI texts hard-coded in English | `src/components/**`, `gameData.jsx`, `achievements.js` | hardcoded values | 3 | 5 | 15 | L | P2 | In progress (136) |
-| D37 | Bug report button opens a placeholder | `BugReportModal.jsx` | missing feature | 3 | 5 | 15 | M | P2 | Pinned (022) |
+| D37 | Bug report button opens a placeholder | `BugReportModal.jsx` | missing feature | 3 | 5 | 15 | M | P2 | Done (100 to 106) |
 | D38 | 201 MB of uncompressed WAV shipped in the `.exe` | `public/assets/sounds/` | large assets | 4 | 4 | 16 | L | P1 | Identified |
 | D39 | Speech recognition feels very slow | `App.jsx:999-1090`, `SkillCard.jsx:266-282` | I/O in domain | 3 | 5 | 15 | M | P2 | Identified |
 | D40 | Achievements copy the mob, boss and miniboss lists by hand | `achievements.js` | duplication | 3 | 3 | 9 | S | P2 | Identified |
