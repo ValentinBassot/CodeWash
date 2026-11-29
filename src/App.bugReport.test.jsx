@@ -62,12 +62,12 @@ describe('the bug report drawer in the game', () => {
         }
     });
 
-    it('says nothing is configured when the environment has no contact and no repository', () => {
+    it('says there is no contact and sends the issues to the project repository when the environment is empty', () => {
         render(<App />);
         fireEvent.click(bugButton());
         expect(screen.getByText(T.contact.none)).toBeTruthy();
-        expect(screen.getByText(T.form.noRepository)).toBeTruthy();
-        expect(screen.getByRole('button', { name: T.actions.createIssue }).disabled).toBe(true);
+        expect(screen.queryByText(T.form.noRepository)).toBeNull();
+        expect(screen.getByRole('button', { name: T.actions.createIssue }).disabled).toBe(false);
     });
 
     it('records the errors of the page from the start and counts them in the drawer', () => {

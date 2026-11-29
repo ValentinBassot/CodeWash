@@ -30,6 +30,8 @@ cp .env.example .env
 | Variable | Used for | Format | Default |
 |---|---|---|---|
 | `VITE_BUG_REPORT_EMAIL` | Contact that receives bug reports | e-mail address | none |
+| `VITE_BUG_REPORT_REPO` | Repository that receives the bug report issues | `owner/name` | `EpitechBachelorPromo2028/B-ING-300-LYN-3-1-codewash-19` |
+| `VITE_BUG_REPORT_GITHUB_TOKEN` | Token that lets the game create the issues itself (local builds only, see `docs/BUG_REPORTING.md`) | GitHub token, no space | none |
 | `VITE_TRIVIA_API_URL` | Question source of the trivia game | `http(s)://` URL | none |
 
 Every variable is optional. Values are read once at startup by `src/config.js`, which rejects a malformed value with an error naming the variable. Vite copies them into the bundle at build time: rebuild (`npm run build`, `npm start`) after changing `.env`. Only variables starting with `VITE_` reach the game, and they are visible in the built files, so never put a secret there.

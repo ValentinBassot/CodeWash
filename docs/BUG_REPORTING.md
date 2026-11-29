@@ -37,7 +37,7 @@ Fallbacks that need no GitHub account:
 
 ## Configuration
 
-Both values are read at build time from `.env` (see `.env.example`), validated in `src/config.js`. A wrong value stops the game with a clear message.
+The values are read at build time from `.env` (see `.env.example`), validated in `src/config.js`. A wrong value stops the game with a clear message.
 
 ```
 VITE_BUG_REPORT_EMAIL=support@example.com
@@ -45,13 +45,22 @@ VITE_BUG_REPORT_REPO=ValentinBassot/CodeWash
 ```
 
 - `VITE_BUG_REPORT_EMAIL`: the contact shown in the drawer and used by "Send by e-mail". Empty: no contact shown, no e-mail button.
-- `VITE_BUG_REPORT_REPO`: `owner/name` (letters, digits, `_`, `.`, `-`; `.` and `..` alone are refused) of the repository that receives the issues. Empty: the drawer says no repository is configured and the issue button is disabled (the download still works).
+- `VITE_BUG_REPORT_REPO`: `owner/name` (letters, digits, `_`, `.`, `-`; `.` and `..` alone are refused) of the repository that receives the issues. Empty: the issues go to the repository of the project, `EpitechBachelorPromo2028/B-ING-300-LYN-3-1-codewash-19` (`DEFAULT_BUG_REPORT_REPO` in `src/config.js`), so the drawer works without any `.env`. Set it to send them elsewhere, for example to a fork.
 
-**Never put a token in a `VITE_` variable or in the repository.** Everything `VITE_` ends up in the public bundle. The optional token is pasted by the player in the drawer and stays in the local storage of that device (`bugReportGithubToken_v1`). It is never in the build, never in a ticket, never in the error log, never in a test.
+- `VITE_BUG_REPORT_GITHUB_TOKEN`: a GitHub token that lets the game create the issues itself, with no setting in the drawer. Empty: no token, the game opens the GitHub page with the report filled in, or uses the token pasted in the drawer.
+
+**What the token in `.env` means.** Everything `VITE_` is copied into the JavaScript of the build, so anyone who gets that build can read the token. `.env` is not committed (it is in `.gitignore`) and the CI builds without it, so the releases of the CI have no token. Use it only for a build that stays on your own machine (`npm run dev`, `npm start`, `npm run start:browser`), never for a build that you give to someone (an installer, a zip, a web page). Use a fine-grained token limited to the one repository with "Issues: Read and write" and nothing else, and revoke it on GitHub when the project is delivered. The token is never in a ticket, the error log, the downloaded report, the saves or a test.
+
+The token pasted by the player in the drawer stays in the local storage of that device (`bugReportGithubToken_v1`) and has priority over the one of the build.
 
 ### Token (optional)
 
-Create a fine-grained personal access token on GitHub, limited to the one repository, with the permission "Issues: Read and write" and nothing else. Paste it in "Advanced: create issues from the game". Remove it from the same place. Anyone who can use the device can read the local storage: use a token that can only write issues, and revoke it on GitHub when it is no longer needed.
+Create a fine-grained personal access token on GitHub, limited to the one repository, with the permission "Issues: Read and write" and nothing else. Paste it in "Advanced: create issues from the game". Remove it from the same place.
+
+1. GitHub, Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token.
+2. Resource owner: the owner of the repository that receives the issues (the organization for the project repository: the organization must allow fine-grained tokens, otherwise use the repository you can control through `VITE_BUG_REPORT_REPO`).
+3. Repository access: only the one repository. Permissions: Issues, Read and write. Nothing else.
+4. Copy the token, open the game, bug button, "Advanced: create issues from the game", paste, "Save the token". The token stays on that device only: it is not in the code, the build, or the repository. Anyone who can use the device can read the local storage: use a token that can only write issues, and revoke it on GitHub when it is no longer needed.
 
 ## Test the reception, step by step
 

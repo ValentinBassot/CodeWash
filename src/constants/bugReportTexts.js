@@ -113,6 +113,7 @@ export const BUG_REPORT_TEXTS = {
         save: 'Save the token',
         remove: 'Remove the token',
         saved: 'A token is saved on this device.',
+        builtIn: 'This build of the game has a token: reports create their issue directly.',
         failed: 'The token could not be saved on this device.',
         none: 'No token saved.',
     },
