@@ -131,3 +131,4 @@ Every change to the project has its own short note in this folder, written in th
 | 135 | 2026-11-26 | [Trivia: a 7th skill, fully integrated (New game + New game+)](135-trivia-skill.md) |
 | 136 | 2026-11-26 | [A language switch, with English and French (Translation, partial)](136-translation.md) |
 | 137 | 2026-11-27 | [Review fixes of the GitHub issues branch (Trivia, themes, translation, CI, docs)](137-review-fixes-of-the-github-issues-branch.md) |
+| 190 | 2026-11-29 | [The translation and Trivia branch is merged with the current develop](190-merge-translation-and-trivia.md) |
