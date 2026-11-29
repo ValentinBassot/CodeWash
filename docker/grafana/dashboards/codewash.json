@@ -50,27 +50,27 @@
     {
       "id": 2,
       "type": "stat",
-      "title": "Crash rate",
-      "description": "codewash_crash_rate: crashes per session started.",
+      "title": "Crashes per session",
+      "description": "codewash_crash_rate: crashes per session started, rounded to 0.1.",
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "gridPos": { "x": 6, "y": 0, "w": 6, "h": 5 },
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "expr": "max(codewash_crash_rate)",
-          "legendFormat": "crash rate",
+          "legendFormat": "crashes per session",
           "refId": "A"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "percentunit",
+          "unit": "none",
           "thresholds": {
             "mode": "absolute",
             "steps": [
               { "color": "green", "value": null },
-              { "color": "orange", "value": 0.01 },
-              { "color": "red", "value": 0.05 }
+              { "color": "orange", "value": 0.1 },
+              { "color": "red", "value": 0.5 }
             ]
           }
         },
